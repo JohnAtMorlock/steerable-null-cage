@@ -4,7 +4,7 @@
 - **Bodies Checked:** 28 (4x PCB + 4x Base Plate + 4x Cover Plate + 4x McMaster-Carr 7397N307 90° Swivel Push-to-Connect Elbows + 4x Gap Pad + 8x Corner Brackets)
 - **Pairwise Checks Executed:** 378 body pairs, exact OpenCASCADE B-Rep distToShape() + boolean common().Volume at sub-solid level for all non-intended pairs within 30 mm outer bounding-box distance
 - **Unintended Solid Collisions:** **0**
-- **Minimum Corner-Bracket to PCB Clearance:** **10.855 mm** (requirement >= 0.5 mm)
+- **Minimum Corner-Bracket to PCB Clearance:** **10.942 mm** (requirement >= 0.5 mm)
 - **Minimum Corner-Bracket to McMaster-Carr 7397N307 90° Swivel Push-to-Connect Elbow Clearance:** **1.185 mm**
 - **Status:** **PASS — 0 UNINTENDED COLLISIONS**
 
@@ -45,22 +45,22 @@ Within one wall the PCB, gap pad, base plate, cover plate and 7397N307 elbows ar
 
 | Bracket | PCB | Clearance (mm) | Result |
 |---|---|---:|---|
-| `Corner0_Bracket_Rear` | `Wall1_PosX_PCB` | 10.855 | **PASS** |
-| `Corner2_Bracket_Rear` | `Wall3_NegX_PCB` | 10.855 | **PASS** |
-| `Corner1_Bracket_Rear` | `Wall2_PosZ_PCB` | 10.855 | **PASS** |
-| `Corner3_Bracket_Rear` | `Wall0_NegZ_PCB` | 10.855 | **PASS** |
-| `Corner1_Bracket_Rear` | `Wall1_PosX_PCB` | 22.656 | **PASS** |
-| `Corner3_Bracket_Rear` | `Wall3_NegX_PCB` | 22.656 | **PASS** |
-| `Corner2_Bracket_Rear` | `Wall2_PosZ_PCB` | 22.656 | **PASS** |
-| `Corner0_Bracket_Rear` | `Wall0_NegZ_PCB` | 22.656 | **PASS** |
-| `Corner1_Bracket_Front` | `Wall1_PosX_PCB` | 22.993 | **PASS** |
-| `Corner3_Bracket_Front` | `Wall3_NegX_PCB` | 22.993 | **PASS** |
-| `Corner2_Bracket_Front` | `Wall2_PosZ_PCB` | 22.993 | **PASS** |
-| `Corner0_Bracket_Front` | `Wall0_NegZ_PCB` | 22.993 | **PASS** |
-| `Corner0_Bracket_Front` | `Wall1_PosX_PCB` | 23.098 | **PASS** |
-| `Corner2_Bracket_Front` | `Wall3_NegX_PCB` | 23.098 | **PASS** |
-| `Corner1_Bracket_Front` | `Wall2_PosZ_PCB` | 23.098 | **PASS** |
-| `Corner3_Bracket_Front` | `Wall0_NegZ_PCB` | 23.098 | **PASS** |
+| `Corner0_Bracket_Rear` | `Wall1_PosX_PCB` | 10.942 | **PASS** |
+| `Corner1_Bracket_Rear` | `Wall2_PosZ_PCB` | 10.942 | **PASS** |
+| `Corner2_Bracket_Rear` | `Wall3_NegX_PCB` | 10.942 | **PASS** |
+| `Corner3_Bracket_Rear` | `Wall0_NegZ_PCB` | 10.942 | **PASS** |
+| `Corner1_Bracket_Front` | `Wall1_PosX_PCB` | 22.681 | **PASS** |
+| `Corner3_Bracket_Front` | `Wall3_NegX_PCB` | 22.681 | **PASS** |
+| `Corner2_Bracket_Front` | `Wall2_PosZ_PCB` | 22.681 | **PASS** |
+| `Corner0_Bracket_Front` | `Wall0_NegZ_PCB` | 22.681 | **PASS** |
+| `Corner1_Bracket_Rear` | `Wall1_PosX_PCB` | 22.694 | **PASS** |
+| `Corner3_Bracket_Rear` | `Wall3_NegX_PCB` | 22.694 | **PASS** |
+| `Corner2_Bracket_Rear` | `Wall2_PosZ_PCB` | 22.694 | **PASS** |
+| `Corner0_Bracket_Rear` | `Wall0_NegZ_PCB` | 22.694 | **PASS** |
+| `Corner0_Bracket_Front` | `Wall1_PosX_PCB` | 23.013 | **PASS** |
+| `Corner2_Bracket_Front` | `Wall3_NegX_PCB` | 23.013 | **PASS** |
+| `Corner1_Bracket_Front` | `Wall2_PosZ_PCB` | 23.013 | **PASS** |
+| `Corner3_Bracket_Front` | `Wall0_NegZ_PCB` | 23.013 | **PASS** |
 
 ## Corner Bracket to 7397N307 90° Swivel Push-to-Connect Elbow Clearances
 

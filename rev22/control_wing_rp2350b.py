@@ -127,6 +127,8 @@ def build_mid_and_lower_wing(ctx):
     u_mcu = place_fp("Package_DFN_QFN", "QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm",
                      "U_MCU", "RP2350B", MX, MY, angle=0.0, side="B", show_ref=False,
                      height_mm=0.90, mpn="RP2350B", zone="wing")
+    # Custom RP2350B QFN-80 body (the stock QFN-80 model is not installed, so it was missing from the 3D export)
+    set_custom_3d_model(u_mcu, "${KIPRJMOD}/3dmodels/RP2350B_QFN80.step")
     add_knockout_label("RP2350B", (MX, MY - 9.8), size=0.95, thick=0.18)
     for pnum, net in RP2350B_PINS.items():
         set_pad_net(u_mcu, pnum, net)
@@ -265,17 +267,18 @@ def build_mid_and_lower_wing(ctx):
 
     # ---- 5. J_USB + D_USB_VBUS + 27R D+/D- ----
     j_usb = place_fp("Connector_USB", "USB_B_OST_USB-B1HSxx_Horizontal",
-                     "J_USB", "USB-B", 272.0, 120.0, angle=90.0, side="B", show_ref=False,
+                     "J_USB", "USB-B", 264.6, 114.0, angle=0.0, side="B", show_ref=False,
                      height_mm=10.90, mpn="USB-B1HSW6", zone="wing")
     set_custom_3d_model(j_usb, os.path.join(STEP_CUSTOM_DIR, "USB_B_OST_USB-B1HSxx_Horizontal.step"))
     set_pad_net(j_usb, 1, "USB_VBUS"); set_pad_net(j_usb, 2, "USB_DN"); set_pad_net(j_usb, 3, "USB_DP")
     set_pad_net(j_usb, 4, "PGND"); set_pad_net(j_usb, 5, "PGND")
-    add_knockout_label("USB-B", (270.8, 103.2), size=0.88, thick=0.16)
+    add_knockout_label("USB-B", (264.5, 124.25), size=0.88, thick=0.16)
 
     d_usb = place_fp("Diode_SMD", "D_SOD-123", "D_USB_VBUS", "B5819W 40V 1A",
                      272.5, 126.8, angle=180.0, side="B", show_ref=False, height_mm=1.10, mpn="B5819W-7-F", zone="wing")
     set_pad_net(d_usb, 2, "USB_VBUS"); set_pad_net(d_usb, 1, "+5V")
-    add_ortho([pad_xy(j_usb, 1), (pad_xy(d_usb, 2)[0], pad_xy(j_usb, 1)[1]), pad_xy(d_usb, 2)], DRV_LAYER, 0.30, "USB_VBUS")
+    # Rev 2.2 USB-B fix: J_USB rotated 0 deg so the receptacle opens straight out the +X back edge.
+    add_ortho([pad_xy(j_usb, 1), (pad_xy(j_usb, 1)[0], 123.0), (pad_xy(d_usb, 2)[0], 123.0), pad_xy(d_usb, 2)], DRV_LAYER, 0.30, "USB_VBUS")
     vp_d5 = tie_via(d_usb, 1, "+5V", dx=1.4, dy=0.0)
     add_ortho([vp_d5, (vp_d5[0], 156.0), (238.0, 156.0)], pcbnew.In4_Cu, 0.30, "+5V")
 
@@ -285,8 +288,8 @@ def build_mid_and_lower_wing(ctx):
     r_udp = place_fp("Resistor_SMD", "R_0402_1005Metric", "R_USB_DP", "27R 1%",
                      266.0, 128.5, angle=0.0, side="B", show_ref=False, height_mm=0.40, mpn="ERJ-2RKF27R0X", zone="wing")
     udp_l, udp_r = set_hpad_nets(r_udp, "USB_DP_R", "USB_DP")
-    add_ortho([udn_r, (268.2, udn_r[1]), (268.2, pad_xy(j_usb, 2)[1]), pad_xy(j_usb, 2)], DRV_LAYER, 0.18, "USB_DN")
-    add_ortho([udp_r, (267.4, udp_r[1]), (267.4, pad_xy(j_usb, 3)[1]), pad_xy(j_usb, 3)], DRV_LAYER, 0.18, "USB_DP")
+    add_ortho([udn_r, (udn_r[0], 131.5), (272.6, 131.5), (272.6, 109.4), (pad_xy(j_usb, 2)[0], 109.4), pad_xy(j_usb, 2)], DRV_LAYER, 0.18, "USB_DN")
+    add_ortho([udp_r, (271.7, udp_r[1]), (271.7, 110.0), (pad_xy(j_usb, 3)[0], 110.0), pad_xy(j_usb, 3)], DRV_LAYER, 0.18, "USB_DP")
     vp_udn = tie_via(r_udn, 1 if pad_xy(r_udn, 1) == udn_l else 2, "USB_DN_R", dx=-0.8, dy=0.0)
     vp_udp = tie_via(r_udp, 1 if pad_xy(r_udp, 1) == udp_l else 2, "USB_DP_R", dx=-0.8, dy=0.0)
     route_pairs.append(("USB_DN_R", vp_udn, mcu_vias[66]))
