@@ -1,0 +1,28 @@
+{
+  "topology": "500 uF (5x 80SXV100M) + HF ceramics -- 2.2 uH IHLP5050FDER2R2M01 (DCR 4.2 mOhm) -- 500 uF (5x 80SXV100M) + HF ceramics",
+  "inductor": {
+    "mpn": "IHLP5050FDER2R2M01",
+    "L_uH": 2.2,
+    "DCR_max_mOhm": 4.2,
+    "I_rms_A": 25,
+    "I_sat_A": 33,
+    "P_loss_at_7A_W": 0.206
+  },
+  "rc_damper_comparison": {
+    "R_damp_Ohm": 0.2,
+    "C_damp_uF": 100
+  },
+  "ngspice_metrics": {
+    "i_psu_500k_undamped_db": -122.7605,
+    "i_psu_1meg_undamped_db": -134.9144,
+    "v_ratio_500k_db": -61.79366,
+    "peak_i_undamped_db": 1.963858,
+    "i_psu_500k_damped_db": -122.9996,
+    "peak_i_damped_db": 1.504083,
+    "vbus_pp_500k": 0.08853409,
+    "vin_pp_500k": 0.02777803,
+    "ipsu_pp_500k": 0.3224139,
+    "vbus_min_step": 47.38223,
+    "vbus_max_step": 47.66072
+  }
+}

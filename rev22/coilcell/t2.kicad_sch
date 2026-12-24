@@ -1,0 +1,93 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0") (uuid "ROOT") (paper "A4") (lib_symbols (symbol "Device:R"
+  (pin_numbers
+    (hide yes))
+  (pin_names
+    (offset 0))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "R"
+    (at 2.032 0 90)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Value" "R"
+    (at 0 0 90)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Footprint" ""
+    (at -1.778 0 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "Datasheet" "~"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "Description" "Resistor"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "ki_keywords" "R res resistor"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "ki_fp_filters" "R_*"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (symbol "R_0_1"
+    (rectangle
+      (start -1.016 -2.54)
+      (end 1.016 2.54)
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none))))
+  (symbol "R_1_1"
+    (pin passive line
+      (at 0 3.81 270)
+      (length 1.27)
+      (name "~"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "1"
+        (effects
+          (font
+            (size 1.27 1.27)))))
+    (pin passive line
+      (at 0 -3.81 90)
+      (length 1.27)
+      (name "~"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "2"
+        (effects
+          (font
+            (size 1.27 1.27))))))
+  (embedded_fonts no))) (symbol (lib_id "Device:R") (at 101.6 101.6 90) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fb3ce9e1-e606-484a-a1db-7fbe420eacbd")
+    (property "Reference" "R1" (at 109.6 96.6 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 109.6 106.6 0) (effects (font (size 1.27 1.27))))
+    (pin "1" (uuid "e634313a-010b-4ca1-af47-b2e070dae67f")) (pin "2" (uuid "86f832c6-51e6-4860-a699-d5ac636f6f30"))
+    (instances (project "t" (path "/ROOT" (reference "R1") (unit 1)))))
+(wire (pts (xy 101.6 97.78999999999999) (xy 101.6 92.71)) (stroke (width 0) (type default)) (uuid "c577e580-27a4-4c12-9dda-3c7802350d17"))
+(label "N" (at 101.6 92.71 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9cd96810-06c7-42b5-a60d-30d40fc8cd2d"))
+(wire (pts (xy 101.6 105.41) (xy 101.6 110.49)) (stroke (width 0) (type default)) (uuid "77515bbc-bd7e-4a9e-9be1-492a00d44e15"))
+(label "S" (at 101.6 110.49 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e0e6e10c-eea9-4d5e-b0df-776965793ca1"))
+(wire (pts (xy 105.41 101.6) (xy 110.49 101.6)) (stroke (width 0) (type default)) (uuid "a8f17697-ba83-47c0-9756-7101581354a0"))
+(label "E" (at 110.49 101.6 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "154fb1ad-f4cf-48e6-a859-5174751aa7c1"))
+(wire (pts (xy 97.78999999999999 101.6) (xy 92.71 101.6)) (stroke (width 0) (type default)) (uuid "b6a8e2da-aaef-4606-b3a6-79a680aa3c71"))
+(label "W" (at 92.71 101.6 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6172a7dc-a3ff-4fb5-b52b-bf5e4eee2279")) (sheet_instances (path "/" (page "1"))))

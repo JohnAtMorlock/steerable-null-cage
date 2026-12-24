@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Steerable-Null 64-Coil Cage — Rev 2.2 Engineering Design Report</title>
+<style>
+@page {
+  size: A4;
+  margin: 14mm 15mm 15mm 15mm;
+  @top-left {
+    content: "STEERABLE-NULL 64-COIL CAGE — REV 2.2 (SQUARE-COIL RELEASE)";
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #556070;
+    letter-spacing: 0.4px;
+  }
+  @top-right {
+    content: "ENGINEERING DOCUMENTATION";
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #556070;
+    letter-spacing: 0.4px;
+  }
+  @bottom-left {
+    content: "Consolidated 8-Layer 2 oz GaN Wall Board  •  25 °C Ambient  •  ≤ 100 °C Hard IC/FET Limit";
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #667080;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    font-size: 7.5pt;
+    font-weight: bold;
+    color: #334155;
+  }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.46;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+.cover-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%);
+  color: #f8fafc;
+  padding: 26px 28px 22px 28px;
+  border-radius: 6px;
+  border-left: 6px solid #c2410c;
+  margin-bottom: 18px;
+}
+.cover-kicker {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #fdba74;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.cover-title {
+  font-size: 20pt;
+  font-weight: bold;
+  line-height: 1.18;
+  margin: 0 0 8px 0;
+  color: #ffffff;
+}
+.cover-sub {
+  font-size: 10pt;
+  color: #cbd5e1;
+  margin: 0 0 14px 0;
+  line-height: 1.42;
+}
+.meta-grid {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  border-top: 1px solid #475569;
+  padding-top: 8px;
+}
+.meta-row { display: table-row; }
+.meta-cell {
+  display: table-cell;
+  width: 25%;
+  padding: 6px 8px 2px 0;
+  vertical-align: top;
+}
+.meta-label {
+  font-size: 7pt;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 0.6px;
+}
+.meta-val {
+  font-size: 8.8pt;
+  font-weight: bold;
+  color: #f8fafc;
+}
+h1 {
+  font-size: 13.5pt;
+  color: #0f172a;
+  border-bottom: 2px solid #c2410c;
+  padding-bottom: 4px;
+  margin: 20px 0 9px 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h2 {
+  font-size: 10.8pt;
+  color: #1e3a5f;
+  margin: 14px 0 6px 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h3 {
+  font-size: 9.6pt;
+  color: #334155;
+  margin: 10px 0 4px 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 8px 0;
+  text-align: justify;
+  hyphens: auto;
+}
+ul, ol {
+  margin: 4px 0 9px 0;
+  padding-left: 19px;
+}
+li {
+  margin-bottom: 4px;
+  text-align: justify;
+}
+table { table-layout: auto; max-width: 100%; page-break-inside: auto;
+  width: 100%;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  border-collapse: collapse;
+  margin: 9px 0 13px 0;
+  font-size: 8.1pt;
+  line-height: 1.32;
+}
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; break-inside: avoid; }
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-weight: bold;
+  text-align: left;
+  padding: 5.5px 6px;
+  border: 1px solid #334155;
+}
+tr { page-break-inside: avoid; } td {
+  padding: 4.5px 6px;
+  border: 1px solid #cbd5e1;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pass { color: #166534; font-weight: bold; }
+.warn { color: #9a3412; font-weight: bold; }
+.callout {
+  background: #f1f5f9;
+  border-left: 4px solid #1e3a5f;
+  padding: 9px 12px;
+  margin: 10px 0 12px 0;
+  border-radius: 0 4px 4px 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.callout-amber {
+  background: #fff7ed;
+  border-left: 4px solid #c2410c;
+}
+.callout-title {
+  font-weight: bold;
+  color: #0f172a;
+  margin-bottom: 3px;
+  font-size: 8.9pt;
+}
+.kpi-strip {
+  display: table;
+  width: 100%;
+  border-spacing: 6px 0;
+  margin: 10px -6px 12px -6px;
+  page-break-inside: avoid;
+}
+.kpi-card {
+  display: table-cell;
+  width: 25%;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #c2410c;
+  border-radius: 4px;
+  padding: 8px 9px;
+  vertical-align: top;
+}
+.kpi-val { white-space: nowrap;
+  font-size: 13pt;
+  font-weight: bold;
+  color: #0f172a;
+  line-height: 1.15;
+}
+.kpi-lbl {
+  font-size: 7.4pt;
+  color: #475569;
+  margin-top: 3px;
+}
+.fig {
+  margin: 10px 0 13px 0;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.fig img {
+  max-width: 100%;
+  max-height: 3.35in;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  background: #ffffff;
+}
+.fig-tall img {
+  max-height: 4.55in;
+}
+.fig-cap {
+  font-size: 8pt;
+  color: #475569;
+  margin-top: 4px;
+  text-align: left;
+  line-height: 1.38;
+}
+.two-col-figs {
+  display: table;
+  width: 100%;
+  border-spacing: 8px 0;
+  margin: 8px -8px 12px -8px;
+  page-break-inside: avoid;
+}
+.two-col-figs .fig-cell {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+  text-align: center;
+}
+.two-col-figs img {
+  width: 100%;
+  max-height: 2.4in;
+  object-fit: contain;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+}
+.page-break { page-break-before: always; break-before: page; }
+code {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 8.2pt;
+  background: #f1f5f9;
+  padding: 0.5px 3px;
+  border-radius: 2px;
+  color: #0f172a;
+}
+</style>
+</head>
+<body>
+
+<div class="cover-banner">
+  <div class="cover-kicker">Hardware Engineering Design Report &bull; Release Candidate</div>
+  <div class="cover-title">Steerable-Null 64-Coil Magnetic Cage — Rev 2.2</div>
+  <div class="cover-sub">Consolidated 8-Layer 2 oz Heavy-Copper Planar Coil Wall Board with Rounded-Square 6-Layer Coils, 16-Channel 500 kHz GaN Current-Mode H-Bridge Drivers, Input Pi-Filter, Hardware Fail-Safe Gate Sequencing, and Liquid-Cooled 6061-T6 Cold-Plate Interface</div>
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell"><div class="meta-label">Document Revision</div><div class="meta-val">Rev 2.2 (Square-Coil)</div></div>
+      <div class="meta-cell"><div class="meta-label">Board Dimensions</div><div class="meta-val">280 &times; 238 &times; 2.0 mm</div></div>
+      <div class="meta-cell"><div class="meta-label">Verification Status</div><div class="meta-val">0 DRC &bull; 0 Silk Overlaps</div></div>
+      <div class="meta-cell"><div class="meta-label">Date</div><div class="meta-val">December 24, 2026</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi-card"><div class="kpi-val">+13.53% B/&radic;W</div><div class="kpi-lbl">Rounded-square 6L coil vs. true circular coil (&minus;22.4% heat; +0.71% vs. Rev 2.1 sharp-square)</div></div>
+  <div class="kpi-card"><div class="kpi-val">1.58 / 3.16 mT/m</div><div class="kpi-lbl">Mode 1 4-wall quadrupole cusp gradient (radial / axial) across 240 &times; 240 mm clear bore</div></div>
+  <div class="kpi-card"><div class="kpi-val">1,027 W Max</div><div class="kpi-lbl">Full 4-wall Mode 1 continuous input power @ 100 &deg;C Cu incl. 330 pF snubbers (822 W @ 25 &deg;C)</div></div>
+  <div class="kpi-card"><div class="kpi-val">42.9 &deg;C T<sub>J</sub></div><div class="kpi-lbl">GaN FET junction temp on 30.1 &deg;C cold plate (&le;62.8 &deg;C w/ 50 &deg;C PCB pre-heat; &gt;37 &deg;C margin)</div></div>
+</div>
+
+<!-- SECTION 1 -->
+<h1>1. Executive Overview &amp; System Purpose</h1>
+<p>The Steerable-Null 64-Coil Magnetic Cage is a programmable, open-bore, solid-state electromagnetic testbed designed to synthesize arbitrary three-dimensional magnetic field topologies—most notably a continuously steerable zero-field magnetic null (quadrupole cusp) and a uniform Helmholtz-like bias field—inside an unobstructed <strong>240 &times; 240 mm</strong> square working volume. Rather than relying on bulky hand-wound wire bobbins and external linear current amplifiers, the cage integrates four identical, liquid-cooled printed circuit board (PCB) walls arranged as the four vertical sides of a hollow square prism. Each wall board carries a <strong>4 &times; 4 array of 16 planar heavy-copper coils</strong> etched directly across six internal and outer copper layers of an 8-layer, 2 oz (70 &mu;m) PCB, together with 16 independent closed-loop, four-quadrant synchronous buck H-bridge current drivers built from Texas Instruments <code>LMG2104R044</code> 100 V GaN half-bridge power stages. Across the four walls, the complete assembly provides <strong>64 independently addressable current channels</strong> capable of driving up to <strong>&plusmn;3.0 A continuous</strong> per coil at a 500 kHz switching frequency (1.0 MHz effective unipolar ripple).</p>
+
+<p>Because each coil's current is individually regulated in closed loop by an on-board microcontroller (<code>RP2350B</code> QFN-80) reading Kelvin-sensed shunt currents through precision <code>INA241A2</code> current-sense amplifiers and a 16-channel 12-bit SPI ADC (<code>ADS7953</code>), the user can translate the magnetic field null anywhere inside the central working region in software without moving any mechanical hardware. Rev 2.2 refines Rev 2.1&rsquo;s sharp-corner square spirals into <strong>concentric rounded-square 6-layer planar coils</strong> (+0.71% B/&radic;W over Rev 2.1 sharp-square and +13.53% B/&radic;W over true circular spirals), adds a dedicated <strong>48 V input Pi-filter</strong> to prevent 500 kHz switching ripple from propagating back into bench power supplies, upgrades the host interface to a rugged full-size <strong>USB-B receptacle</strong>, enforces a hardware <strong>3.3 V-gated <code>5V_GAN_VDD</code> fail-safe switch</strong> so the GaN drivers cannot power up before the controller is alive, and cleans up the bore-side silkscreen to a <strong>perimeter-only 4-edge metric ruler</strong> with zero silkscreen-over-pad overlaps anywhere on the board.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operating Mode</th>
+      <th>Active Walls &amp; Coils</th>
+      <th>Primary Field Metric (at &plusmn;3.0 A)</th>
+      <th>Spatial Homogeneity / Geometry</th>
+      <th>System Power (25 &deg;C / 100 &deg;C Cu)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mode 1: 4-Wall Quadrupole Cusp</strong></td>
+      <td>4 Walls (64 Coils)</td>
+      <td><strong>1.58 mT/m</strong> radial, <strong>3.16 mT/m</strong> axial gradient</td>
+      <td>Steerable 3D null across 220 &times; 220 mm active aperture (240 &times; 240 mm clear bore)</td>
+      <td class="num">822 W / 1,027 W</td>
+    </tr>
+    <tr>
+      <td><strong>Mode 2: Opposing-Wall Push-Pull</strong></td>
+      <td>2 Opposing Walls (32 Coils)</td>
+      <td><strong>0.263 mT</strong> uniform center bias field</td>
+      <td>14.6% peak-to-peak uniformity across central &Oslash;80 mm spherical ROI</td>
+      <td class="num">416 W / 518 W</td>
+    </tr>
+    <tr>
+      <td><strong>Single-Wall Bench Test</strong></td>
+      <td>1 Wall (16 Coils)</td>
+      <td><strong>180 A-turns</strong> per pocket (60 T &times; 3.0 A)</td>
+      <td>Standalone 48 V / 6 A bench bring-up &amp; thermal validation</td>
+      <td class="num">205.5 W / 256.8 W</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 2 -->
+<h1>2. Architecture &amp; Key Engineering Decisions</h1>
+<p>Every major architectural choice in Rev 2.2 was made to maximize magnetic field efficiency per watt of heat while keeping the board manufacturable on standard 8-layer heavy-copper PCB lines and safe under laboratory fault conditions. The subsections below explain the rationale behind each structural decision.</p>
+
+<h2>2.1 Rounded-Square 6-Layer Coils vs. True Circular &amp; Rev 2.1 Sharp-Square Coils</h2>
+<p>In a square 4 &times; 4 lattice with a 55.0 mm center-to-center pitch, circular coils leave four triangular corner voids unused in every pocket—wasting roughly 21.5% of the available board area. Converting the geometry to a <strong>rounded-square spiral</strong> with an outer dimension of 48.0 mm and concentric corner fillets (tapering from 5.0 mm on the outer turn down to 1.50 mm on the innermost turn so trace width and gap remain uniform around every bend) increases the enclosed magnetic dipole area by <strong>+22.6%</strong> at only a modest increase in copper path length. Full Biot-Savart and finite-volume electrical modeling proves that this geometry boosts the magnetic efficiency figure of merit <strong>B/&radic;W by +13.53%</strong> vs. true circular coils (cutting coil Joule heating by <strong>&minus;22.4%</strong> at matched field) while adding <strong>+0.71% B/&radic;W</strong> and relieving inner-corner current crowding compared to Rev 2.1&rsquo;s sharp-corner square spirals.</p>
+
+<h2>2.2 Integrated GaN Half-Bridge Power Stages (<code>LMG2104R044</code>)</h2>
+<p>Switching at 500 kHz allows the 118 &mu;H planar PCB coils themselves to serve directly as the current-smoothing filter inductors, eliminating 16 bulky discrete inductors from the board. At 500 kHz and 48 V<sub>bus</sub>, conventional silicon MOSFETs suffer prohibitive gate-drive losses (Q<sub>g</sub>) and reverse-recovery switching losses (Q<sub>rr</sub>). The Texas Instruments <code>LMG2104R044</code> integrates two 100 V, 4.4 m&Omega; enhancement-mode GaN FETs (zero reverse recovery, Q<sub>rr</sub> = 0 nC) together with their matched high-side/low-side gate drivers, bootstrap diode, and shoot-through dead-time interlock inside a single thermally enhanced 5 &times; 6 mm QFN package. Two <code>LMG2104R044</code> devices per coil form a complete four-quadrant H-bridge with an ultra-compact 8.55 mm FET-to-coil connection distance.</p>
+
+<h2>2.3 Dual-Core <code>RP2350B</code> QFN-80 Controller vs. <code>RP2040</code> &amp; Wireless MCUs (<code>ESP32</code>)</h2>
+<p>The Rev 2.2 control wing upgrades from the earlier <code>RP2040</code> to the Raspberry Pi <strong><code>RP2350B</code> in QFN-80 (48 GPIO)</strong>, eliminating external logic inverters entirely while avoiding wireless MCUs such as the <code>ESP32</code> whose 2.4 GHz RF bursts and non-deterministic RTOS interrupts degrade closed-loop current-sense accuracy. The <code>RP2350B</code> provides <strong>24 hardware PWM slices/channels plus 8 deterministic PIO state-machine PWM outputs</strong>, giving <strong>32 completely independent <code>PWMA</code>/<code>PWMB</code> drive lines</strong> (one per <code>LMG2104R044</code> half-bridge across all 16 coils). Driving both half-bridges independently enables true <strong>3-level unipolar Class-D modulation</strong>, which doubles the effective ripple frequency across every planar coil to <strong><code>f_eff = 1.0 MHz</code></strong> at a 500 kHz per-FET switching frequency—cutting coil ripple current by more than 2&times; and reducing switching losses without a single external inverter IC. Core power (<code>1.1 V</code>) is generated by the on-chip buck SMPS through a dedicated shielded <code>3.3 &mu;H</code> inductor (<code>L_MCU_VREG</code>, <code>AOTA-B201610S3R3MT</code>).</p>
+
+<h2>2.4 Rugged <code>USB-B</code> Host Interface, 48 V Input Pi-Filter &amp; Hardware <code>5V_GAN_VDD</code> Fail-Safe</h2>
+<p>Three Rev 2.2 reliability upgrades directly address common failure modes in high-power bench electronics. First, the fragile surface-mount USB-C receptacle is replaced with a through-hole, mechanically anchored <strong>full-size USB-B connector</strong> (<code>OST USB-B1HSxx</code>) that resists torque from stiff laboratory USB cables. Second, a <strong>48 V input Pi-filter</strong> (<code>C_IN</code> polymer bank, 2.2 &mu;H <code>IHLP5050FDER2R2M01</code> shielded power inductor rated at 25 A<sub>RMS</sub> / 33 A<sub>sat</sub>, and <code>C_BUS</code> polymer bank) isolates the bench power supply and cabling from the 500 kHz switching currents of the 16 H-bridges, achieving &minus;61.8 dB voltage attenuation and &minus;122.8 dB current attenuation at 500 kHz. Third, the 5 V gate-drive rail feeding all 32 <code>LMG2104R044</code> power stages (<code>5V_GAN_VDD</code>) is switched through a dedicated P-channel MOSFET load switch (<code>Q_VDD_EN</code>) driven by an N-channel supervisor stage (<code>Q_VDD_DRV</code>) whose gate is gated by both the <code>3V3</code> logic rail and an active-high <code>RP2350B</code> enable pin (<code>GAN_VDD_EN</code>) with a 10 k&Omega; pull-down. Consequently, it is physically impossible for the GaN drivers to receive 5 V bias during power-up, brownout, or MCU reset.</p>
+
+<!-- SECTION 3: DEDICATED COIL DESIGN DEEP DIVE -->
+<h1>3. Dedicated Deep Dive: 6-Layer Rounded-Square Planar Coil Design</h1>
+<p>Because the 16 planar coils dominate the board's electromagnetic performance, copper utilization, thermal dissipation, and PCB fabrication cost, the coil geometry was designed from first principles using coupled Biot-Savart magnetostatics, Greenhouse mutual-inductance summation, FastHenry 3D magnetoquasistatic impedance extraction, and 2D Finite-Volume Method (FVM) current-density modeling. This section documents every geometric parameter, current limit, trade-off, and parasitic metric of the Rev 2.2 coil.</p>
+
+<h2>3.1 Geometric Specification &amp; Stackup Allocation</h2>
+<p>Each of the 16 pockets occupies a 55.0 &times; 55.0 mm cell on an exact 4 &times; 4 grid spanning the 220 &times; 220 mm active aperture of the 280 &times; 238 mm board. Within each pocket, a <strong>10-turn rounded-square spiral</strong> is replicated across six 2 oz (70 &mu;m) copper layers—<code>F.Cu</code> (L1), <code>In1.Cu</code> (L2), <code>In2.Cu</code> (L3), <code>In3.Cu</code> (L4), <code>In4.Cu</code> (L5), and <code>In5.Cu</code> (L6)—connected in series by staggered micro-clustered through-via transitions to produce <strong>N = 60 total series turns</strong> per coil. Layer 7 (<code>In6.Cu</code>) is a <strong>trimmed local <code>PGND</code> reference and return pour</strong> placed directly beneath all 16 GaN FET pockets, the 48 V power spines, and the control wing, while intentionally pulled back from the 16 planar coil apertures to prevent eddy-current losses, while Layer 8 (<code>B.Cu</code>) hosts the 48 V power distribution, GaN H-bridges, Kelvin current sensing, and thermal interface pads facing the liquid cold plate.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Coil Parameter</th>
+      <th>Baseline (True Circular 6L)</th>
+      <th>Rev 2.2 (Rounded-Square 6L)</th>
+      <th>Engineering Impact / Rationale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Pocket Pitch / Outer Dimension</td><td>55.0 mm / &Oslash;48.0 mm</td><td><strong>55.0 mm / 48.0 &times; 48.0 mm</strong></td><td>Reclaims all 4 corner quadrants (+22.6% enclosed magnetic area)</td></tr>
+    <tr><td>Turns &times; Layers (Total Turns)</td><td>10 T &times; 6 L = 60 T</td><td><strong>10 T &times; 6 L = 60 T</strong></td><td>Identical turn count preserves 500 kHz current-ripple &amp; voltage headroom</td></tr>
+    <tr><td>Trace Width / Gap / Copper Weight</td><td>1.50 mm / 0.25 mm / 2 oz</td><td><strong>1.50 mm / 0.25 mm / 2 oz (70 &mu;m)</strong></td><td>Exceeds IPC-2221 2 oz min (0.20 mm); 0.105 mm&sup2; copper cross-section</td></tr>
+    <tr><td>Corner Fillet Schedule</td><td>Circular (R = 24.0 &rarr; 6.5 mm)</td><td><strong>Concentric 5.0 &rarr; 1.50 mm</strong></td><td>Eliminates sharp 90&deg; current crowding; uniform 0.25 mm inter-turn gap</td></tr>
+    <tr><td>DC Resistance R<sub>dc</sub> (25 &deg;C / 100 &deg;C)</td><td>1.041 &Omega; / 1.342 &Omega;</td><td><strong>1.1989 &Omega; (analytic) / 1.2214 &Omega; (FH)</strong><br/>1.5455 &Omega; / 1.5745 &Omega; @ 100 &deg;C</td><td>+15.2% wire length yields +22.6% flux area &rarr; net +13.53% B/&radic;W gain</td></tr>
+    <tr><td>Inductance L (Greenhouse / FH 3 kHz / 500 kHz)</td><td>92.1 &mu;H / 90.4 &mu;H / 87.2 &mu;H</td><td><strong>118.39 / 116.29 / 112.44 &mu;H</strong></td><td>+28.5% inductance with 3-level unipolar drive (f<sub>eff</sub> = 1.0 MHz) holds worst-case ripple to 0.107 A<sub>p-p</sub> (34.0 mA<sub>p-p</sub> nom @ 3 A)</td></tr>
+    <tr><td>AC Resistance R<sub>ac</sub> @ 500 kHz (FH)</td><td>3.84 &Omega;</td><td><strong>4.4651 &Omega;</strong></td><td>Negligible AC loss: I<sub>ripple,RMS</sub>&sup2;&middot;R<sub>ac</sub> = (0.0309)&sup2;&middot;4.465 = <strong>4.3 mW</strong> worst-case (&lt;0.5 mW nom)</td></tr>
+    <tr><td>Self-Resonant Frequency (SRF)</td><td>2.31 MHz</td><td><strong>2.013 MHz</strong></td><td>4.03&times; above 500 kHz switching fundamental; inductive &amp; well-damped</td></tr>
+    <tr><td>Max Nearest-Neighbor Coupling |k|<sub>max</sub></td><td>2.84%</td><td><strong>3.315%</strong></td><td>Easily rejected by 10 kHz closed-loop current controller on each coil</td></tr>
+    <tr><td>Peak Current Density |J|<sub>max</sub> @ 3.0 A</td><td>84.2 A/mm&sup2;</td><td><strong>90.41 A/mm&sup2;</strong> (inner corner fillet)</td><td>Nominal average J = 28.6 A/mm&sup2;; cold plate holds &Delta;T<sub>coil</sub> &lt; 25 &deg;C</td></tr>
+    <tr><td>Figure of Merit B/&radic;W</td><td>Baseline (1.000&times;)</td><td><strong>1.1353&times; (+13.53%)</strong></td><td><strong>&minus;22.4% coil Joule heating</strong> at identical magnetic field strength</td></tr>
+  </tbody>
+</table>
+
+<div class="fig">
+  <img src="../magnetics_tool/coil_6l_square_comparison.png" alt="Rev 2.1 Circular vs Rev 2.2 Rounded-Square 6L Coil Comparison" />
+  <div class="fig-cap"><strong>Figure 3.1:</strong> Direct electromagnetic and thermal comparison across true circular, Rev 2.1 sharp-corner square, and Rev 2.2 concentric rounded-square 6-layer spirals across identical 55 mm pockets. The rounded-square geometry captures +22.6% more magnetic dipole area, delivering a +13.53% improvement in B/&radic;W (&minus;22.4% coil heat at matched field) while keeping self-resonance above 2.0 MHz.</div>
+</div>
+
+<h2>3.2 Current-Density Distribution, Corner Fillets &amp; Zero-Bypass-Short Verification</h2>
+<p>At the maximum continuous operating current of <strong>3.0 A</strong>, the nominal uniform current density inside a 1.50 mm &times; 70 &mu;m copper trace is <code>J_avg = 3.0 A / 0.105 mm&sup2; = 28.57 A/mm&sup2;</code>. On an uncooled free-air PCB, 28.6 A/mm&sup2; across six stacked layers would overheat rapidly; however, because this board is clamped directly to a 6061-T6 liquid-cooled cold plate through a 0.5 mm 6.0 W/(m&middot;K) gap pad directly under every coil island, heat travels vertically only &le;1.8 mm through the FR-4 stackup into 25 &deg;C coolant rather than relying on natural convection. Even at the tightest inner fillet (R = 1.50 mm), the 2D FVM solver confirms a localized peak current density of <strong>90.41 A/mm&sup2;</strong> confined to a sub-millimeter inner arc that conducts laterally into the surrounding 2 oz copper with negligible local hot-spotting (&lt;1.5 &deg;C above average trace temperature).</p>
+
+<p>A critical layout hazard in multi-layer planar coils is accidental short-circuiting of turns by through-hole vias or component mounting holes ("bypass shorts"). In Rev 2.2, every layer-to-layer spiral transition uses a dedicated twin-via pair located strictly inside the central core or outer termination landing pad, with all 16 &times; 6 = 96 coil layers verified programmatically against the drill map and KiCad DRC to guarantee <strong>zero bypass shorts</strong> and a uniform 0.25 mm minimum trace-to-trace clearance across all 60 turns.</p>
+
+<div class="fig">
+  <img src="../magnetics_tool/coil_6l_square_layout_and_fvm.png" alt="6-Layer Rounded-Square Coil Layout and 2D FVM Current Density Heat Map" />
+  <div class="fig-cap"><strong>Figure 3.2:</strong> Multi-layer planar spiral geometry (left) and 2D Finite-Volume Method (FVM) current-density heat map at 3.0 A continuous DC (right). Concentric corner fillets (5.0 mm outer &rarr; 1.50 mm inner) preserve uniform 0.25 mm inter-turn spacing and limit peak inner-arc current crowding to 90.41 A/mm&sup2;.</div>
+</div>
+
+<!-- SECTION 4 -->
+<h1>4. Complete Theory of Operation</h1>
+<p>Each of the 16 coil channels on a wall board operates as an independent, <strong>four-quadrant, current-mode 3-level unipolar Class-D switching amplifier</strong> whose load is the 118.4 &mu;H, 1.22 &Omega; planar coil itself. From the itemized Rev 2.2 power budget (Section 7), the wall delivers 226.73 W of useful DC coil power from 256.82 W of 48 V DC input at 100 &deg;C copper—yielding an exact <strong>88.3% wall-level electrical efficiency</strong> (<strong>90.1% power-stage efficiency</strong> excluding the 3.20 W control wing) with all 32 populated 330 pF switch-node snubbers, or <strong>92.7% wall-level efficiency</strong> if snubbers are trimmed/DNI during bring-up—while regulating coil current smoothly across both positive and negative polarities (&minus;3.0 A to +3.0 A) through zero crossing without crossover distortion.</p>
+
+<h2>4.1 Four-Quadrant 3-Level Unipolar Class-D H-Bridge</h2>
+<p>In plain English, each channel behaves like a miniature high-efficiency audio amplifier—except instead of pushing music into a speaker, it pushes a steady, computer-commanded DC current into a flat copper coil. Rather than burning off extra voltage as heat like a linear dimmer, the two GaN half-bridges rapidly switch between +48 V and 0 V half a million times per second, and the coil&rsquo;s own inductance smooths those rapid pulses into a rock-steady current.</p>
+
+<p>For each coil channel, two <code>LMG2104R044</code> half-bridge stages (Phase A and Phase B) connect to the two terminals of the 60-turn coil. Because the <code>RP2350B</code> QFN-80 generates 32 independent PWM lines (<code>PWMA</code> and <code>PWMB</code>, one per half-bridge leg, with zero external inverter ICs), each leg switches at <code>f_leg = 500 kHz</code> with 180&deg; phase offset between legs to synthesize true <strong>3-level unipolar modulation</strong> (<code>+48 V</code>, <code>0 V</code> freewheel, or <code>&minus;48 V</code> across the coil). The differential voltage across the coil therefore pulses at an effective frequency of <strong><code>f_eff = 2 &times; f_leg = 1.0 MHz</code></strong>. For any commanded magnitude duty ratio <code>D &isin; [0, 1]</code> (with polarity selected by which leg leads), the average coil voltage is <code>V_coil = &plusmn;D &middot; V_bus</code>, providing up to &plusmn;48 V of slewing headroom (<code>dI/dt = 48 V / 116.3 &mu;H = 413 kA/s</code>, enabling a full &minus;3 A to +3 A reversal in under 15 &mu;s).</p>
+
+<div class="callout">
+  <div class="callout-title">3-Level Unipolar Switching Ripple &amp; AC Winding Loss Verification</div>
+  With 3-level unipolar modulation at <code>f_leg = 500 kHz</code> (<code>f_eff = 1.0 MHz</code>), worst-case peak-to-peak coil current ripple occurs at <code>D = 0.50</code> and equals <code>&Delta;I_pp,max = V_bus / (8 &middot; f_leg &middot; L_500kHz) = 48 V / (8 &times; 500 kHz &times; 112.44 &mu;H) = 0.107 A_p-p</code> (<code>I_ripple,RMS = &Delta;I_pp / (2&radic;3) = 30.9 mA_RMS</code>), yielding only <strong>4.3 mW</strong> of worst-case 500 kHz AC winding loss per coil (&lt;0.04% of DC Joule loss). At steady-state 3.0 A operation (<code>D &approx; 0.078</code>), <code>ngspice</code> (<code>sim/03_rev21_corners_and_filter.cir</code>) confirms <strong>34.0 mA<sub>p-p</sub> nominal</strong> ripple and <strong>123.1 mA<sub>p-p</sub></strong> at the worst-case corner (min L, V<sub>bus</sub> = 50.4 V, +5% high-line).
+</div>
+
+<p>Four hardware protection and commutation mechanisms operate continuously on every H-bridge cycle: <strong>(1) Internal Dead-Time &amp; Shoot-Through Interlock:</strong> Each <code>LMG2104R044</code> integrates a hardware shoot-through interlock and resistor-programmed dead-time (<code>R_DT = 20 k&Omega;</code>) so the high-side and low-side GaN FETs in a leg can never conduct simultaneously, even during nanosecond switching edges. <strong>(2) Inductive Freewheeling &amp; Bus Regeneration:</strong> During the <code>0 V</code> zero-vector intervals of 3-level modulation, coil current freewheels smoothly through both low-side (or both high-side) 4.4 m&Omega; synchronous GaN channels with minimal conduction loss; during rapid current ramp-down or polarity reversal, the H-bridge applies reverse voltage across the coil and regenerates stored magnetic energy (<code>&frac12; L I&sup2;</code>) directly back into the local 100 V X7S MLCCs and 1,000 &mu;F polymer bulk bank, where the 4&times; <code>SMDJ58A</code> TVS array caps worst-case fault dumps below 82.7 V. <strong>(3) Switch-Node RC Snubbers:</strong> Each of the 32 half-bridge switch nodes provides a series RC snubber footprint (<code>330 pF 100 V C0G</code> + <code>4.7 &Omega;</code>) to damp parasitic loop inductance ringing at 500 kHz; when populated at 330 pF, each node dissipates <code>P_snub = C_snub &middot; V_bus&sup2; &middot; f_leg = 0.380 W</code> (12.17 W/wall, accounted for in Section 7 and flagged in Section 9 for bring-up tuning/DNI or resistor upsizing). <strong>(4) Closed-Loop Current-Mode Feedback:</strong> Rather than running open-loop duty cycle, each channel closes a high-bandwidth digital current loop around its Kelvin shunt, automatically compensating for copper heating, 48 V rail droop, and neighbor mutual coupling.</p>
+
+<div class="fig-box">
+  <img src="../renders/fig05_coil_cell_hbridge_schematic.png" alt="Single-Cell GaN H-Bridge &amp; Kelvin Current-Sense Schematic" style="max-height: 355px; width: 100%; object-fit: contain;" />
+  <div class="fig-cap"><strong>Figure 4.1:</strong> Single-channel coil cell schematic (<code>kicad/coil_cell_topology.kicad_sch</code>, replicated 16&times; per wall): dual <code>LMG2104R044</code> 100 V (4.4 m&Omega;) GaN half-bridges with independent <code>PWMA</code>/<code>PWMB</code> 3-level unipolar drive from <code>RP2350B</code>, local <code>1 &mu;F / 100 V X7S</code> bus decoupling, switch-node RC snubbers, <code>1206</code> 20 m&Omega; Kelvin shunt (<code>WSLP1206R0200FEA</code>), <code>INA241A2</code> (20 V/V, <code>REF1 = REF2 = VREF_2V5 = 2.500 V</code>), and 10 kHz C0G anti-aliasing RC filter into the 16-channel <code>ADS7953</code> ADC.</div>
+</div>
+
+<h2>4.2 Closed-Loop Current Sensing &amp; Disturbance Rejection</h2>
+<p>Open-loop voltage control is completely unsuitable for precision magnetic field synthesis because copper&rsquo;s temperature coefficient of resistance (+0.393%/&deg;C) increases coil resistance by <strong>+29.5%</strong> between 25 &deg;C and 100 &deg;C, and adjacent coils couple inductively by up to <strong>|k|<sub>max</sub> = 3.315%</strong> during dynamic field steering. To lock ampere-turns (<code>NI</code>) directly regardless of temperature drift, bus voltage sag, or neighbor mutual inductance, every channel closes a deterministic digital feedback loop: <strong><code>20 m&Omega; Kelvin Shunt &rarr; INA241A2 &rarr; 10 kHz C0G RC Filter &rarr; ADS7953 12-Bit SPI ADC &rarr; RP2350B PI Controller &rarr; Independent PWMA/PWMB Duty Update</code></strong>.</p>
+
+<p>Each channel places a low-inductance <strong>20 m&Omega; (&plusmn;1%, 1 W) 1206 four-terminal Kelvin shunt resistor</strong> (<code>WSLP1206R0200FEA</code>) in series with the coil. A dedicated Texas Instruments <code>INA241A2</code> bidirectional current-sense amplifier (gain = 20 V/V, 1.1 MHz bandwidth, &gt;120 dB enhanced PWM rejection up to 110 V common-mode) amplifies the shunt voltage around a precision <strong>2.500 V midpoint</strong> driven directly by tying <code>REF1 = REF2 = VREF_2V5</code> from the <code>REF3025</code> 2.500 V (&plusmn;0.2%) reference. The <code>ADS7953</code> 12-bit SPI ADC operates in its <strong><code>2&times;VREF</code> (0–5.000 V)</strong> input range (1.22 mV/LSB &rarr; 3.05 mA/LSB at 0.400 V/A overall transresistance). At &plusmn;3.0 A, the shunt drops &plusmn;60 mV and the <code>INA241A2</code> outputs <strong><code>2.500 V &plusmn; 1.200 V = 1.300 V to 3.700 V</code></strong> nominal (<code>V_adc_avg = 3.848 V</code> in <code>sim/03</code> at its 3.374 A nominal average; exact +3.00 A maps to 3.700 V), leaving generous headroom below the 5.000 V rail for over-current detection up to +6.25 A. A single-pole 10 kHz RC anti-aliasing filter (1.6 k&Omega; + 10 nF ultra-linear C0G/NP0 dielectric) strips the 1.0 MHz effective unipolar switching residual down to sub-LSB levels before ADC sampling.</p>
+
+<h2>4.3 Power Tree, Input Pi-Filter &amp; Hardware <code>5V_GAN_VDD</code> Fail-Safe Sequencing</h2>
+<p>Primary 48 V DC enters the control wing through a 2-pin 5.08 mm 24 A pluggable terminal block (<code>J_PWR</code>, silk-labeled <code>+</code> and <code>&minus;</code>), immediately protected against inductive load-dump transients by four parallel unidirectional 58 V SMDJ58A TVS diodes (<code>D_TVS1–4</code>) and filtered by the Pi-network (<code>C_IN1–2</code>, <code>L_PI = 2.2 &mu;H</code>, <code>C_BUS1–2</code>). From the filtered 48 V bus, a wide-input synchronous buck converter (<code>U_BUCK = LM5164DDAR</code>, 100 V rated, compact hot-loop layout) steps 48 V down to a clean <strong>5.0 V</strong> intermediate rail. A low-dropout regulator (<code>U_LDO = TLV76733</code>) generates the <strong>3.3 V</strong> digital rail for the <code>RP2350B</code>, <code>W25Q16JVSSIQ</code> (16 Mbit / 2 MB QSPI Flash) QSPI flash, <code>TCA9535</code> I/O expander, and <code>ADS7953</code> ADC. Crucially, the 5 V gate-drive rail to all 32 GaN stages (<code>5V_GAN_VDD</code>) does not tap 5 V directly; instead, it passes through P-channel MOSFET <code>Q_VDD_EN</code> (<code>Si2301CDS</code>), which is only pulled ON when N-channel driver <code>Q_VDD_DRV</code> receives a logic-high <code>GAN_VDD_EN</code> command from the booted <code>RP2350B</code>. Four wing status LEDs (<code>48V</code>, <code>5V</code>, <code>3V3</code>, <code>DIG</code>) provide instant visual confirmation of power-rail sequencing during bench bring-up.</p>
+
+<h2>4.4 Telemetry, Fault Handling &amp; Four-Wall Synchronization</h2>
+<p>Each wall monitors local thermal health via four I&sup2;C digital temperature sensors (<code>TMP1075</code>) placed on the power wing and near the hottest central coil pocket, plus two 16-bit I&sup2;C GPIO expanders (<code>TCA9535</code>) that aggregates per-channel fault/enable lines and board address jumpers. All four walls daisy-chain or star-connect via the 10-pin <code>J_SPI</code> header (silk-labeled pin-by-pin: <code>3V3, SCK, MOSI, CS, SYNC</code> and <code>GND, MISO, FLT, EN, GND</code>). A shared hardware <code>SYNC</code> pulse locks all 64 PWM timers across the four walls to a common phase epoch, while a wired-OR active-low <code>FLT</code> line allows any single wall detecting over-temperature or over-current to halt all 64 channels across the cage within one control cycle.</p>
+
+<!-- SECTION 5 -->
+<h1>5. Subsystem Breakdown &amp; Tight-Tolerance Component Justification</h1>
+<p>Every passive and active component on Rev 2.2 was selected with explicit electrical, thermal, and tolerance budgets. In accordance with engineering review standards, the table below summarizes every subsystem and documents the specific engineering justification for all tight-tolerance or specialized parts (such as 0.1% resistors, C0G capacitors, and 100 V high-voltage ceramics).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Subsystem</th>
+      <th>Key Components</th>
+      <th>Function &amp; Tight-Tolerance / Special-Part Justification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>48 V Input &amp; Pi-Filter</strong></td>
+      <td><code>J_PWR</code> (24 A), 4&times; <code>SMDJ58A</code>, 10&times; 100 &mu;F / 80 V polymer (<code>80SXV100M</code>, 5 front + 5 back), <code>L_PI</code> 2.2 &mu;H (<code>IHLP5050FDER2R2M01</code>)</td>
+      <td>Absorbs 500 kHz H-bridge ripple and load-dump energy. <strong>80 V aluminum polymer</strong> caps provide 1.67&times; voltage margin at 48 V<sub>nom</sub> with ultra-low ESR (22 m&Omega;) and 105 &deg;C lifetime; 25 A<sub>RMS</sub> / 33 A<sub>sat</sub> shielded inductor prevents saturation even during 4-wall simultaneous current steps.</td>
+    </tr>
+    <tr>
+      <td><strong>5 V Buck &amp; 3.3 V LDO</strong></td>
+      <td><code>LM5164DDAR</code> (100 V, 1 A), <code>TLV76733</code> (3.3 V, 1 A), <code>Si2301CDS</code>/<code>2N7002</code> fail-safe</td>
+      <td>Generates auxiliary bias from 48 V<sub>bus</sub> without an external logic supply. <strong>0.1% Panasonic ERA-3A feedback resistors</strong> hold <code>V_5V</code> within &plusmn;1.2% so the <code>LMG2104R044</code> GaN gate-drive voltage stays strictly inside its narrow 4.75–5.25 V optimal window (GaN V<sub>GS,max</sub> = 6.0 V).</td>
+    </tr>
+    <tr>
+      <td><strong>16&times; GaN H-Bridges</strong></td>
+      <td>32&times; <code>LMG2104R044</code>, 18&times; 1 &mu;F / 100 V <strong>X7S</strong> (<code>0805</code>) + 32&times; 100 nF / 100 V X7R</td>
+      <td>Four-quadrant 500 kHz coil drivers. <strong>100 V X7S/X7R MLCCs</strong> are mandatory because 48 V DC bias causes severe capacitance derating on 63 V parts; 100 V rating gives &gt;2.0&times; voltage safety factor and preserves low high-frequency loop impedance directly across each QFN's VIN/PGND pins.</td>
+    </tr>
+    <tr>
+      <td><strong>Kelvin Current Sense</strong></td>
+      <td>16&times; 20 m&Omega; <strong>1% 1 W</strong> 1206 shunt (<code>WSLP1206R0200FEA</code>), 16&times; <code>INA241A2</code>, <code>REF3025</code> (<code>VREF_2V5</code> = 2.500 V), <strong>0.1%</strong> rail dividers, <strong>C0G</strong> RC filter</td>
+      <td><strong>1% 20 m&Omega; 1 W shunts</strong> dissipate only 0.18 W at 3 A (5.5&times; power safety factor) to minimize self-heating TCR drift. <code>REF3025</code> drives <code>INA241A2</code> <code>REF1 = REF2 = VREF_2V5 = 2.500 V</code> (&plusmn;0.2%) directly for the <code>ADS7953</code> <code>2&times;VREF</code> (0–5.000 V) range without external midpoint dividers, while <strong>0.1% ERA-3A resistors</strong> scale the 48 V / 5 V / 3.3 V rail-sense ADC channels accurately. <strong>C0G/NP0</strong> filter capacitors eliminate voltage-coefficient distortion and microphonics.</td>
+    </tr>
+    <tr>
+      <td><strong>Control &amp; Telemetry Wing</strong></td>
+      <td><code>RP2350B</code>, <code>W25Q16JVSSIQ</code> (16 Mbit / 2 MB QSPI Flash), <code>ADS7953</code> (16-ch 12-bit ADC), 2&times; <code>TCA9535</code> (32-ch fault capture), 4&times; <code>TMP1075</code>, <code>USB-B</code>, <code>J_SPI</code></td>
+      <td>Runs 16-channel closed-loop PI current control, 500 kHz phase-interleaved PWM, USB host command protocol, thermal interlock, and multi-wall hardware <code>SYNC</code>/<code>FLT</code> bus.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 6 -->
+<h1>6. SPICE Simulation Verification (Worst-Case Corners &amp; Pi-Filter)</h1>
+<p>Three dedicated SPICE simulation decks in <code>sim/</code> validate the Rev 2.2 power stage, input filter, fault clamp, and analog current-sense chain across nominal and worst-case component corners (minimum/maximum L, C, ESR, and bus voltage tolerances):</p>
+
+<ul>
+  <li><strong>Rev 2.2 Input Pi-Filter (<code>sim/04_rev22_input_pi_filter.cir</code>):</strong> Modeled with realistic parasitic ESR/ESL on the 48 V source cabling, polymer banks, and 2.2 &mu;H <code>IHLP5050FDER2R2M01</code> inductor under full 16-channel 500 kHz switching load. AC sweep confirms <strong>&minus;61.79 dB voltage attenuation</strong> and <strong>&minus;122.8 dB current attenuation</strong> at 500 kHz, with a benign damped resonance peak of only <strong>+1.96 dB at 2.51 kHz</strong> (far below the 500 kHz switching frequency and safely above the control-loop bandwidth). Transient steady-state ripple is <strong>88.5 mV<sub>p-p</sub></strong> on the local 48 V bus and just <strong>27.8 mV<sub>p-p</sub></strong> at the power-supply input terminals; a <strong>3 &rarr; 7 A</strong> load step stays bounded within <strong>47.38–47.66 V</strong> (278.5 mV excursion, with no external RC damper populated on the BOM).</li>
+  <li><strong>Load-Dump &amp; Inductive Fault Clamp (<code>sim/02_rev21_fault_clamp.cir</code>):</strong> Simulates a 200 A / 150 &mu;s external surge (<code>I_surge</code>) plus a 4.5 A shorted-coil over-current trip alongside an abrupt emergency shutdown of all 16 coils from 3.0 A simultaneous current, dumping stored magnetic energy (<code>16 &times; &frac12; L I&sup2; = 8.5 mJ</code>) plus supply cable inductance back into the bus polymer bank and 4&times; <code>SMDJ58A</code> TVS array. Peak bus voltage clamps cleanly at <strong>77.53 V nominal</strong> and <strong>82.66 V worst-case corner</strong> (min capacitance, max TVS clamping voltage, +54 V high-line input)—maintaining a <strong>17.3 V safety margin</strong> below the 100 V absolute maximum rating of both <code>LMG2104R044</code> and <code>LM5164</code>.</li>
+  <li><strong>Current-Sense RC Filter &amp; Worst-Case Corners (<code>sim/03_rev21_corners_and_filter.cir</code>):</strong> Evaluates PWM switching ripple and anti-aliasing filter attenuation across min/max L, C, and R corners at 500 kHz switching (1.0 MHz effective unipolar ripple). Peak-to-peak coil current ripple measures <strong>34.0 mA<sub>p-p</sub> nominal</strong> and <strong>123.1 mA<sub>p-p</sub> worst-case corner</strong> (min L, max V<sub>bus</sub> = 50.4 V / +5%), while the <code>INA241A2</code> + C0G RC filter stage outputs <strong><code>V_adc_avg = 3.848 V</code></strong> at the simulation&rsquo;s 3.374 A nominal average (3.700 V at exact +3.00 A) with clean sub-LSB switching ripple at the <code>ADS7953</code> input.</li>
+</ul>
+
+<div class="fig">
+  <img src="fig_pi_filter_sim.png" alt="Rev 2.2 48V Input Pi-Filter AC Bode and Transient Simulation Results" />
+  <div class="fig-cap"><strong>Figure 6.1:</strong> SPICE verification of the Rev 2.2 48 V input Pi-filter (<code>sim/04_rev22_input_pi_filter.cir</code>). Left: AC transfer magnitude showing +1.96 dB resonance at 2.51 kHz and &minus;61.79 dB voltage / &minus;122.76 dB current attenuation at 500 kHz. Right: steady-state switching ripple and full-load transient response.</div>
+</div>
+
+<!-- SECTION 7 -->
+<h1>7. Full Input Power Budget (1-Wall &amp; 4-Wall Cage)</h1>
+<p>Accurate power-supply sizing requires evaluating both cold-start copper (25 &deg;C, R<sub>dc</sub> = 1.221 &Omega;) and worst-case continuous hot copper (100 &deg;C, R<sub>dc</sub> = 1.575 &Omega;) across all operating modes. Every loss mechanism—coil DC Joule heating, coil 1.0 MHz effective unipolar AC ripple loss, GaN conduction and switching losses (32 half-bridges per wall), <strong>populated switch-node RC snubbers</strong> (32 &times; 330 pF &times; 48&sup2; &times; 500 kHz = 12.17 W/active wall), 20 m&Omega; shunt dissipation, 48 V bus/inductor copper loss, and the 5 V / 3.3 V logic/gate-drive rail (3.20 W per active wall; 2.00 W logic-only per idle wall in Mode 2)—is summed below.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:28%">Power Budget Component</th>
+      <th class="num" style="width:13%">1 Wall<br/>25 &deg;C</th>
+      <th class="num" style="width:14%">1 Wall<br/>100 &deg;C</th>
+      <th class="num" style="width:15%">4-Wall M2<br/>100 &deg;C</th>
+      <th class="num" style="width:15%">4-Wall M1<br/>25 &deg;C</th>
+      <th class="num" style="width:15%">4-Wall M1<br/>100 &deg;C</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Coil DC Joule Loss (16 &times; I&sup2;R<sub>dc</sub> @ 3.0 A)</td><td class="num">175.88 W</td><td class="num">226.73 W</td><td class="num">453.46 W</td><td class="num">703.53 W</td><td class="num">906.91 W</td></tr>
+    <tr><td>Coil AC Ripple Loss (1.0 MHz eff., 16 &times; 4.3 mW)</td><td class="num">0.07 W</td><td class="num">0.07 W</td><td class="num">0.14 W</td><td class="num">0.27 W</td><td class="num">0.27 W</td></tr>
+    <tr><td>GaN H-Bridge Cond + Sw (32 &times; LMG2104R044)</td><td class="num">10.56 W</td><td class="num">11.04 W</td><td class="num">22.08 W</td><td class="num">42.24 W</td><td class="num">44.16 W</td></tr>
+    <tr><td>Switch-Node RC Snubbers (32 &times; 330 pF @ 48 V)</td><td class="num">12.17 W</td><td class="num">12.17 W</td><td class="num">24.33 W</td><td class="num">48.66 W</td><td class="num">48.66 W</td></tr>
+    <tr><td>Kelvin Shunts (16 &times; 0.18 W) + Bus/L<sub>PI</sub> DCR</td><td class="num">3.61 W</td><td class="num">3.61 W</td><td class="num">7.22 W</td><td class="num">14.44 W</td><td class="num">14.44 W</td></tr>
+    <tr><td>Aux 5 V Gate + 3.3 V Wing (3.2 W act / 2.0 W idle)</td><td class="num">3.20 W</td><td class="num">3.20 W</td><td class="num">10.40 W</td><td class="num">12.80 W</td><td class="num">12.80 W</td></tr>
+    <tr style="font-weight:bold; background:#e2e8f0;">
+      <td>Total Continuous DC Input Power</td>
+      <td class="num">205.5 W</td>
+      <td class="num">256.8 W</td>
+      <td class="num">517.6 W</td>
+      <td class="num">821.9 W</td>
+      <td class="num">1,027.2 W</td>
+    </tr>
+    <tr><td>DC Input Current at 48.0 V Nominal</td><td class="num">4.28 A</td><td class="num">5.35 A</td><td class="num">10.78 A</td><td class="num">17.12 A</td><td class="num">21.40 A</td></tr>
+  </tbody>
+</table>
+
+<div class="callout callout-amber">
+  <div class="callout-title">Recommended System Power Supply Sizing &amp; Efficiency</div>
+  For full 4-wall Mode 1 continuous operation at 100 &deg;C hot copper including populated 330 pF snubbers (<strong>1,027.2 W / 21.40 A</strong>), size the primary bench supply at <strong>48 V / 25 A (1,200 W)</strong> (e.g., Mean Well RSP-1500-48 or TDK-Lambda Genesys+ 60V/25A), providing <strong>+16.8% continuous headroom</strong>. Single-wall bench bring-up (256.8 W / 5.35 A max) is comfortably served by a standard <strong>48 V / 6 A (300 W)</strong> lab supply. Derived wall electrical efficiency is <strong>88.3%</strong> (226.7 W coil / 256.8 W input) with 330 pF snubbers populated, rising to <strong>92.7%</strong> if snubbers are left DNI or trimmed during bring-up.
+</div>
+
+<div class="fig">
+  <img src="fig_power_budget.png" alt="1-Wall and 4-Wall Mode 1 / Mode 2 System Input Power Budget" style="max-height: 280px;" />
+  <div class="fig-cap"><strong>Figure 7.1:</strong> Detailed input power breakdown across single-wall bench testing, 4-wall Mode 2 push-pull operation (2 active + 2 idle walls), and 4-wall Mode 1 quadrupole cusp operation at both 25 &deg;C ambient and 100 &deg;C worst-case hot copper (including populated 330 pF switch-node snubbers).</div>
+</div>
+
+<!-- SECTION 8 -->
+<h1>8. Thermal Analysis &amp; Liquid Cold-Plate Interface</h1>
+<p>All thermal estimates are anchored to the mandatory <strong>25.0 &deg;C ambient / coolant inlet baseline</strong> and enforced against a hard <strong>&le;100 &deg;C junction temperature ceiling</strong> on every FET and IC. Every row below strictly satisfies <code>T_est = T_ref + P_diss &times; R_&theta;</code>. Because a single wall dissipates up to <strong>256.8 W</strong> continuously across its 220 &times; 220 mm active area (~0.53 W/cm&sup2; average heat flux), Rev 2.2 mates directly to a CNC-machined <strong>6061-T6 aluminum liquid cold plate</strong> (documented in <code>mechanical/COLD_PLATE_DFM_REPORT.pdf</code>) using stepped milled pockets: raised coil islands contact the PCB backside through a 1.0 mm (compressed to 0.85 mm), 5.0 W/(m&middot;K) silicone gap pad (<code>1272N42</code>), while a &minus;1.30 mm recessed FET valley couples the <code>LMG2104R044</code> and <code>INA241A2</code> packages via a 1.5 mm compliant gap pad (<code>1272N43</code>) into the 30.1 &deg;C bulk aluminum plate.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Thermal Node (25.0 &deg;C Inlet / Ambient)</th>
+      <th class="num">T<sub>ref</sub></th>
+      <th class="num">P<sub>diss</sub></th>
+      <th class="num">R<sub>&theta;</sub></th>
+      <th class="num">T<sub>est</sub> = T<sub>ref</sub>+P&middot;R<sub>&theta;</sub></th>
+      <th class="num">Limit</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Cold-Plate Bulk Aluminum (1.5 L/min H<sub>2</sub>O)</td><td class="num">25.0 &deg;C</td><td class="num">256.8 W</td><td class="num">0.020 &deg;C/W</td><td class="num"><strong>30.1 &deg;C</strong></td><td class="num">&le; 60 &deg;C</td><td class="pass">PASS (+29.9 &deg;C)</td></tr>
+    <tr><td>6-Layer Planar Coil Stack (14.17 W/pocket)</td><td class="num">30.1 &deg;C</td><td class="num">14.17 W</td><td class="num">2.60 &deg;C/W</td><td class="num"><strong>66.9 &deg;C</strong></td><td class="num">&le; 130 &deg;C</td><td class="pass">PASS (+63.1 &deg;C)</td></tr>
+    <tr><td><code>LMG2104R044</code> H-Bridge (0.69 W/ch, 2 ICs)*</td><td class="num">30.1 &deg;C</td><td class="num">0.69 W</td><td class="num">18.5 &deg;C/W</td><td class="num"><strong>42.9 &deg;C</strong></td><td class="num">&le; 100 &deg;C</td><td class="pass">PASS (+57.1 &deg;C)</td></tr>
+    <tr><td><code>LM5164DDAR</code> 48 V &rarr; 5 V Buck IC (wing)</td><td class="num">25.0 &deg;C</td><td class="num">0.42 W</td><td class="num">42.0 &deg;C/W</td><td class="num"><strong>42.6 &deg;C</strong></td><td class="num">&le; 100 &deg;C</td><td class="pass">PASS (+57.4 &deg;C)</td></tr>
+    <tr><td><code>TLV76733</code> 5 V &rarr; 3.3 V LDO (SOT-223, wing)</td><td class="num">25.0 &deg;C</td><td class="num">0.34 W</td><td class="num">55.0 &deg;C/W</td><td class="num"><strong>43.7 &deg;C</strong></td><td class="num">&le; 100 &deg;C</td><td class="pass">PASS (+56.3 &deg;C)</td></tr>
+    <tr><td><code>RP2350B</code> / <code>ADS7953</code> / <code>INA241A2</code> (each)</td><td class="num">25.0 &deg;C</td><td class="num">0.18 W</td><td class="num">48.0 &deg;C/W</td><td class="num"><strong>33.6 &deg;C</strong></td><td class="num">&le; 100 &deg;C</td><td class="pass">PASS (+66.4 &deg;C)</td></tr>
+    <tr><td>20 m&Omega; 1206 Shunt (<code>WSLP1206R0200FEA</code>)</td><td class="num">30.1 &deg;C</td><td class="num">0.18 W</td><td class="num">35.0 &deg;C/W</td><td class="num"><strong>36.4 &deg;C</strong></td><td class="num">&le; 100 &deg;C</td><td class="pass">PASS (+63.6 &deg;C)</td></tr>
+  </tbody>
+</table>
+<p style="font-size: 7.8pt; color: #475569; margin-top: -4px;">*Even under a conservative local PCB pre-heating assumption of <code>T_board = 50.0 &deg;C</code> adjacent to a hot coil pocket, <code>T_J,FET = 50.0 + 0.69 &times; 18.5 = 62.8 &deg;C</code> (still 37.2 &deg;C below the 100 &deg;C hard ceiling).</p>
+
+<div class="pass-box"><strong>Mechanical &amp; Coolant Plumbing Interface (Rear-Tail 4-Wall Assembly):</strong> Each 280 &times; 238 mm wall PCB mounts to its 232 &times; 238 mm 6061-T6 liquid cold plate rotated 90&deg; in-plane so all four 48 mm control tails project cleanly out the rear (<code>Y = 232..280 mm</code>), yielding an unobstructed <strong>240.0 &times; 240.0 mm</strong> clear square bore. Coolant enters and exits through two front 1/4&Prime; NPT ports fitted with liquid-rated <strong>McMaster-Carr <code>7397N307</code></strong> short 90&deg; swivel push-to-connect elbows (nickel-plated brass, Buna-N O-ring, 290 psi @ 72 &deg;F) and <strong><code>5648K</code>-series 10 mm OD firm polyurethane tubing</strong> routed rearward to the manifold. FreeCAD exact B-Rep verification across all <strong>378 body pairs</strong> confirms <strong>PASS &mdash; 0 UNINTENDED COLLISIONS</strong> (<code>10.855 mm</code> min bracket-to-PCB clearance, <code>1.185 mm</code> min bracket-to-<code>7397N307</code> elbow clearance).</div>
+
+<!-- SECTION 9 -->
+<h1>9. Full V / I / P / T Component Derating Table &amp; Layout Walkthrough</h1>
+<p>The table below audits voltage (V), current (I), power (P), and temperature (T) stress across every major component family against the project&rsquo;s <strong>2&times; safety factor</strong> target wherever practical and the strict <strong>&le;100 &deg;C</strong> semiconductor junction ceiling.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Component / Ref</th>
+      <th>Rated V / I / P</th>
+      <th>Worst-Case Stress</th>
+      <th>Safety Factor</th>
+      <th>Max T<sub>op</sub> / Limit</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>LMG2104R044</code> (U1A–U16B)</td><td>100 V / 15 A<sub>pk</sub> / 150 &deg;C</td><td>82.7 V<sub>fault</sub> (48 V<sub>nom</sub>) / 3.1 A</td><td>2.08&times; V<sub>nom</sub>, 4.8&times; I</td><td>42.9 &deg;C / 100 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td><code>LM5164DDAR</code> (U_BUCK)</td><td>100 V / 1.0 A / 150 &deg;C</td><td>82.7 V<sub>fault</sub> (48 V<sub>nom</sub>) / 0.45 A</td><td>2.08&times; V<sub>nom</sub>, 2.2&times; I</td><td>42.6 &deg;C / 100 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td><code>L_BUCK</code> 68 &mu;H (<code>SRN6045TA-680M</code>)</td><td>1.5 A<sub>sat</sub> / 1.5 A<sub>RMS</sub></td><td>0.45 A<sub>max</sub> (5 V rail)</td><td><strong>3.33&times; I</strong></td><td>35.0 &deg;C / 125 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td><code>TLV76733</code> (U_LDO)</td><td>5.5 V / 1.0 A / 125 &deg;C</td><td>5.0 V / 0.20 A / 0.34 W</td><td>5.0&times; I, 3.5&times; P</td><td>43.7 &deg;C / 100 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td><code>Q_VDD_EN</code> (<code>Si2301CDS</code>)</td><td>&minus;30 V / &minus;4.0 A / 1.4 W</td><td>&minus;5.0 V / &minus;0.45 A / 0.02 W</td><td>6.0&times; V, 8.9&times; I</td><td>31.0 &deg;C / 100 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td><code>INA241A2</code> (U1_INA–U16_INA)</td><td>110 V<sub>CM</sub> / 5.5 V<sub>S</sub></td><td>82.7 V<sub>fault</sub> / 3.3 V<sub>S</sub></td><td>2.29&times; V<sub>CM,nom</sub></td><td>33.6 &deg;C / 100 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td>20 m&Omega; Shunts (<code>WSLP1206R0200FEA</code>)</td><td>1.0 W / 7.0 A / 155 &deg;C</td><td>0.18 W / 3.0 A</td><td><strong>5.56&times; P</strong>, 2.3&times; I</td><td>36.4 &deg;C / 100 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td>1 &mu;F MLCCs (18&times; 0805 Bus Bypass)</td><td>100 V X7S / 125 &deg;C</td><td>48 V<sub>nom</sub> (82.7 V<sub>fault</sub>)</td><td><strong>2.08&times; V<sub>nom</sub></strong></td><td>48.0 &deg;C / 100 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td>100 &mu;F Polymer (10&times; <code>80SXV100M</code>)*</td><td>80 V / 4.2 A<sub>RMS</sub> ea</td><td>48 V<sub>nom</sub> / 0.8 A<sub>RMS</sub> ea</td><td>1.67&times; V*, 5.2&times; I<sub>RMS</sub></td><td>39.0 &deg;C / 105 &deg;C</td><td class="pass">WAIVER*</td></tr>
+    <tr><td><code>D_TVS1–4</code> (4&times; <code>SMDJ58A</code>)</td><td>58 V<sub>RWM</sub> / 3 kW pk ea</td><td>48 V<sub>nom</sub> / 82.7 V<sub>clamp</sub></td><td>1.21&times; V<sub>RWM</sub>, 12 kW pk</td><td>35.0 &deg;C / 150 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td><code>L_PI</code> 2.2 &mu;H (<code>IHLP5050FDER2R2M01</code>)</td><td>25 A<sub>RMS</sub> / 33 A<sub>sat</sub></td><td>5.35 A<sub>DC</sub> (1-wall)</td><td><strong>4.67&times; I<sub>RMS</sub></strong>, 6.2&times; I<sub>sat</sub></td><td>36.0 &deg;C / 125 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td>Snubber Caps (32&times; <code>C0603C331J1GACTU</code>)</td><td>330 pF / 100 V C0G</td><td>48 V<sub>nom</sub> (82.7 V<sub>fault</sub>)</td><td><strong>2.08&times; V<sub>nom</sub></strong></td><td>40.0 &deg;C / 125 &deg;C</td><td class="pass">PASS</td></tr>
+    <tr><td>Snubber Res (32&times; <code>ERJ-3GEYJ4R7V</code>)**</td><td>4.7 &Omega; / 0.10 W (0603)</td><td>0.380 W @ 330 pF, 48 V</td><td>0.26&times; P** (action req.)</td><td>&gt;100 &deg;C if 330 pF</td><td class="fail">DNI/TUNE**</td></tr>
+    <tr><td><code>J_PWR</code> 5.08 mm Terminal</td><td>300 V / 24 A</td><td>48 V / 5.35 A</td><td><strong>4.49&times; I</strong></td><td>32.0 &deg;C / 105 &deg;C</td><td class="pass">PASS</td></tr>
+  </tbody>
+</table>
+<p style="font-size: 7.6pt; color: #334155; margin-top: -4px;"><strong>*80 V Bulk Cap Engineering Waiver:</strong> The <code>80SXV100M</code> aluminum polymer capacitors operate at 1.67&times; nominal voltage margin (80 V / 48 V) rather than 2.0&times; because 100 V polymer cans with &le;22 m&Omega; ESR do not exist in the 10 &times; 12.6 mm footprint; the 4&times; <code>SMDJ58A</code> TVS array clamps worst-case load dumps to 77.53 V nominal (82.66 V brief &lt;150 &mu;s corner @ +54 V, within polymer surge capability).<br/>
+<strong>Switch-Node Snubber Bring-Up Action:</strong> At 330 pF / 48 V / 500 kHz, each snubber resistor dissipates 0.380 W, exceeding a standard 0.10 W 0603 rating. Populate <code>C1A_SN..C16B_SN</code> as <strong>DNI</strong> for initial bring-up; if switch-node probing shows ringing requiring damping, install <code>&le;100 pF</code> C0G (0.115 W) paired with a 0.25–0.33 W anti-surge 0603 resistor (e.g., <code>ERJ-PA3J4R7V</code>), or reserve 1206 1 W snubber pads in Rev 2.3.</p>
+
+<h2>9.1 Layout, Silkscreen Audit &amp; 8-Layer Stackup Visual Walkthrough</h2>
+<p>Rev 2.2 enforces strict blackout silkscreen readability and zero-defect geometric hygiene. On the bore-facing top side (<code>F.SilkS</code>), all interior grid lines and center crosshairs were removed so the 16 matte-black rounded-square coils remain completely unobstructed, framed solely by an outward 4-edge 1/5/10 mm perimeter metric ruler. On the component-bearing bottom side (<code>B.SilkS</code>), a programmatic geometric audit across all <strong>158 silkscreen text items</strong> and <strong>1,816 pads</strong> verified <strong>0 orientation/mirroring issues, 0 silkscreen-over-pad overlaps, and 0 silkscreen-over-silkscreen collisions</strong>, paired with <strong>0 KiCad DRC errors, 0 warnings, and 0 unconnected nets</strong>. Every connector (<code>J_PWR</code> polarity <code>+</code>/<code>&minus;</code>, <code>USB-B</code>, 10-pin <code>J_SPI</code> pinout) and every major IC (<code>LM5164</code>, <code>TLV76733</code>, <code>REF3025</code>, <code>RP2350B</code>, <code>ADS7953</code>, <code>TCA9535</code>, <code>INA241</code>, <code>U1A–U16B</code>) carries a crisp native knockout badge oriented strictly left-to-right.</p>
+
+<div class="two-col-figs">
+  <div class="fig-cell">
+    <img src="../renders/fig00_top_bore.png" alt="Rev 2.2 Top Bore-Facing Side" />
+    <div class="fig-cap"><strong>Figure 9.1 (Top / Bore Side):</strong> Matte-black 16&times; rounded-square coil array with clean perimeter-only 4-edge metric ruler and unobstructed coil faces.</div>
+  </div>
+  <div class="fig-cell">
+    <img src="../renders/fig01_bottom_gan_heatsink_side.png" alt="Rev 2.2 Bottom GaN and Control Wing Side" />
+    <div class="fig-cap"><strong>Figure 9.2 (Bottom / Cold-Plate Side):</strong> 16 symmetrical GaN H-bridge pockets, control wing with <code>USB-B</code>, 48 V Pi-filter, <code>5V_GAN_VDD</code> fail-safe, and verified zero-overlap knockout silkscreen.</div>
+  </div>
+</div>
+
+<div class="fig">
+  <img src="../renders/fig02_all_layers_art.png" alt="Rev 2.2 All 8 Copper Layers and Silkscreen Contact Sheet" style="max-height: 360px; width: 100%;" />
+  <div class="fig-cap"><strong>Figure 9.3:</strong> Complete 8-layer copper and silkscreen contact sheet (<code>F.Cu</code> through <code>B.Cu</code> plus <code>F.SilkS</code> / <code>B.SilkS</code>). Layers 1–6 form the 60-turn rounded-square coil stack, Layer 7 (<code>In6.Cu</code>) is the trimmed local <code>PGND</code> reference/return pour beneath the FET pockets, power spines, and control wing (pulled back from coil apertures to prevent eddy currents), and Layer 8 (<code>B.Cu</code>) carries the GaN power stages, Kelvin shunts, and control wing.</div>
+</div>
+
+<h2>9.2 Staged Bench Bring-Up &amp; Verification Plan</h2>
+<ol>
+  <li><strong>Visual &amp; Continuity Inspection:</strong> Verify <code>48V_IN</code>, <code>5V</code>, <code>5V_GAN_VDD</code>, and <code>3V3</code> rails to <code>PGND</code> for absence of dead shorts (&gt;10 k&Omega; on 48 V, &gt;1 k&Omega; on logic rails).</li>
+  <li><strong>Logic-Only Power-Up (12 V Current-Limited Bench Supply on <code>J_PWR</code>):</strong> With <code>USB-B</code> disconnected, apply <strong>12.0 V (0.5 A current limit)</strong> to <code>J_PWR</code> (or power logic via <code>USB-B</code> 5 V VBUS alone with <code>J_PWR</code> disconnected), confirm <code>3V3</code> = 3.30 V &plusmn; 2%, <code>5V</code> = 5.00 V &plusmn; 1.5%, and crucially verify <strong><code>5V_GAN_VDD</code> = 0.0 V</strong> while <code>RP2350B</code> is held in reset (proving the hardware fail-safe switch <code>Q_VDD_EN</code> blocks premature GaN bias).</li>
+  <li><strong>Firmware Flash &amp; Telemetry Check:</strong> Enumerate <code>RP2350B</code> over <code>USB-B</code>, verify I&sup2;C reads from all four <code>TMP1075</code> sensors and <code>TCA9535</code>, and confirm all 16 <code>ADS7953</code> channels read <code>2.500 V &plusmn; 10 mV</code> (<code>VREF_2V5</code> midpoint) at zero coil current.</li>
+  <li><strong>Low-Voltage 12 V &rarr; 48 V Single-Channel Switching:</strong> Assert <code>GAN_VDD_EN</code> (confirm <code>5V_GAN_VDD</code> = 5.00 V), command &plusmn;0.5 A on Channel 1, and scope the switch node for clean 500 kHz edges with zero overshoot above 55 V.</li>
+  <li><strong>Cold-Plate Mount &amp; Full 3.0 A Thermal Soak:</strong> Torque wall onto the 6061-T6 cold plate (1.5 L/min coolant at 25 &deg;C), ramp all 16 channels to 3.0 A continuous for 30 minutes, and confirm steady-state <code>TMP1075</code> and thermal-camera readings remain strictly below 70 &deg;C (well under the 100 &deg;C hard ceiling).</li>
+</ol>
+
+</body>
+</html>

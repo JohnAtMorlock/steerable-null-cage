@@ -1,0 +1,206 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0") (uuid "ROOT") (paper "A4")
+(lib_symbols (symbol "Device:R"
+  (pin_numbers
+    (hide yes))
+  (pin_names
+    (offset 0))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "R"
+    (at 2.032 0 90)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Value" "R"
+    (at 0 0 90)
+    (effects
+      (font
+        (size 1.27 1.27))))
+  (property "Footprint" ""
+    (at -1.778 0 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "Datasheet" "~"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "Description" "Resistor"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "ki_keywords" "R res resistor"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "ki_fp_filters" "R_*"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (symbol "R_0_1"
+    (rectangle
+      (start -1.016 -2.54)
+      (end 1.016 2.54)
+      (stroke
+        (width 0.254)
+        (type default))
+      (fill
+        (type none))))
+  (symbol "R_1_1"
+    (pin passive line
+      (at 0 3.81 270)
+      (length 1.27)
+      (name "~"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "1"
+        (effects
+          (font
+            (size 1.27 1.27)))))
+    (pin passive line
+      (at 0 -3.81 90)
+      (length 1.27)
+      (name "~"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "2"
+        (effects
+          (font
+            (size 1.27 1.27))))))
+  (embedded_fonts no))
+(symbol "Device:C"
+  (pin_numbers
+    (hide yes))
+  (pin_names
+    (offset 0.254))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "C"
+    (at 0.635 2.54 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Value" "C"
+    (at 0.635 -2.54 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left)))
+  (property "Footprint" ""
+    (at 0.9652 -3.81 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "Datasheet" "~"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "Description" "Unpolarized capacitor"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "ki_keywords" "cap capacitor"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (property "ki_fp_filters" "C_*"
+    (at 0 0 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (hide yes)))
+  (symbol "C_0_1"
+    (polyline
+      (pts
+        (xy -2.032 0.762)
+        (xy 2.032 0.762))
+      (stroke
+        (width 0.508)
+        (type default))
+      (fill
+        (type none)))
+    (polyline
+      (pts
+        (xy -2.032 -0.762)
+        (xy 2.032 -0.762))
+      (stroke
+        (width 0.508)
+        (type default))
+      (fill
+        (type none))))
+  (symbol "C_1_1"
+    (pin passive line
+      (at 0 3.81 270)
+      (length 2.794)
+      (name "~"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "1"
+        (effects
+          (font
+            (size 1.27 1.27)))))
+    (pin passive line
+      (at 0 -3.81 90)
+      (length 2.794)
+      (name "~"
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (number "2"
+        (effects
+          (font
+            (size 1.27 1.27))))))
+  (embedded_fonts no)))
+(symbol (lib_id "Device:R") (at 50.8 50.8 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0be9547d-1bd2-4e7f-9ffd-d754be774cc9")
+    (property "Reference" "R0r0" (at 58.8 45.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 58.8 55.8 0) (effects (font (size 1.27 1.27))))
+    (pin "1" (uuid "2401fd80-53b3-4426-8a90-3889d49d97f3")) (pin "2" (uuid "b830702c-5f91-4784-8a2b-0c91170b2207"))
+    (instances (project "t" (path "/ROOT" (reference "R0") (unit 1)))))
+(symbol (lib_id "Device:R") (at 76.19999999999999 50.8 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f8e7c77e-f63b-4b91-808a-598c41a6be05")
+    (property "Reference" "R1r90" (at 84.19999999999999 45.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 84.19999999999999 55.8 0) (effects (font (size 1.27 1.27))))
+    (pin "1" (uuid "98d84226-72ff-43c6-82d6-4e9dd8d62083")) (pin "2" (uuid "a0435dca-8d95-4d5d-846e-b4c8f474fd99"))
+    (instances (project "t" (path "/ROOT" (reference "R1") (unit 1)))))
+(symbol (lib_id "Device:R") (at 101.6 50.8 180)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f6d7b022-c7de-4dfe-8328-6d44232eb41a")
+    (property "Reference" "R2r180" (at 109.6 45.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 109.6 55.8 0) (effects (font (size 1.27 1.27))))
+    (pin "1" (uuid "3714be36-0d51-41bd-9c34-1cd1b692075b")) (pin "2" (uuid "e145f1a4-f862-4ef8-80c6-60b9368ab55c"))
+    (instances (project "t" (path "/ROOT" (reference "R2") (unit 1)))))
+(symbol (lib_id "Device:R") (at 126.99999999999999 50.8 270)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "17ccadf9-398b-4c40-8674-a74617bf8d1b")
+    (property "Reference" "R3r270" (at 135.0 45.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 135.0 55.8 0) (effects (font (size 1.27 1.27))))
+    (pin "1" (uuid "690d7f55-90ac-4da4-a783-5e2164eca506")) (pin "2" (uuid "ee30b5be-5098-4d18-bc5c-bb45ec6dea53"))
+    (instances (project "t" (path "/ROOT" (reference "R3") (unit 1)))))
+(symbol (lib_id "Device:R") (at 152.39999999999998 50.8 0) (mirror x) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "31e321d6-10e0-44da-8010-aa9c4ae8a6a1")
+    (property "Reference" "R4r0mirror_x" (at 160.39999999999998 45.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 160.39999999999998 55.8 0) (effects (font (size 1.27 1.27))))
+    (pin "1" (uuid "f0c5a715-5f14-47df-864e-5380ca9cb17c")) (pin "2" (uuid "8856170e-2f7f-46e9-b949-37b368a189ac"))
+    (instances (project "t" (path "/ROOT" (reference "R4") (unit 1)))))
+(symbol (lib_id "Device:R") (at 177.8 50.8 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "410f401c-3a2f-478a-ae7a-80d1819a27d6")
+    (property "Reference" "R5r0mirror_y" (at 185.8 45.8 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 185.8 55.8 0) (effects (font (size 1.27 1.27))))
+    (pin "1" (uuid "699de719-7e9c-4f4a-9d82-025ed0c2ce52")) (pin "2" (uuid "ef4d6be0-60d5-4cef-bdb8-85030a3ba9f8"))
+    (instances (project "t" (path "/ROOT" (reference "R5") (unit 1)))))
+(sheet_instances (path "/" (page "1"))))

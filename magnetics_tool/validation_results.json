@@ -1,0 +1,1356 @@
+{
+  "coil_spec": {
+    "name": "SteerableNull_Coil_6L_2oz_10T_1p50_0p25",
+    "shape": "rectangular",
+    "outer_diameter_mm": 48.0,
+    "turns_per_layer": 10,
+    "num_coil_layers": 6,
+    "total_turns": 60,
+    "trace_width_mm": 1.5,
+    "trace_spacing_mm": 0.25,
+    "via_drill_mm": 0.3,
+    "via_pad_mm": 0.6,
+    "via_pitch_mm": 0.9,
+    "vias_per_transition": 3
+  },
+  "stackup_8l": {
+    "total_thickness_mm": 2.0,
+    "copper_oz": 2.0,
+    "copper_um": 70.0,
+    "dielectrics_mm": [
+      0.18,
+      0.22,
+      0.2,
+      0.24,
+      0.2,
+      0.22,
+      0.18
+    ],
+    "d_L6_L7_mm": 0.22,
+    "substrate": "High-Tg FR-4 (TG170)",
+    "finish": "ENIG",
+    "layers": [
+      {
+        "layer": "F.Cu",
+        "index": 1,
+        "copper_mm": 0.07,
+        "z_top_mm": 0.0,
+        "z_center_mm": 0.035,
+        "z_bottom_mm": 0.07,
+        "role": "coil"
+      },
+      {
+        "layer": "In1.Cu",
+        "index": 2,
+        "copper_mm": 0.07,
+        "z_top_mm": 0.25,
+        "z_center_mm": 0.285,
+        "z_bottom_mm": 0.32,
+        "role": "coil"
+      },
+      {
+        "layer": "In2.Cu",
+        "index": 3,
+        "copper_mm": 0.07,
+        "z_top_mm": 0.54,
+        "z_center_mm": 0.575,
+        "z_bottom_mm": 0.61,
+        "role": "coil"
+      },
+      {
+        "layer": "In3.Cu",
+        "index": 4,
+        "copper_mm": 0.07,
+        "z_top_mm": 0.81,
+        "z_center_mm": 0.845,
+        "z_bottom_mm": 0.88,
+        "role": "coil"
+      },
+      {
+        "layer": "In4.Cu",
+        "index": 5,
+        "copper_mm": 0.07,
+        "z_top_mm": 1.12,
+        "z_center_mm": 1.155,
+        "z_bottom_mm": 1.19,
+        "role": "coil"
+      },
+      {
+        "layer": "In5.Cu",
+        "index": 6,
+        "copper_mm": 0.07,
+        "z_top_mm": 1.39,
+        "z_center_mm": 1.425,
+        "z_bottom_mm": 1.46,
+        "role": "coil"
+      },
+      {
+        "layer": "In6.Cu",
+        "index": 7,
+        "copper_mm": 0.07,
+        "z_top_mm": 1.68,
+        "z_center_mm": 1.715,
+        "z_bottom_mm": 1.75,
+        "role": "partitioned_PGND"
+      },
+      {
+        "layer": "B.Cu",
+        "index": 8,
+        "copper_mm": 0.07,
+        "z_top_mm": 1.93,
+        "z_center_mm": 1.965,
+        "z_bottom_mm": 2.0,
+        "role": "GaN_half_bridges"
+      }
+    ]
+  },
+  "zero_bypass_short_audit": {
+    "passed": true,
+    "min_via_to_nonconnected_track_clearance_mm": 0.3,
+    "min_inter_bank_via_clearance_mm": 2.9,
+    "worst_pair": [
+      "outer_L2_L3",
+      24.6,
+      -25.4,
+      "In3.Cu",
+      "outer_L4_L5",
+      0.3
+    ],
+    "violations": []
+  },
+  "kicad_drc": {
+    "kicad_cli_version": "10.0.8",
+    "single_coil": {
+      "errors": 0,
+      "warnings": 0,
+      "unconnected": 0
+    },
+    "array_4x4": {
+      "errors": 0,
+      "warnings": 0,
+      "unconnected": 0
+    }
+  },
+  "analytical_planar_engine": {
+    "baseline_free_space": {
+      "name": "Baseline_11T_1p20_0p40_Free",
+      "L_uH": 145.437,
+      "R_dc_25C_ohm": 1.701,
+      "R_dc_100C_ohm": 2.1927,
+      "R_ac_3kHz_25C_ohm": 1.7059,
+      "R_ac_250kHz_25C_ohm": 3.0138,
+      "R_ac_500kHz_25C_ohm": 3.5641,
+      "FR_3kHz_25C": 1.0029,
+      "FR_500kHz_25C": 2.0953,
+      "Q_3kHz_25C": 1.607,
+      "Q_500kHz_25C": 128.2,
+      "C_par_pF": 49.18,
+      "SRF_MHz": 1.882,
+      "dI_pp_48V_500kHz_A": 0.165,
+      "dI_pp_48V_250kHz_A": 0.33
+    },
+    "optimized_free_space": {
+      "name": "Opt_10T_1p50_0p25_Free",
+      "L_uH": 120.409,
+      "R_dc_25C_ohm": 1.235,
+      "R_dc_100C_ohm": 1.592,
+      "R_ac_3kHz_25C_ohm": 1.2431,
+      "R_ac_250kHz_25C_ohm": 2.5262,
+      "R_ac_500kHz_25C_ohm": 3.0259,
+      "FR_3kHz_25C": 1.0066,
+      "FR_500kHz_25C": 2.4501,
+      "Q_3kHz_25C": 1.826,
+      "Q_500kHz_25C": 125.01,
+      "C_par_pF": 54.39,
+      "SRF_MHz": 1.967,
+      "dI_pp_48V_500kHz_A": 0.1993,
+      "dI_pp_48V_250kHz_A": 0.3986
+    },
+    "optimized_solid_L7_image_limit": {
+      "name": "Opt_10T_1p50_0p25_SolidL7",
+      "ground_plane_distance_mm": 0.22,
+      "M_img_uH": 120.398,
+      "L_uH_HF_solid_limit": 0.011,
+      "R_ac_500kHz_25C_ohm": 3.1643,
+      "C_par_pF": 74.76,
+      "design_note": "Solid unslotted L7 PGND at d=0.22 mm beneath the 48 mm coil aperture acts as a near-1:1 mirror image (M_img=120.4 uH), collapsing HF PWM inductance and inducing 3 kHz eddy losses (R_m~2.3). Keep L7 PGND strictly confined to the 24x18 mm FET pocket + inter-row PGND spine (or radially slotted with zero closed loops under the coil bore)."
+    }
+  },
+  "fasthenry_3d_peec": {
+    "25C": {
+      "1Hz": {
+        "freq_hz": 1.0,
+        "R_ohm": 1.2617,
+        "L_uH": 117.176
+      },
+      "3000Hz": {
+        "freq_hz": 3000.0,
+        "R_ohm": 1.2638,
+        "L_uH": 117.173,
+        "Q": 1.748
+      },
+      "50000Hz": {
+        "freq_hz": 50000.0,
+        "R_ohm": 1.7586,
+        "L_uH": 116.485,
+        "Q": 20.81
+      },
+      "250000Hz": {
+        "freq_hz": 250000.0,
+        "R_ohm": 4.0892,
+        "L_uH": 113.612,
+        "Q": 43.64
+      },
+      "500000Hz": {
+        "freq_hz": 500000.0,
+        "R_ohm": 4.8752,
+        "L_uH": 112.943,
+        "Q": 72.78
+      },
+      "1000000Hz": {
+        "freq_hz": 1000000.0,
+        "R_ohm": 5.5665,
+        "L_uH": 112.682,
+        "Q": 127.19
+      }
+    },
+    "100C": {
+      "1Hz": {
+        "freq_hz": 1.0,
+        "R_ohm": 1.6264,
+        "L_uH": 117.176
+      },
+      "3000Hz": {
+        "freq_hz": 3000.0,
+        "R_ohm": 1.628,
+        "L_uH": 117.174,
+        "Q": 1.357
+      },
+      "500000Hz": {
+        "freq_hz": 500000.0,
+        "R_ohm": 5.9567,
+        "L_uH": 113.124,
+        "Q": 59.66
+      }
+    }
+  },
+  "mutual_inductance_4x4": {
+    "grid": "4x4",
+    "pitch_x_mm": 55.0,
+    "pitch_y_mm": 55.0,
+    "L_self_uH": 120.409,
+    "M_adj_x_uH": -3.2719,
+    "k_adj_x": -0.02717,
+    "M_adj_y_uH": -4.0399,
+    "k_adj_y": -0.03355,
+    "M_diag_uH": -1.0332,
+    "k_diag": -0.00858,
+    "M_2pitch_uH": -0.2721,
+    "k_2pitch": -0.00226,
+    "max_offdiag_abs_M_uH": 4.0399,
+    "max_offdiag_abs_k": 0.03355,
+    "sum_offdiag_center_cell5_uH": -20.3727,
+    "eigenvalues_L_uH_min_max": [
+      104.419,
+      129.529
+    ]
+  },
+  "fvm_2p5d_current_density": {
+    "1.5A": {
+      "current_A": 1.5,
+      "totals_raw": {
+        "current_a": 1.5,
+        "delta_v": 1.89017,
+        "r_eff_ohm": 1.26012,
+        "r_power_ohm": 1.26012,
+        "power_w": 2.83526,
+        "power_copper_w": 2.83493,
+        "power_planes_w": 2.83239,
+        "power_vias_w": 0.00254,
+        "j_peak_amm2": 37.72711,
+        "j_peak_incl_contacts_amm2": 37.72711,
+        "j_disc_amm2": 21.24514,
+        "j_disc_radius_mm": 0.5,
+        "j_p99_amm2": 16.81226,
+        "k_peak_amm": 2.14386,
+        "sigma_s_per_m": 56882263.5218,
+        "rho_ohm_m": 0.0,
+        "j_peak_layer": "In4.Cu",
+        "j_peak_x": 29.225,
+        "j_peak_y": 30.075,
+        "j_disc_layer": "In2.Cu",
+        "j_disc_x": 12.425,
+        "j_disc_y": 10.725
+      },
+      "R_fvm_25C_ohm": 1.2601,
+      "V_drop_V": 0.0,
+      "P_total_W": 2.8353,
+      "layers": {
+        "F.Cu": {
+          "j_max_A_mm2": 37.14,
+          "j_p95_A_mm2": 14.42,
+          "j_median_A_mm2": 14.29,
+          "power_W": 0.4802
+        },
+        "In1.Cu": {
+          "j_max_A_mm2": 37.14,
+          "j_p95_A_mm2": 14.43,
+          "j_median_A_mm2": 14.29,
+          "power_W": 0.4565
+        },
+        "In2.Cu": {
+          "j_max_A_mm2": 37.73,
+          "j_p95_A_mm2": 14.43,
+          "j_median_A_mm2": 14.29,
+          "power_W": 0.4753
+        },
+        "In3.Cu": {
+          "j_max_A_mm2": 37.73,
+          "j_p95_A_mm2": 14.43,
+          "j_median_A_mm2": 14.29,
+          "power_W": 0.4753
+        },
+        "In4.Cu": {
+          "j_max_A_mm2": 37.73,
+          "j_p95_A_mm2": 14.44,
+          "j_median_A_mm2": 14.29,
+          "power_W": 0.4591
+        },
+        "In5.Cu": {
+          "j_max_A_mm2": 37.73,
+          "j_p95_A_mm2": 14.42,
+          "j_median_A_mm2": 14.29,
+          "power_W": 0.486
+        },
+        "B.Cu": {
+          "j_max_A_mm2": 0.02,
+          "j_p95_A_mm2": 0.02,
+          "j_median_A_mm2": 0.01,
+          "power_W": 0.0
+        }
+      },
+      "via_count": 21,
+      "via_max_I_A": 0.923,
+      "via_max_J_A_mm2": 42.73,
+      "via_max_dT_C": 3.4,
+      "ipc2152_internal_no_plane_dT_C": 1.33,
+      "ipc2152_internal_no_plane_Tmax_C": 26.33,
+      "ipc2152_external_no_plane_dT_C": 1.61,
+      "ipc2152_external_no_plane_Tmax_C": 26.61,
+      "ipc2152_plugin_summary": {
+        "worst": "Estimate(layer='F.Cu', net='CH01_COIL', x1=30.0, y1=31.5, x2=34.1, y2=31.5, width_mm=1.5, thickness_um=70.0, internal=False, current_a=1.500234725864916, dt_c=1.6149235221885263, imax_a=3.7332169903085344, scale_to_target=2.488421928879335, flags=[], ambient_c=25.0)",
+        "target_dt_c": 10.0,
+        "scale": 2.488,
+        "narrowest_width_mm": 1.5,
+        "any_flag": 1.0,
+        "ceiling_warning": "",
+        "internal_baseline": "Internal-layer \u0394T is the Brooks & Adam no-plane baseline: the IPC-2152 internal-trace curves for a trace without adjacent copper planes. It is conservative when a plane lies near the trace."
+      },
+      "warnings": [
+        "CAUTION: Disc-avg |J| (0.5 mm radius) 21.2 A/mm\u00b2 > 15 A/mm\u00b2 (grid h=0.15 mm; 99th-pct |J| 16.8 A/mm\u00b2). Peak |J| 37.7 A/mm\u00b2 is mesh-dependent."
+      ],
+      "vias": [
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 59.6,
+          "y_mm": 9.6,
+          "current_A": 0.923,
+          "j_barrel_A_mm2": 42.73,
+          "dt_C": 3.4,
+          "T_via_C": 28.4,
+          "power_mW": 0.201
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 10.4,
+          "y_mm": 9.6,
+          "current_A": 0.9095,
+          "j_barrel_A_mm2": 42.11,
+          "dt_C": 3.3,
+          "T_via_C": 28.3,
+          "power_mW": 0.209
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 35.9,
+          "y_mm": 60.0,
+          "current_A": 0.6822,
+          "j_barrel_A_mm2": 31.59,
+          "dt_C": 1.85,
+          "T_via_C": 26.85,
+          "power_mW": 0.205
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 34.1,
+          "y_mm": 31.5,
+          "current_A": 0.566,
+          "j_barrel_A_mm2": 26.21,
+          "dt_C": 1.28,
+          "T_via_C": 26.28,
+          "power_mW": 0.065
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 35.9,
+          "y_mm": 31.5,
+          "current_A": 0.566,
+          "j_barrel_A_mm2": 26.21,
+          "dt_C": 1.28,
+          "T_via_C": 26.28,
+          "power_mW": 0.065
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 35.9,
+          "y_mm": 35.0,
+          "current_A": 0.5619,
+          "j_barrel_A_mm2": 26.02,
+          "dt_C": 1.26,
+          "T_via_C": 26.26,
+          "power_mW": 0.069
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 34.1,
+          "y_mm": 35.0,
+          "current_A": 0.5619,
+          "j_barrel_A_mm2": 26.02,
+          "dt_C": 1.26,
+          "T_via_C": 26.26,
+          "power_mW": 0.069
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 35.9,
+          "y_mm": 38.5,
+          "current_A": 0.5619,
+          "j_barrel_A_mm2": 26.02,
+          "dt_C": 1.26,
+          "T_via_C": 26.26,
+          "power_mW": 0.069
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 34.1,
+          "y_mm": 38.5,
+          "current_A": 0.5619,
+          "j_barrel_A_mm2": 26.02,
+          "dt_C": 1.26,
+          "T_via_C": 26.26,
+          "power_mW": 0.069
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 25.5,
+          "y_mm": 60.0,
+          "current_A": 0.56,
+          "j_barrel_A_mm2": 25.93,
+          "dt_C": 1.25,
+          "T_via_C": 26.25,
+          "power_mW": 0.493
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 26.4,
+          "y_mm": 60.0,
+          "current_A": 0.4875,
+          "j_barrel_A_mm2": 22.57,
+          "dt_C": 0.95,
+          "T_via_C": 25.95,
+          "power_mW": 0.373
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 35.0,
+          "y_mm": 60.0,
+          "current_A": 0.4581,
+          "j_barrel_A_mm2": 21.21,
+          "dt_C": 0.84,
+          "T_via_C": 25.84,
+          "power_mW": 0.092
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 27.3,
+          "y_mm": 60.0,
+          "current_A": 0.4525,
+          "j_barrel_A_mm2": 20.95,
+          "dt_C": 0.82,
+          "T_via_C": 25.82,
+          "power_mW": 0.322
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 9.5,
+          "y_mm": 9.6,
+          "current_A": 0.3857,
+          "j_barrel_A_mm2": 17.86,
+          "dt_C": 0.59,
+          "T_via_C": 25.59,
+          "power_mW": 0.038
+        },
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 60.5,
+          "y_mm": 9.6,
+          "current_A": 0.3804,
+          "j_barrel_A_mm2": 17.61,
+          "dt_C": 0.58,
+          "T_via_C": 25.58,
+          "power_mW": 0.034
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 35.0,
+          "y_mm": 38.5,
+          "current_A": 0.3762,
+          "j_barrel_A_mm2": 17.42,
+          "dt_C": 0.56,
+          "T_via_C": 25.56,
+          "power_mW": 0.031
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 35.0,
+          "y_mm": 35.0,
+          "current_A": 0.3761,
+          "j_barrel_A_mm2": 17.42,
+          "dt_C": 0.56,
+          "T_via_C": 25.56,
+          "power_mW": 0.031
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 35.0,
+          "y_mm": 31.5,
+          "current_A": 0.3679,
+          "j_barrel_A_mm2": 17.03,
+          "dt_C": 0.54,
+          "T_via_C": 25.54,
+          "power_mW": 0.028
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 34.1,
+          "y_mm": 60.0,
+          "current_A": 0.3597,
+          "j_barrel_A_mm2": 16.65,
+          "dt_C": 0.52,
+          "T_via_C": 25.52,
+          "power_mW": 0.057
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 8.6,
+          "y_mm": 9.6,
+          "current_A": 0.2048,
+          "j_barrel_A_mm2": 9.48,
+          "dt_C": 0.17,
+          "T_via_C": 25.17,
+          "power_mW": 0.011
+        },
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 61.4,
+          "y_mm": 9.6,
+          "current_A": 0.1966,
+          "j_barrel_A_mm2": 9.1,
+          "dt_C": 0.15,
+          "T_via_C": 25.15,
+          "power_mW": 0.009
+        }
+      ],
+      "via_max_T_C": 28.4,
+      "via_banks": {
+        "outer_L2_L3": {
+          "n_vias": 3,
+          "sum_I_A": 1.5,
+          "max_I_A": 0.923,
+          "max_J_A_mm2": 42.73,
+          "max_dT_C": 3.4,
+          "sum_P_mW": 0.244
+        },
+        "outer_L4_L5": {
+          "n_vias": 3,
+          "sum_I_A": 1.5,
+          "max_I_A": 0.9095,
+          "max_J_A_mm2": 42.11,
+          "max_dT_C": 3.3,
+          "sum_P_mW": 0.258
+        },
+        "term_out_L6_L8": {
+          "n_vias": 3,
+          "sum_I_A": 1.5,
+          "max_I_A": 0.6822,
+          "max_J_A_mm2": 31.59,
+          "max_dT_C": 1.85,
+          "sum_P_mW": 0.354
+        },
+        "inner_L1_L2": {
+          "n_vias": 3,
+          "sum_I_A": 1.4999,
+          "max_I_A": 0.566,
+          "max_J_A_mm2": 26.21,
+          "max_dT_C": 1.28,
+          "sum_P_mW": 0.158
+        },
+        "inner_L3_L4": {
+          "n_vias": 3,
+          "sum_I_A": 1.4999,
+          "max_I_A": 0.5619,
+          "max_J_A_mm2": 26.02,
+          "max_dT_C": 1.26,
+          "sum_P_mW": 0.169
+        },
+        "inner_L5_L6": {
+          "n_vias": 3,
+          "sum_I_A": 1.5,
+          "max_I_A": 0.5619,
+          "max_J_A_mm2": 26.02,
+          "max_dT_C": 1.26,
+          "sum_P_mW": 0.169
+        },
+        "term_in_L1_L8": {
+          "n_vias": 3,
+          "sum_I_A": 1.5,
+          "max_I_A": 0.56,
+          "max_J_A_mm2": 25.93,
+          "max_dT_C": 1.25,
+          "sum_P_mW": 1.188
+        }
+      }
+    },
+    "3.0A": {
+      "current_A": 3.0,
+      "totals_raw": {
+        "current_a": 3.0,
+        "delta_v": 3.78035,
+        "r_eff_ohm": 1.26012,
+        "r_power_ohm": 1.26012,
+        "power_w": 11.34104,
+        "power_copper_w": 11.33973,
+        "power_planes_w": 11.32957,
+        "power_vias_w": 0.01016,
+        "j_peak_amm2": 75.45422,
+        "j_peak_incl_contacts_amm2": 75.45422,
+        "j_disc_amm2": 42.49028,
+        "j_disc_radius_mm": 0.5,
+        "j_p99_amm2": 33.62452,
+        "k_peak_amm": 4.28773,
+        "sigma_s_per_m": 56882263.5218,
+        "rho_ohm_m": 0.0,
+        "j_peak_layer": "In4.Cu",
+        "j_peak_x": 29.225,
+        "j_peak_y": 30.075,
+        "j_disc_layer": "In2.Cu",
+        "j_disc_x": 12.425,
+        "j_disc_y": 10.725
+      },
+      "R_fvm_25C_ohm": 1.2601,
+      "V_drop_V": 0.0,
+      "P_total_W": 11.341,
+      "layers": {
+        "F.Cu": {
+          "j_max_A_mm2": 74.28,
+          "j_p95_A_mm2": 28.84,
+          "j_median_A_mm2": 28.57,
+          "power_W": 1.9208
+        },
+        "In1.Cu": {
+          "j_max_A_mm2": 74.28,
+          "j_p95_A_mm2": 28.86,
+          "j_median_A_mm2": 28.57,
+          "power_W": 1.826
+        },
+        "In2.Cu": {
+          "j_max_A_mm2": 75.45,
+          "j_p95_A_mm2": 28.85,
+          "j_median_A_mm2": 28.57,
+          "power_W": 1.9011
+        },
+        "In3.Cu": {
+          "j_max_A_mm2": 75.45,
+          "j_p95_A_mm2": 28.85,
+          "j_median_A_mm2": 28.57,
+          "power_W": 1.9011
+        },
+        "In4.Cu": {
+          "j_max_A_mm2": 75.45,
+          "j_p95_A_mm2": 28.87,
+          "j_median_A_mm2": 28.57,
+          "power_W": 1.8364
+        },
+        "In5.Cu": {
+          "j_max_A_mm2": 75.45,
+          "j_p95_A_mm2": 28.85,
+          "j_median_A_mm2": 28.57,
+          "power_W": 1.9441
+        },
+        "B.Cu": {
+          "j_max_A_mm2": 0.04,
+          "j_p95_A_mm2": 0.04,
+          "j_median_A_mm2": 0.02,
+          "power_W": 0.0
+        }
+      },
+      "via_count": 21,
+      "via_max_I_A": 1.846,
+      "via_max_J_A_mm2": 85.47,
+      "via_max_dT_C": 13.58,
+      "ipc2152_internal_no_plane_dT_C": 5.31,
+      "ipc2152_internal_no_plane_Tmax_C": 30.31,
+      "ipc2152_external_no_plane_dT_C": 6.46,
+      "ipc2152_external_no_plane_Tmax_C": 31.46,
+      "ipc2152_plugin_summary": {
+        "worst": "Estimate(layer='F.Cu', net='CH01_COIL', x1=30.0, y1=31.5, x2=34.1, y2=31.5, width_mm=1.5, thickness_um=70.0, internal=False, current_a=3.000469451729832, dt_c=6.459694088754105, imax_a=3.7332169903085344, scale_to_target=1.2442109644396675, flags=[], ambient_c=25.0)",
+        "target_dt_c": 10.0,
+        "scale": 1.244,
+        "narrowest_width_mm": 1.5,
+        "any_flag": 1.0,
+        "ceiling_warning": "",
+        "internal_baseline": "Internal-layer \u0394T is the Brooks & Adam no-plane baseline: the IPC-2152 internal-trace curves for a trace without adjacent copper planes. It is conservative when a plane lies near the trace."
+      },
+      "warnings": [
+        "DANGER: Disc-avg |J| (0.5 mm radius) 42.5 A/mm\u00b2 > 30 A/mm\u00b2 (grid h=0.15 mm; 99th-pct |J| 33.6 A/mm\u00b2). Estimated current density is very high for this copper thickness. Risk of excessive heating. Peak |J| 75.5 A/mm\u00b2 is mesh-dependent."
+      ],
+      "vias": [
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 59.6,
+          "y_mm": 9.6,
+          "current_A": 1.846,
+          "j_barrel_A_mm2": 85.47,
+          "dt_C": 13.58,
+          "T_via_C": 38.58,
+          "power_mW": 0.804
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 10.4,
+          "y_mm": 9.6,
+          "current_A": 1.819,
+          "j_barrel_A_mm2": 84.22,
+          "dt_C": 13.19,
+          "T_via_C": 38.19,
+          "power_mW": 0.835
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 35.9,
+          "y_mm": 60.0,
+          "current_A": 1.3644,
+          "j_barrel_A_mm2": 63.17,
+          "dt_C": 7.42,
+          "T_via_C": 32.42,
+          "power_mW": 0.818
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 34.1,
+          "y_mm": 31.5,
+          "current_A": 1.1321,
+          "j_barrel_A_mm2": 52.42,
+          "dt_C": 5.11,
+          "T_via_C": 30.11,
+          "power_mW": 0.261
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 35.9,
+          "y_mm": 31.5,
+          "current_A": 1.1321,
+          "j_barrel_A_mm2": 52.42,
+          "dt_C": 5.11,
+          "T_via_C": 30.11,
+          "power_mW": 0.261
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 35.9,
+          "y_mm": 35.0,
+          "current_A": 1.1239,
+          "j_barrel_A_mm2": 52.03,
+          "dt_C": 5.03,
+          "T_via_C": 30.03,
+          "power_mW": 0.278
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 34.1,
+          "y_mm": 35.0,
+          "current_A": 1.1239,
+          "j_barrel_A_mm2": 52.03,
+          "dt_C": 5.03,
+          "T_via_C": 30.03,
+          "power_mW": 0.278
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 35.9,
+          "y_mm": 38.5,
+          "current_A": 1.1238,
+          "j_barrel_A_mm2": 52.03,
+          "dt_C": 5.03,
+          "T_via_C": 30.03,
+          "power_mW": 0.278
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 34.1,
+          "y_mm": 38.5,
+          "current_A": 1.1238,
+          "j_barrel_A_mm2": 52.03,
+          "dt_C": 5.03,
+          "T_via_C": 30.03,
+          "power_mW": 0.278
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 25.5,
+          "y_mm": 60.0,
+          "current_A": 1.1199,
+          "j_barrel_A_mm2": 51.85,
+          "dt_C": 5.0,
+          "T_via_C": 30.0,
+          "power_mW": 1.97
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 26.4,
+          "y_mm": 60.0,
+          "current_A": 0.975,
+          "j_barrel_A_mm2": 45.14,
+          "dt_C": 3.79,
+          "T_via_C": 28.79,
+          "power_mW": 1.493
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 35.0,
+          "y_mm": 60.0,
+          "current_A": 0.9163,
+          "j_barrel_A_mm2": 42.42,
+          "dt_C": 3.35,
+          "T_via_C": 28.35,
+          "power_mW": 0.369
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 27.3,
+          "y_mm": 60.0,
+          "current_A": 0.9051,
+          "j_barrel_A_mm2": 41.9,
+          "dt_C": 3.26,
+          "T_via_C": 28.26,
+          "power_mW": 1.287
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 9.5,
+          "y_mm": 9.6,
+          "current_A": 0.7714,
+          "j_barrel_A_mm2": 35.71,
+          "dt_C": 2.37,
+          "T_via_C": 27.37,
+          "power_mW": 0.15
+        },
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 60.5,
+          "y_mm": 9.6,
+          "current_A": 0.7609,
+          "j_barrel_A_mm2": 35.23,
+          "dt_C": 2.31,
+          "T_via_C": 27.31,
+          "power_mW": 0.137
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 35.0,
+          "y_mm": 38.5,
+          "current_A": 0.7523,
+          "j_barrel_A_mm2": 34.83,
+          "dt_C": 2.26,
+          "T_via_C": 27.26,
+          "power_mW": 0.124
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 35.0,
+          "y_mm": 35.0,
+          "current_A": 0.7523,
+          "j_barrel_A_mm2": 34.83,
+          "dt_C": 2.26,
+          "T_via_C": 27.26,
+          "power_mW": 0.124
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 35.0,
+          "y_mm": 31.5,
+          "current_A": 0.7358,
+          "j_barrel_A_mm2": 34.07,
+          "dt_C": 2.16,
+          "T_via_C": 27.16,
+          "power_mW": 0.11
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 34.1,
+          "y_mm": 60.0,
+          "current_A": 0.7193,
+          "j_barrel_A_mm2": 33.31,
+          "dt_C": 2.06,
+          "T_via_C": 27.06,
+          "power_mW": 0.227
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 8.6,
+          "y_mm": 9.6,
+          "current_A": 0.4096,
+          "j_barrel_A_mm2": 18.96,
+          "dt_C": 0.67,
+          "T_via_C": 25.67,
+          "power_mW": 0.042
+        },
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 61.4,
+          "y_mm": 9.6,
+          "current_A": 0.3931,
+          "j_barrel_A_mm2": 18.2,
+          "dt_C": 0.62,
+          "T_via_C": 25.62,
+          "power_mW": 0.036
+        }
+      ],
+      "via_max_T_C": 38.58,
+      "via_banks": {
+        "outer_L2_L3": {
+          "n_vias": 3,
+          "sum_I_A": 3.0,
+          "max_I_A": 1.846,
+          "max_J_A_mm2": 85.47,
+          "max_dT_C": 13.58,
+          "sum_P_mW": 0.977
+        },
+        "outer_L4_L5": {
+          "n_vias": 3,
+          "sum_I_A": 3.0,
+          "max_I_A": 1.819,
+          "max_J_A_mm2": 84.22,
+          "max_dT_C": 13.19,
+          "sum_P_mW": 1.027
+        },
+        "term_out_L6_L8": {
+          "n_vias": 3,
+          "sum_I_A": 3.0,
+          "max_I_A": 1.3644,
+          "max_J_A_mm2": 63.17,
+          "max_dT_C": 7.42,
+          "sum_P_mW": 1.414
+        },
+        "inner_L1_L2": {
+          "n_vias": 3,
+          "sum_I_A": 3.0,
+          "max_I_A": 1.1321,
+          "max_J_A_mm2": 52.42,
+          "max_dT_C": 5.11,
+          "sum_P_mW": 0.632
+        },
+        "inner_L3_L4": {
+          "n_vias": 3,
+          "sum_I_A": 3.0001,
+          "max_I_A": 1.1239,
+          "max_J_A_mm2": 52.03,
+          "max_dT_C": 5.03,
+          "sum_P_mW": 0.68
+        },
+        "inner_L5_L6": {
+          "n_vias": 3,
+          "sum_I_A": 2.9999,
+          "max_I_A": 1.1238,
+          "max_J_A_mm2": 52.03,
+          "max_dT_C": 5.03,
+          "sum_P_mW": 0.68
+        },
+        "term_in_L1_L8": {
+          "n_vias": 3,
+          "sum_I_A": 3.0,
+          "max_I_A": 1.1199,
+          "max_J_A_mm2": 51.85,
+          "max_dT_C": 5.0,
+          "sum_P_mW": 4.75
+        }
+      }
+    },
+    "6.0A": {
+      "current_A": 6.0,
+      "totals_raw": {
+        "current_a": 6.0,
+        "delta_v": 7.56069,
+        "r_eff_ohm": 1.26012,
+        "r_power_ohm": 1.26012,
+        "power_w": 45.36416,
+        "power_copper_w": 45.35892,
+        "power_planes_w": 45.31828,
+        "power_vias_w": 0.04064,
+        "j_peak_amm2": 150.90843,
+        "j_peak_incl_contacts_amm2": 150.90843,
+        "j_disc_amm2": 84.98057,
+        "j_disc_radius_mm": 0.5,
+        "j_p99_amm2": 67.24905,
+        "k_peak_amm": 8.57545,
+        "sigma_s_per_m": 56882263.5218,
+        "rho_ohm_m": 0.0,
+        "j_peak_layer": "In4.Cu",
+        "j_peak_x": 29.225,
+        "j_peak_y": 30.075,
+        "j_disc_layer": "In2.Cu",
+        "j_disc_x": 12.425,
+        "j_disc_y": 10.725
+      },
+      "R_fvm_25C_ohm": 1.2601,
+      "V_drop_V": 0.0,
+      "P_total_W": 45.3642,
+      "layers": {
+        "F.Cu": {
+          "j_max_A_mm2": 148.56,
+          "j_p95_A_mm2": 57.69,
+          "j_median_A_mm2": 57.14,
+          "power_W": 7.6833
+        },
+        "In1.Cu": {
+          "j_max_A_mm2": 148.56,
+          "j_p95_A_mm2": 57.72,
+          "j_median_A_mm2": 57.14,
+          "power_W": 7.3042
+        },
+        "In2.Cu": {
+          "j_max_A_mm2": 150.9,
+          "j_p95_A_mm2": 57.71,
+          "j_median_A_mm2": 57.14,
+          "power_W": 7.6044
+        },
+        "In3.Cu": {
+          "j_max_A_mm2": 150.9,
+          "j_p95_A_mm2": 57.71,
+          "j_median_A_mm2": 57.14,
+          "power_W": 7.6044
+        },
+        "In4.Cu": {
+          "j_max_A_mm2": 150.91,
+          "j_p95_A_mm2": 57.74,
+          "j_median_A_mm2": 57.14,
+          "power_W": 7.3457
+        },
+        "In5.Cu": {
+          "j_max_A_mm2": 150.91,
+          "j_p95_A_mm2": 57.69,
+          "j_median_A_mm2": 57.14,
+          "power_W": 7.7763
+        },
+        "B.Cu": {
+          "j_max_A_mm2": 0.08,
+          "j_p95_A_mm2": 0.08,
+          "j_median_A_mm2": 0.04,
+          "power_W": 0.0
+        }
+      },
+      "via_count": 21,
+      "via_max_I_A": 3.692,
+      "via_max_J_A_mm2": 170.94,
+      "via_max_dT_C": 54.32,
+      "ipc2152_internal_no_plane_dT_C": 21.25,
+      "ipc2152_internal_no_plane_Tmax_C": 46.25,
+      "ipc2152_external_no_plane_dT_C": 25.83,
+      "ipc2152_external_no_plane_Tmax_C": 50.83,
+      "ipc2152_plugin_summary": {
+        "worst": "Estimate(layer='F.Cu', net='CH01_COIL', x1=30.0, y1=31.5, x2=34.1, y2=31.5, width_mm=1.5, thickness_um=70.0, internal=False, current_a=6.000938903459664, dt_c=25.83877635501642, imax_a=3.7332169903085344, scale_to_target=0.6221054822198337, flags=[], ambient_c=25.0)",
+        "target_dt_c": 10.0,
+        "scale": 0.622,
+        "narrowest_width_mm": 1.5,
+        "any_flag": 1.0,
+        "ceiling_warning": "",
+        "internal_baseline": "Internal-layer \u0394T is the Brooks & Adam no-plane baseline: the IPC-2152 internal-trace curves for a trace without adjacent copper planes. It is conservative when a plane lies near the trace."
+      },
+      "warnings": [
+        "WARNING: Via barrel current density 170.9 A/mm\u00b2 at (59.60, 9.60) mm > 100 A/mm\u00b2; 10 via(s)/barrel(s) above 100 A/mm\u00b2, 0 above 200 A/mm\u00b2. Consider more vias in parallel, a larger drill or filled vias.",
+        "DANGER: Disc-avg |J| (0.5 mm radius) 85.0 A/mm\u00b2 > 30 A/mm\u00b2 (grid h=0.15 mm; 99th-pct |J| 67.2 A/mm\u00b2). Estimated current density is very high for this copper thickness. Risk of excessive heating. Peak |J| 150.9 A/mm\u00b2 is mesh-dependent."
+      ],
+      "vias": [
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 59.6,
+          "y_mm": 9.6,
+          "current_A": 3.692,
+          "j_barrel_A_mm2": 170.94,
+          "dt_C": 54.32,
+          "T_via_C": 79.32,
+          "power_mW": 3.218
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 10.4,
+          "y_mm": 9.6,
+          "current_A": 3.6381,
+          "j_barrel_A_mm2": 168.44,
+          "dt_C": 52.75,
+          "T_via_C": 77.75,
+          "power_mW": 3.34
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 35.9,
+          "y_mm": 60.0,
+          "current_A": 2.7288,
+          "j_barrel_A_mm2": 126.34,
+          "dt_C": 29.68,
+          "T_via_C": 54.68,
+          "power_mW": 3.273
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 34.1,
+          "y_mm": 31.5,
+          "current_A": 2.2642,
+          "j_barrel_A_mm2": 104.83,
+          "dt_C": 20.43,
+          "T_via_C": 45.43,
+          "power_mW": 1.043
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 35.9,
+          "y_mm": 31.5,
+          "current_A": 2.2642,
+          "j_barrel_A_mm2": 104.83,
+          "dt_C": 20.43,
+          "T_via_C": 45.43,
+          "power_mW": 1.043
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 35.9,
+          "y_mm": 35.0,
+          "current_A": 2.2477,
+          "j_barrel_A_mm2": 104.07,
+          "dt_C": 20.13,
+          "T_via_C": 45.13,
+          "power_mW": 1.11
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 34.1,
+          "y_mm": 35.0,
+          "current_A": 2.2477,
+          "j_barrel_A_mm2": 104.07,
+          "dt_C": 20.13,
+          "T_via_C": 45.13,
+          "power_mW": 1.11
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 35.9,
+          "y_mm": 38.5,
+          "current_A": 2.2477,
+          "j_barrel_A_mm2": 104.07,
+          "dt_C": 20.13,
+          "T_via_C": 45.13,
+          "power_mW": 1.11
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 34.1,
+          "y_mm": 38.5,
+          "current_A": 2.2477,
+          "j_barrel_A_mm2": 104.07,
+          "dt_C": 20.13,
+          "T_via_C": 45.13,
+          "power_mW": 1.11
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 25.5,
+          "y_mm": 60.0,
+          "current_A": 2.2398,
+          "j_barrel_A_mm2": 103.7,
+          "dt_C": 19.99,
+          "T_via_C": 44.99,
+          "power_mW": 7.881
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 26.4,
+          "y_mm": 60.0,
+          "current_A": 1.95,
+          "j_barrel_A_mm2": 90.29,
+          "dt_C": 15.15,
+          "T_via_C": 40.15,
+          "power_mW": 5.974
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 35.0,
+          "y_mm": 60.0,
+          "current_A": 1.8325,
+          "j_barrel_A_mm2": 84.84,
+          "dt_C": 13.38,
+          "T_via_C": 38.38,
+          "power_mW": 1.476
+        },
+        {
+          "role": "term_in_L1_L8",
+          "x_mm": 27.3,
+          "y_mm": 60.0,
+          "current_A": 1.8101,
+          "j_barrel_A_mm2": 83.81,
+          "dt_C": 13.06,
+          "T_via_C": 38.06,
+          "power_mW": 5.147
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 9.5,
+          "y_mm": 9.6,
+          "current_A": 1.5428,
+          "j_barrel_A_mm2": 71.43,
+          "dt_C": 9.49,
+          "T_via_C": 34.49,
+          "power_mW": 0.601
+        },
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 60.5,
+          "y_mm": 9.6,
+          "current_A": 1.5218,
+          "j_barrel_A_mm2": 70.46,
+          "dt_C": 9.23,
+          "T_via_C": 34.23,
+          "power_mW": 0.547
+        },
+        {
+          "role": "inner_L5_L6",
+          "x_mm": 35.0,
+          "y_mm": 38.5,
+          "current_A": 1.5046,
+          "j_barrel_A_mm2": 69.66,
+          "dt_C": 9.02,
+          "T_via_C": 34.02,
+          "power_mW": 0.498
+        },
+        {
+          "role": "inner_L3_L4",
+          "x_mm": 35.0,
+          "y_mm": 35.0,
+          "current_A": 1.5046,
+          "j_barrel_A_mm2": 69.66,
+          "dt_C": 9.02,
+          "T_via_C": 34.02,
+          "power_mW": 0.498
+        },
+        {
+          "role": "inner_L1_L2",
+          "x_mm": 35.0,
+          "y_mm": 31.5,
+          "current_A": 1.4716,
+          "j_barrel_A_mm2": 68.13,
+          "dt_C": 8.63,
+          "T_via_C": 33.63,
+          "power_mW": 0.441
+        },
+        {
+          "role": "term_out_L6_L8",
+          "x_mm": 34.1,
+          "y_mm": 60.0,
+          "current_A": 1.4387,
+          "j_barrel_A_mm2": 66.61,
+          "dt_C": 8.25,
+          "T_via_C": 33.25,
+          "power_mW": 0.91
+        },
+        {
+          "role": "outer_L4_L5",
+          "x_mm": 8.6,
+          "y_mm": 9.6,
+          "current_A": 0.8192,
+          "j_barrel_A_mm2": 37.93,
+          "dt_C": 2.67,
+          "T_via_C": 27.67,
+          "power_mW": 0.169
+        },
+        {
+          "role": "outer_L2_L3",
+          "x_mm": 61.4,
+          "y_mm": 9.6,
+          "current_A": 0.7862,
+          "j_barrel_A_mm2": 36.4,
+          "dt_C": 2.46,
+          "T_via_C": 27.46,
+          "power_mW": 0.146
+        }
+      ],
+      "via_max_T_C": 79.32,
+      "via_banks": {
+        "outer_L2_L3": {
+          "n_vias": 3,
+          "sum_I_A": 6.0,
+          "max_I_A": 3.692,
+          "max_J_A_mm2": 170.94,
+          "max_dT_C": 54.32,
+          "sum_P_mW": 3.911
+        },
+        "outer_L4_L5": {
+          "n_vias": 3,
+          "sum_I_A": 6.0001,
+          "max_I_A": 3.6381,
+          "max_J_A_mm2": 168.44,
+          "max_dT_C": 52.75,
+          "sum_P_mW": 4.11
+        },
+        "term_out_L6_L8": {
+          "n_vias": 3,
+          "sum_I_A": 6.0,
+          "max_I_A": 2.7288,
+          "max_J_A_mm2": 126.34,
+          "max_dT_C": 29.68,
+          "sum_P_mW": 5.659
+        },
+        "inner_L1_L2": {
+          "n_vias": 3,
+          "sum_I_A": 6.0,
+          "max_I_A": 2.2642,
+          "max_J_A_mm2": 104.83,
+          "max_dT_C": 20.43,
+          "sum_P_mW": 2.527
+        },
+        "inner_L3_L4": {
+          "n_vias": 3,
+          "sum_I_A": 6.0,
+          "max_I_A": 2.2477,
+          "max_J_A_mm2": 104.07,
+          "max_dT_C": 20.13,
+          "sum_P_mW": 2.718
+        },
+        "inner_L5_L6": {
+          "n_vias": 3,
+          "sum_I_A": 6.0,
+          "max_I_A": 2.2477,
+          "max_J_A_mm2": 104.07,
+          "max_dT_C": 20.13,
+          "sum_P_mW": 2.718
+        },
+        "term_in_L1_L8": {
+          "n_vias": 3,
+          "sum_I_A": 5.9999,
+          "max_I_A": 2.2398,
+          "max_J_A_mm2": 103.7,
+          "max_dT_C": 19.99,
+          "sum_P_mW": 19.002
+        }
+      }
+    }
+  }
+}

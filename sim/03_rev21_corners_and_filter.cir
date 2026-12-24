@@ -1,0 +1,66 @@
+* 03_rev22_corners_and_filter.cir — Rev 2.2 Worst-Case L/C/R Corners + 10 kHz RC Filter
+* Validated 6L 2oz Rounded-Square Coil: L = 116.29 uH (+/-10%), R_dc = 1.221 Ohm (25C) to 1.574 Ohm (100C)
+* H-Bridge: 2x LMG2104R044 (4.4 mOhm @ 25C, 6.2 mOhm @ 100C), 3-level unipolar PWM at f_sw = 500 kHz/leg (f_eff = 1.0 MHz), V_bus = 48 V (+/-5%)
+* In-pocket sense: 20 mOhm Kelvin shunt -> INA241A2 (G = 20 V/V, Vref = 2.500 V) -> 1.6 kOhm + 10 nF C0G (f_c = 9.95 kHz)
+
+.param Vbus=48.0 Lcoil=116.29u Rcoil=1.221 Rshunt=0.020 Rfet=0.0044 Raa=1.6k Caa=10n
+.param feff=1000k D=0.078
+
+* 3-level unipolar H-bridge: each leg switches at f_sw = 500 kHz with 180 deg phase shift -> differential voltage switches 0..+Vbus at f_eff = 2*f_sw = 1.0 MHz
+Vpwm sw_drv 0 PULSE(0 {Vbus} 0 10n 10n {D/feff} {1/feff})
+R_on sw_drv sw_node {2*Rfet}
+L_coil sw_node n_r {Lcoil}
+R_coil n_r n_shunt {Rcoil}
+R_shunt n_shunt 0 {Rshunt}
+
+* INA241A2 behavioral model (G = 20 V/V, Vref = 2.500 V, BW = 1.1 MHz -> tau = 145 ns)
+B_ina ina_raw 0 V = 2.500 + 20 * V(n_shunt)
+R_bw ina_raw ina_out 1k
+C_bw ina_out 0 145p
+
+* In-pocket 10 kHz RC anti-aliasing filter (1.6 kOhm + 10 nF C0G)
+R_aa ina_out adc_in {Raa}
+C_aa adc_in 0 {Caa}
+
+.control
+set noaskquit
+* Case 1: Nominal 25 C (Vbus=48.0V, L=116.29uH, R=1.221 Ohm, I_avg ~ 3.0 A -> D = 0.078)
+alterparam Vbus=48.0
+alterparam Lcoil=116.29u
+alterparam Rcoil=1.221
+alterparam Rfet=0.0044
+alterparam D=0.078
+reset
+tran 10n 600u 580u uic
+meas tran i_nom_avg AVG i(Vpwm) from=580u to=600u
+meas tran i_nom_pp  PP  i(Vpwm) from=580u to=600u
+meas tran v_adc_avg AVG v(adc_in) from=580u to=600u
+meas tran v_adc_pp  PP  v(adc_in) from=580u to=600u
+meas tran v_ina_pp  PP  v(ina_out) from=580u to=600u
+
+* Case 2: Worst-Case Ripple Corner (Vbus=+5%=50.4V, L=-10%=104.66uH, R_cold=1.221 Ohm, D=0.50 max unipolar ripple)
+alterparam Vbus=50.4
+alterparam Lcoil=104.66u
+alterparam Rcoil=1.221
+alterparam Rfet=0.0044
+alterparam D=0.50
+reset
+tran 10n 600u 580u uic
+meas tran i_wc_pp   PP  i(Vpwm) from=580u to=600u
+meas tran v_wc_adc_pp PP v(adc_in) from=580u to=600u
+meas tran v_wc_ina_pp PP v(ina_out) from=580u to=600u
+
+* Case 3: Hot Thermal Corner 100 C (Vbus=45.6V -5%, L=+10%=127.92uH, R_hot=1.574 Ohm, I=3.0A -> D=0.106)
+alterparam Vbus=45.6
+alterparam Lcoil=127.92u
+alterparam Rcoil=1.574
+alterparam Rfet=0.0062
+alterparam D=0.106
+reset
+tran 10n 600u 580u uic
+meas tran i_hot_avg AVG i(Vpwm) from=580u to=600u
+meas tran i_hot_pp  PP  i(Vpwm) from=580u to=600u
+meas tran v_hot_adc AVG v(adc_in) from=580u to=600u
+quit
+.endc
+.end

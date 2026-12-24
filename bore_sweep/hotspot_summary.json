@@ -1,0 +1,1009 @@
+{
+ "objective": "Maximise |B(r0)| at r0 = (+0.20 L, 0, +0.125 L) subject to |NI_i| <= NI_MAX. |B(r0)|^2 is convex in NI, so the optimum is a vertex: every coil at +/-NI_MAX, polarity NI_i = NI_MAX*sign(g_i . u) with u the optimal field direction (found by dense directional search + local refinement).",
+ "NI_max_At": 179.87850150488725,
+ "P_coil_cap_W": 11.1,
+ "cases": [
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": false,
+   "pitch_mm": 50.0,
+   "target_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "B_target_mT": 0.7528462058365514,
+   "B_target_vec_mT": [
+    -0.47573105444255104,
+    2.0328790734103208e-17,
+    -0.5834872522013396
+   ],
+   "opt_direction_u": [
+    -0.6319100080140578,
+    1.1129864729008391e-08,
+    -0.7750417677594373
+   ],
+   "B_target_pureBz_mT": 0.7129941513523191,
+   "B_wall_slice_max_mT": 5.029446096419933,
+   "B_wall_location_mm": [
+    -76.25786163522014,
+    -97.0
+   ],
+   "ratio_target_to_wall": 0.14968769749266095,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 64,
+   "P_total_actual_W": 710.3999999999999,
+   "P_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 0.444,
+   "interior_local_maxima": 0,
+   "interior_local_minima": 18
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": true,
+   "pitch_mm": 50.0,
+   "target_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "B_target_mT": 1.4427263840032039,
+   "B_target_vec_mT": [
+    -0.9107183998740024,
+    0.0,
+    -1.1189510334370742
+   ],
+   "opt_direction_u": [
+    -0.6312481709987094,
+    -2.2280992092230443e-09,
+    -0.7755809091324931
+   ],
+   "B_target_pureBz_mT": 1.3726081836736843,
+   "B_wall_slice_max_mT": 7.665103677172381,
+   "B_wall_location_mm": [
+    -97.0,
+    -97.0
+   ],
+   "ratio_target_to_wall": 0.18822007434809004,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 64,
+   "P_total_actual_W": 710.3999999999999,
+   "P_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 0.444,
+   "interior_local_maxima": 1,
+   "interior_local_minima": 16,
+   "backing_gain_target": 1.9163626950873294,
+   "backing_gain_wall": 1.5240452984730397
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": false,
+   "pitch_mm": 25.0,
+   "target_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "B_target_mT": 0.7447471983468755,
+   "B_target_vec_mT": [
+    -0.4106125486323665,
+    0.020485275453080914,
+    -0.6209879852628102
+   ],
+   "opt_direction_u": [
+    -0.5513448759531556,
+    0.027506350162215754,
+    -0.8338238593737609
+   ],
+   "B_target_pureBz_mT": 0.7419977157132583,
+   "B_wall_slice_max_mT": 6.69786304877551,
+   "B_wall_location_mm": [
+    -97.0,
+    -97.0
+   ],
+   "ratio_target_to_wall": 0.11119176264480785,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 256,
+   "P_total_actual_W": 2841.599999999999,
+   "P_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 1.776,
+   "interior_local_maxima": 2,
+   "interior_local_minima": 14
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": true,
+   "pitch_mm": 25.0,
+   "target_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "B_target_mT": 1.4270551483322444,
+   "B_target_vec_mT": [
+    0.7571134296833094,
+    -0.07032930909022547,
+    1.2076089761415456
+   ],
+   "opt_direction_u": [
+    0.5305425223256226,
+    -0.04928282493849702,
+    0.8462244590948953
+   ],
+   "B_target_pureBz_mT": 1.4221751549798458,
+   "B_wall_slice_max_mT": 10.04685347627132,
+   "B_wall_location_mm": [
+    -97.0,
+    -97.0
+   ],
+   "ratio_target_to_wall": 0.14204000801869623,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 256,
+   "P_total_actual_W": 2841.599999999999,
+   "P_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 1.776,
+   "interior_local_maxima": 2,
+   "interior_local_minima": 12,
+   "backing_gain_target": 1.9161604790187814,
+   "backing_gain_wall": 1.5000087943135931
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": false,
+   "pitch_mm": 12.5,
+   "target_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "B_target_mT": 0.7460061461825527,
+   "B_target_vec_mT": [
+    0.27540054227149596,
+    1.7787691892340307e-17,
+    0.6933106889834528
+   ],
+   "opt_direction_u": [
+    0.3691665871424568,
+    -1.3218516301799482e-08,
+    0.9293632395019673
+   ],
+   "B_target_pureBz_mT": 0.7387693435416302,
+   "B_wall_slice_max_mT": 7.659392042164361,
+   "B_wall_location_mm": [
+    97.0,
+    12.81132075471697
+   ],
+   "ratio_target_to_wall": 0.09739756655304317,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1024,
+   "P_total_actual_W": 11366.399999999996,
+   "P_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 7.104,
+   "interior_local_maxima": 0,
+   "interior_local_minima": 1
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": true,
+   "pitch_mm": 12.5,
+   "target_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "B_target_mT": 1.4284621849301997,
+   "B_target_vec_mT": [
+    0.4892296245004187,
+    -5.082197683525802e-18,
+    1.3420724974034524
+   ],
+   "opt_direction_u": [
+    0.34248692837787886,
+    -1.0545022068986269e-08,
+    0.9395225936028818
+   ],
+   "B_target_pureBz_mT": 1.4163616674271489,
+   "B_wall_slice_max_mT": 12.32105013862679,
+   "B_wall_location_mm": [
+    97.0,
+    12.81132075471697
+   ],
+   "ratio_target_to_wall": 0.11593672364435369,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1024,
+   "P_total_actual_W": 11366.399999999996,
+   "P_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 7.104,
+   "interior_local_maxima": 0,
+   "interior_local_minima": 1,
+   "backing_gain_target": 1.91481289026893,
+   "backing_gain_wall": 1.6086198579208846
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": false,
+   "pitch_mm": 25.0,
+   "target_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "B_target_mT": 1.5056924116731027,
+   "B_target_vec_mT": [
+    -0.9514621088851021,
+    4.0657581468206416e-17,
+    -1.1669745044026791
+   ],
+   "opt_direction_u": [
+    -0.6319100080140578,
+    1.1129864729008391e-08,
+    -0.7750417677594373
+   ],
+   "B_target_pureBz_mT": 1.4259883027046383,
+   "B_wall_slice_max_mT": 10.058892192839865,
+   "B_wall_location_mm": [
+    -38.12893081761007,
+    -48.5
+   ],
+   "ratio_target_to_wall": 0.14968769749266095,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 64,
+   "P_total_actual_W": 710.3999999999999,
+   "P_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 1.776,
+   "interior_local_maxima": 0,
+   "interior_local_minima": 18
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": true,
+   "pitch_mm": 25.0,
+   "target_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "B_target_mT": 2.771089290798588,
+   "B_target_vec_mT": [
+    -1.7483043823429099,
+    0.0,
+    -2.149969219374826
+   ],
+   "opt_direction_u": [
+    -0.6309087178519167,
+    5.217039793396563e-09,
+    -0.7758570678536421
+   ],
+   "B_target_pureBz_mT": 2.646829835646233,
+   "B_wall_slice_max_mT": 13.571063073675587,
+   "B_wall_location_mm": [
+    -48.5,
+    -48.5
+   ],
+   "ratio_target_to_wall": 0.20419102584334728,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 64,
+   "P_total_actual_W": 710.3999999999999,
+   "P_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 1.776,
+   "interior_local_maxima": 1,
+   "interior_local_minima": 16,
+   "backing_gain_target": 1.8404086181980521,
+   "backing_gain_wall": 1.3491608035461162
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": false,
+   "pitch_mm": 12.5,
+   "target_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "B_target_mT": 1.489494396693751,
+   "B_target_vec_mT": [
+    -0.821225097264733,
+    0.04097055090616183,
+    -1.2419759705256204
+   ],
+   "opt_direction_u": [
+    -0.5513448759531556,
+    0.027506350162215754,
+    -0.8338238593737609
+   ],
+   "B_target_pureBz_mT": 1.4839954314265167,
+   "B_wall_slice_max_mT": 13.39572609755102,
+   "B_wall_location_mm": [
+    -48.5,
+    -48.5
+   ],
+   "ratio_target_to_wall": 0.11119176264480785,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 256,
+   "P_total_actual_W": 2841.599999999999,
+   "P_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 7.104,
+   "interior_local_maxima": 2,
+   "interior_local_minima": 14
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": true,
+   "pitch_mm": 12.5,
+   "target_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "B_target_mT": 2.7417487291833176,
+   "B_target_vec_mT": [
+    -1.4081026791200446,
+    -0.10475415363171793,
+    -2.3502041414162713
+   ],
+   "opt_direction_u": [
+    -0.513578314242049,
+    -0.03820706168182543,
+    -0.8571916562694347
+   ],
+   "B_target_pureBz_mT": 2.7359545076696805,
+   "B_wall_slice_max_mT": 17.18072815721637,
+   "B_wall_location_mm": [
+    -48.5,
+    -48.5
+   ],
+   "ratio_target_to_wall": 0.15958280138619788,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 256,
+   "P_total_actual_W": 2841.599999999999,
+   "P_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 7.104,
+   "interior_local_maxima": 1,
+   "interior_local_minima": 8,
+   "backing_gain_target": 1.8407244332501087,
+   "backing_gain_wall": 1.2825529599591707
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": false,
+   "pitch_mm": 6.25,
+   "target_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "B_target_mT": 1.4920122923651054,
+   "B_target_vec_mT": [
+    0.5508010845429919,
+    3.5575383784680614e-17,
+    1.3866213779669057
+   ],
+   "opt_direction_u": [
+    0.3691665871424568,
+    -1.3218516301799482e-08,
+    0.9293632395019673
+   ],
+   "B_target_pureBz_mT": 1.4775386870832603,
+   "B_wall_slice_max_mT": 15.318784084328723,
+   "B_wall_location_mm": [
+    48.5,
+    6.405660377358485
+   ],
+   "ratio_target_to_wall": 0.09739756655304317,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1024,
+   "P_total_actual_W": 11366.399999999996,
+   "P_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 28.416,
+   "interior_local_maxima": 0,
+   "interior_local_minima": 1
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": true,
+   "pitch_mm": 6.25,
+   "target_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "B_target_mT": 2.743336884520674,
+   "B_target_vec_mT": [
+    0.926765789836612,
+    -0.019115535670004256,
+    2.581983158166638
+   ],
+   "opt_direction_u": [
+    0.3378242762948745,
+    -0.006967990718056454,
+    0.9411834069145066
+   ],
+   "B_target_pureBz_mT": 2.723537358273293,
+   "B_wall_slice_max_mT": 21.36073303718533,
+   "B_wall_location_mm": [
+    48.5,
+    6.405660377358485
+   ],
+   "ratio_target_to_wall": 0.12842896728988656,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1024,
+   "P_total_actual_W": 11366.399999999996,
+   "P_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 28.416,
+   "interior_local_maxima": 0,
+   "interior_local_minima": 1,
+   "backing_gain_target": 1.8386824951502216,
+   "backing_gain_wall": 1.394414394745441
+  }
+ ],
+ "contrast_comparison": [
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "backing": false,
+   "lam": 1000.0,
+   "B_target_mT": 0.7459306854811323,
+   "ring_rms_mT": 0.7846233683702816,
+   "pure_ring_rms_mT": 0.7888408374723999,
+   "contrast_ratio": 0.9506862981031056,
+   "pure_contrast_ratio": 0.9543702228307774,
+   "B_wall_mT": 5.026333619192436,
+   "P_W": 693.7129755697081,
+   "interior_local_maxima": 0
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "backing": false,
+   "lam": 10000.0,
+   "B_target_mT": 0.701628482899602,
+   "ring_rms_mT": 0.7469187173210999,
+   "pure_ring_rms_mT": 0.7888408374723999,
+   "contrast_ratio": 0.9393639048383524,
+   "pure_contrast_ratio": 0.9543702228307774,
+   "B_wall_mT": 4.919063371632295,
+   "P_W": 629.0738242625065,
+   "interior_local_maxima": 1
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "backing": false,
+   "lam": 100000.0,
+   "B_target_mT": 0.6541122850921207,
+   "ring_rms_mT": 0.7045648309546906,
+   "pure_ring_rms_mT": 0.7888408374723999,
+   "contrast_ratio": 0.928391904270603,
+   "pure_contrast_ratio": 0.9543702228307774,
+   "B_wall_mT": 4.729592300801991,
+   "P_W": 562.6751574710526,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "backing": true,
+   "lam": 1000.0,
+   "B_target_mT": 1.4249823147532878,
+   "ring_rms_mT": 1.505554841837583,
+   "pure_ring_rms_mT": 1.5155870940110545,
+   "contrast_ratio": 0.9464831669725471,
+   "pure_contrast_ratio": 0.9519257518780909,
+   "B_wall_mT": 7.638765781331242,
+   "P_W": 694.2396082869134,
+   "interior_local_maxima": 1
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "backing": true,
+   "lam": 10000.0,
+   "B_target_mT": 1.3211909542782179,
+   "ring_rms_mT": 1.4145632842977116,
+   "pure_ring_rms_mT": 1.5155870940110545,
+   "contrast_ratio": 0.9339921154069467,
+   "pure_contrast_ratio": 0.9519257518780909,
+   "B_wall_mT": 7.3889573044191454,
+   "P_W": 631.4343399990477,
+   "interior_local_maxima": 1
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "backing": true,
+   "lam": 100000.0,
+   "B_target_mT": 1.237467047651352,
+   "ring_rms_mT": 1.3390436761843831,
+   "pure_ring_rms_mT": 1.5155870940110545,
+   "contrast_ratio": 0.924142408242818,
+   "pure_contrast_ratio": 0.9519257518780909,
+   "B_wall_mT": 7.788813060916672,
+   "P_W": 563.9328510522862,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "backing": false,
+   "lam": 1000.0,
+   "B_target_mT": 0.7298179389601149,
+   "ring_rms_mT": 0.7768749855271091,
+   "pure_ring_rms_mT": 0.7920962686519182,
+   "contrast_ratio": 0.9394277748110708,
+   "pure_contrast_ratio": 0.9402230862851724,
+   "B_wall_mT": 7.666649543082396,
+   "P_W": 2786.037910403147,
+   "interior_local_maxima": 1
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "backing": false,
+   "lam": 10000.0,
+   "B_target_mT": 0.6976238042629525,
+   "ring_rms_mT": 0.7535382703085033,
+   "pure_ring_rms_mT": 0.7920962686519182,
+   "contrast_ratio": 0.9257974435423709,
+   "pure_contrast_ratio": 0.9402230862851724,
+   "B_wall_mT": 7.991820238966595,
+   "P_W": 2776.5690151422136,
+   "interior_local_maxima": 7
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "backing": false,
+   "lam": 100000.0,
+   "B_target_mT": 0.6700667094380189,
+   "ring_rms_mT": 0.7289821015529064,
+   "pure_ring_rms_mT": 0.7920962686519182,
+   "contrast_ratio": 0.9191812912972985,
+   "pure_contrast_ratio": 0.9402230862851724,
+   "B_wall_mT": 8.65613889753534,
+   "P_W": 2715.0613210036436,
+   "interior_local_maxima": 6
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "backing": true,
+   "lam": 1000.0,
+   "B_target_mT": 1.3820129100352,
+   "ring_rms_mT": 1.4723754962057958,
+   "pure_ring_rms_mT": 1.512774205923155,
+   "contrast_ratio": 0.9386280290568177,
+   "pure_contrast_ratio": 0.9433365156179395,
+   "B_wall_mT": 12.429846308202569,
+   "P_W": 2768.9249401678526,
+   "interior_local_maxima": 7
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "backing": true,
+   "lam": 10000.0,
+   "B_target_mT": 1.3153368024077405,
+   "ring_rms_mT": 1.416008326712181,
+   "pure_ring_rms_mT": 1.512774205923155,
+   "contrast_ratio": 0.9289047088175046,
+   "pure_contrast_ratio": 0.9433365156179395,
+   "B_wall_mT": 12.789914497191136,
+   "P_W": 2734.20497224922,
+   "interior_local_maxima": 8
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "backing": true,
+   "lam": 100000.0,
+   "B_target_mT": 1.2650273550571898,
+   "ring_rms_mT": 1.3774851218747224,
+   "pure_ring_rms_mT": 1.512774205923155,
+   "contrast_ratio": 0.9183600860498004,
+   "pure_contrast_ratio": 0.9433365156179395,
+   "B_wall_mT": 13.193406821909145,
+   "P_W": 2681.2175189226127,
+   "interior_local_maxima": 7
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "backing": false,
+   "lam": 1000.0,
+   "B_target_mT": 0.7401317520098429,
+   "ring_rms_mT": 0.7993184367344073,
+   "pure_ring_rms_mT": 0.803956660514518,
+   "contrast_ratio": 0.9259535599274178,
+   "pure_contrast_ratio": 0.927918360307037,
+   "B_wall_mT": 10.437654336602673,
+   "P_W": 11329.171313794988,
+   "interior_local_maxima": 0
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "backing": false,
+   "lam": 10000.0,
+   "B_target_mT": 0.7110696323969057,
+   "ring_rms_mT": 0.7760342115533271,
+   "pure_ring_rms_mT": 0.803956660514518,
+   "contrast_ratio": 0.9162864495028037,
+   "pure_contrast_ratio": 0.927918360307037,
+   "B_wall_mT": 10.814120996910933,
+   "P_W": 11178.01159543633,
+   "interior_local_maxima": 3
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "backing": false,
+   "lam": 100000.0,
+   "B_target_mT": 0.6875636246515379,
+   "ring_rms_mT": 0.7502169297330115,
+   "pure_ring_rms_mT": 0.803956660514518,
+   "contrast_ratio": 0.9164864153308687,
+   "pure_contrast_ratio": 0.927918360307037,
+   "B_wall_mT": 10.954362926874166,
+   "P_W": 11141.940370247803,
+   "interior_local_maxima": 3
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "backing": true,
+   "lam": 1000.0,
+   "B_target_mT": 1.403454216505727,
+   "ring_rms_mT": 1.511266137019106,
+   "pure_ring_rms_mT": 1.5310313089141012,
+   "contrast_ratio": 0.9286611948269864,
+   "pure_contrast_ratio": 0.9330065143758232,
+   "B_wall_mT": 15.167648850572439,
+   "P_W": 11312.971625608976,
+   "interior_local_maxima": 1
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "backing": true,
+   "lam": 10000.0,
+   "B_target_mT": 1.345165168545954,
+   "ring_rms_mT": 1.4641905825453327,
+   "pure_ring_rms_mT": 1.5310313089141012,
+   "contrast_ratio": 0.9187090701044762,
+   "pure_contrast_ratio": 0.9330065143758232,
+   "B_wall_mT": 14.64981873189959,
+   "P_W": 11266.85899245622,
+   "interior_local_maxima": 3
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "backing": true,
+   "lam": 100000.0,
+   "B_target_mT": 1.3032265505905594,
+   "ring_rms_mT": 1.423352742604462,
+   "pure_ring_rms_mT": 1.5310313089141012,
+   "contrast_ratio": 0.915603357889981,
+   "pure_contrast_ratio": 0.9330065143758232,
+   "B_wall_mT": 14.631555360354128,
+   "P_W": 11249.67934490762,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "backing": false,
+   "lam": 1000.0,
+   "B_target_mT": 1.4908939740040177,
+   "ring_rms_mT": 1.5715290679868712,
+   "pure_ring_rms_mT": 1.5776816749447997,
+   "contrast_ratio": 0.948690039767354,
+   "pure_contrast_ratio": 0.9543702228307774,
+   "B_wall_mT": 10.05389853483373,
+   "P_W": 699.4724532750873,
+   "interior_local_maxima": 0
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "backing": false,
+   "lam": 10000.0,
+   "B_target_mT": 1.3776439430065472,
+   "ring_rms_mT": 1.4718427996479317,
+   "pure_ring_rms_mT": 1.5776816749447997,
+   "contrast_ratio": 0.9359993766563134,
+   "pure_contrast_ratio": 0.9543702228307774,
+   "B_wall_mT": 9.783021490438632,
+   "P_W": 625.2181223616709,
+   "interior_local_maxima": 1
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "backing": false,
+   "lam": 100000.0,
+   "B_target_mT": 1.2978699885450913,
+   "ring_rms_mT": 1.3999868149978514,
+   "pure_ring_rms_mT": 1.5776816749447997,
+   "contrast_ratio": 0.9270587227259588,
+   "pure_contrast_ratio": 0.9543702228307774,
+   "B_wall_mT": 9.44828801432009,
+   "P_W": 563.7402804228931,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "backing": true,
+   "lam": 1000.0,
+   "B_target_mT": 2.677808958218799,
+   "ring_rms_mT": 2.844175700909676,
+   "pure_ring_rms_mT": 2.9143036358890124,
+   "contrast_ratio": 0.9415061655165444,
+   "pure_contrast_ratio": 0.9508581249644782,
+   "B_wall_mT": 13.2982418697976,
+   "P_W": 653.6528072091733,
+   "interior_local_maxima": 1
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "backing": true,
+   "lam": 10000.0,
+   "B_target_mT": 2.460025171309623,
+   "ring_rms_mT": 2.6508209013921573,
+   "pure_ring_rms_mT": 2.9143036358890124,
+   "contrast_ratio": 0.9280239076195859,
+   "pure_contrast_ratio": 0.9508581249644782,
+   "B_wall_mT": 13.960557097690817,
+   "P_W": 597.62962304475,
+   "interior_local_maxima": 3
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "backing": true,
+   "lam": 100000.0,
+   "B_target_mT": 2.3336997527281484,
+   "ring_rms_mT": 2.510025594475429,
+   "pure_ring_rms_mT": 2.9143036358890124,
+   "contrast_ratio": 0.9297513769838148,
+   "pure_contrast_ratio": 0.9508581249644782,
+   "B_wall_mT": 13.597233537379173,
+   "P_W": 544.6791274245343,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "backing": false,
+   "lam": 1000.0,
+   "B_target_mT": 1.4401199088259133,
+   "ring_rms_mT": 1.5428994299925085,
+   "pure_ring_rms_mT": 1.5841925373038364,
+   "contrast_ratio": 0.9333854694812518,
+   "pure_contrast_ratio": 0.9402230862851724,
+   "B_wall_mT": 15.421316930004929,
+   "P_W": 2798.6471869294896,
+   "interior_local_maxima": 3
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "backing": false,
+   "lam": 10000.0,
+   "B_target_mT": 1.3781912366769673,
+   "ring_rms_mT": 1.4908246160378078,
+   "pure_ring_rms_mT": 1.5841925373038364,
+   "contrast_ratio": 0.924448940439293,
+   "pure_contrast_ratio": 0.9402230862851724,
+   "B_wall_mT": 15.975280348758398,
+   "P_W": 2732.5828447670033,
+   "interior_local_maxima": 7
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "backing": false,
+   "lam": 100000.0,
+   "B_target_mT": 1.320750868599194,
+   "ring_rms_mT": 1.4440458614659049,
+   "pure_ring_rms_mT": 1.5841925373038364,
+   "contrast_ratio": 0.9146183676316557,
+   "pure_contrast_ratio": 0.9402230862851724,
+   "B_wall_mT": 16.178624090867025,
+   "P_W": 2694.750441167718,
+   "interior_local_maxima": 7
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "backing": true,
+   "lam": 1000.0,
+   "B_target_mT": 2.607854048265238,
+   "ring_rms_mT": 2.785299295802864,
+   "pure_ring_rms_mT": 2.8987136117397205,
+   "contrast_ratio": 0.9362922154164846,
+   "pure_contrast_ratio": 0.945850158525251,
+   "B_wall_mT": 21.57617021517791,
+   "P_W": 2753.5580395228,
+   "interior_local_maxima": 6
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "backing": true,
+   "lam": 10000.0,
+   "B_target_mT": 2.493518003125448,
+   "ring_rms_mT": 2.689027757655712,
+   "pure_ring_rms_mT": 2.8987136117397205,
+   "contrast_ratio": 0.9272935156680164,
+   "pure_contrast_ratio": 0.945850158525251,
+   "B_wall_mT": 21.384886341872733,
+   "P_W": 2735.197194650852,
+   "interior_local_maxima": 5
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "backing": true,
+   "lam": 100000.0,
+   "B_target_mT": 2.388416938795048,
+   "ring_rms_mT": 2.607458498662919,
+   "pure_ring_rms_mT": 2.8987136117397205,
+   "contrast_ratio": 0.9159942296377129,
+   "pure_contrast_ratio": 0.945850158525251,
+   "B_wall_mT": 22.27033577861838,
+   "P_W": 2606.071399788172,
+   "interior_local_maxima": 6
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "backing": false,
+   "lam": 1000.0,
+   "B_target_mT": 1.463721785671442,
+   "ring_rms_mT": 1.5842892512634403,
+   "pure_ring_rms_mT": 1.607913321029036,
+   "contrast_ratio": 0.9238980725925849,
+   "pure_contrast_ratio": 0.927918360307037,
+   "B_wall_mT": 22.332646648225634,
+   "P_W": 11297.780446233002,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "backing": false,
+   "lam": 10000.0,
+   "B_target_mT": 1.405615838730792,
+   "ring_rms_mT": 1.5354928921275934,
+   "pure_ring_rms_mT": 1.607913321029036,
+   "contrast_ratio": 0.9154167016580308,
+   "pure_contrast_ratio": 0.927918360307037,
+   "B_wall_mT": 21.879884729058936,
+   "P_W": 11294.426291432997,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "backing": false,
+   "lam": 100000.0,
+   "B_target_mT": 1.3632094236876422,
+   "ring_rms_mT": 1.4885383120887812,
+   "pure_ring_rms_mT": 1.607913321029036,
+   "contrast_ratio": 0.9158040559767171,
+   "pure_contrast_ratio": 0.927918360307037,
+   "B_wall_mT": 21.858667702450777,
+   "P_W": 11178.105501012213,
+   "interior_local_maxima": 3
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "backing": true,
+   "lam": 1000.0,
+   "B_target_mT": 2.661558900823596,
+   "ring_rms_mT": 2.8652034995359053,
+   "pure_ring_rms_mT": 2.931460458201676,
+   "contrast_ratio": 0.9289249092620141,
+   "pure_contrast_ratio": 0.9358259896855617,
+   "B_wall_mT": 25.6928944622343,
+   "P_W": 11290.049718568456,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "backing": true,
+   "lam": 10000.0,
+   "B_target_mT": 2.5531973054063797,
+   "ring_rms_mT": 2.7700832312548838,
+   "pure_ring_rms_mT": 2.931460458201676,
+   "contrast_ratio": 0.9217041844081154,
+   "pure_contrast_ratio": 0.9358259896855617,
+   "B_wall_mT": 24.604003221149522,
+   "P_W": 11024.54036750293,
+   "interior_local_maxima": 2
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "backing": true,
+   "lam": 100000.0,
+   "B_target_mT": 2.4702213029604194,
+   "ring_rms_mT": 2.6835146443530307,
+   "pure_ring_rms_mT": 2.931460458201676,
+   "contrast_ratio": 0.9205171688399583,
+   "pure_contrast_ratio": 0.9358259896855617,
+   "B_wall_mT": 25.083196378927756,
+   "P_W": 11168.198497195155,
+   "interior_local_maxima": 2
+  }
+ ],
+ "objective_choice": "Chosen: pure maximum of |B(r0)|. Because |B(r0)|^2 is convex in the currents, the maximum over |NI_i| <= NI_max is at a vertex: every coil at +/-NI_max. Contrast-focused variants (subtract lambda x mean |B|^2 on rings of radius 0.10 L and 0.18 L around r0, lambda = 1e3, 1e4, 1e5) were tested for all 12 cases: they lowered |B(r0)| and did NOT improve focal contrast (target / ring-RMS fell slightly), and created no interior |B| maximum. Maximising Bz alone gives less |B(r0)| than optimising the field direction. Hence the pure maximum-|B| solution is shown.",
+ "files": {
+  "figure": "/workspace/weekly-john/drafts/figures/steerable-nulls/fig15-bore-coilcount-backing-hotspot-sweep.png",
+  "scripts": [
+   "hotspot_sweep.py",
+   "compute_hotspot.py",
+   "plot_fig15.py"
+  ],
+  "fields": "hotspot_fields.npz",
+  "model": "bore_sweep.coil_B_per_NI square-spiral straight-segment Biot-Savart; backing by method of images, yoke 2.0 mm behind coil midplane"
+ },
+ "limitations": [
+  "Same idealisations as fig14: single ideal image per coil in its own wall backing, 2.0 mm backing offset for both bores, slice inset to +/-0.485 L.",
+  "|B|wall is the slice maximum; true peaks at coil edges/corners can be higher.",
+  "Smallest coils (16x16 on 100 mm) and 28.4 W/cm2 are not realistic for 2 oz copper; fixed-fill scaling idealisation."
+ ]
+}

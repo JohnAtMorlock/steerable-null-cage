@@ -1,0 +1,703 @@
+{
+ "baseline": {
+  "pitch_mm": 50.0,
+  "coil_od_mm": 48.0,
+  "coil_id_mm": 13.5,
+  "turns": 60,
+  "R_dc_25C_ohm": 1.235,
+  "P_coil_budget_W": 11.1,
+  "I_rms_A": 2.997975025081454,
+  "NI_max_At": 179.87850150488725,
+  "backing_offset_mm": 2.0,
+  "image_offset_mm": 4.0
+ },
+ "normalization": "Per-coil peak power cap: |NI_i| <= 179.88 A-t (I_rms = sqrt(11.1 W / 1.235 ohm) = 2.998 A x 60 turns). Currents = solution of the LP that maximises the quadrupole gradient G subject to B=0 at the FFP, dBz/dz = G, dBx/dx = dBy/dy = -G/2, all off-diagonal derivatives 0, and |NI_i| <= NI_max. The peak coil therefore dissipates exactly 11.1 W; other coils dissipate <= 11.1 W.",
+ "model_validation": {
+  "used_model": "Exact straight-segment Biot-Savart of the 10-turn/layer x 6-layer square spiral (40 straight sides, 6 layers)",
+  "exact_vs_dense": {
+   "L200_n4": {
+    "exact_segment_vs_dense_spiral_norm_rel_err": 1.0489004231505087e-05
+   },
+   "L100_n16": {
+    "exact_segment_vs_dense_spiral_norm_rel_err": 1.091022962633666e-05
+   }
+  },
+  "three_ring_circular_approximation_vs_square_spiral": {
+   "L200_n4": {
+    "median_rel_err": 0.19385051611637794,
+    "p90_rel_err": 0.2149295373203413,
+    "norm_rel_err": 0.22376127054441214,
+    "onaxis_rel_err": [
+     -0.07670741015152194,
+     -0.1498463033965387,
+     -0.18332630397807426
+    ]
+   },
+   "L100_n16": {
+    "median_rel_err": 0.19405844466482108,
+    "p90_rel_err": 0.21929077660092433,
+    "norm_rel_err": 0.18336467664872536,
+    "onaxis_rel_err": [
+     -0.07670741015152194,
+     -0.1498463033965387,
+     -0.18332630397807426
+    ]
+   }
+  },
+  "note": "The 3-concentric-ring circular approximation suggested in the brief differs from the actual square spiral by ~8-22%, so the exact square-spiral segment model was used instead."
+ },
+ "image_sign_check": {
+  "bore_points_mm": [
+   [
+    0.0,
+    0.0,
+    -2.0
+   ],
+   [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   [
+    0.0,
+    0.0,
+    -50.0
+   ],
+   [
+    0.0,
+    0.0,
+    -100.0
+   ],
+   [
+    30.0,
+    0.0,
+    -50.0
+   ]
+  ],
+  "Bn_gain_same_polarity_image": [
+   1.7802479175659018,
+   1.699976501008788,
+   1.819485919856743,
+   1.8934175311003099,
+   1.8546976023954431
+  ],
+  "Bn_gain_opposite_polarity_image": [
+   0.21975208243409824,
+   0.3000234989912122,
+   0.18051408014325673,
+   0.10658246889968996,
+   0.15005656341243737
+  ],
+  "tangential_B_ratio_with_same_image": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tangential_B_ratio_with_opposite_image": [
+   2.0,
+   2.0,
+   2.0
+  ]
+ },
+ "cases": [
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": false,
+   "pitch_mm": 50.0,
+   "coil_od_mm": 48.0,
+   "trace_w_mm": 1.5,
+   "trace_gap_mm": 0.25,
+   "ffp_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "G_mT_per_m": 9.106358228450034,
+   "G_components_mT_per_m": [
+    9.101238700810006,
+    9.111477932286121,
+    9.106358228450034
+   ],
+   "B_at_ffp_uT": 3.622628931880103e-14,
+   "constraint_residual_rel": 2.7755575615628914e-16,
+   "G_minnorm_peakscaled_mT_per_m": 5.551920683083874,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 53,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 9.55126969794917,
+   "P_total_actual_W": 611.2812606687469,
+   "P_total_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 0.444,
+   "heat_flux_mean_actual_W_cm2": 0.3820507879179668,
+   "Bmax_slice_mT": 4.794057869432906,
+   "area_below_0.5mT_mm2": 17335.992247142225,
+   "equiv_radius_below_0.5mT_mm": 74.28470716823833,
+   "area_below_1.0mT_mm2": 31545.699932756015,
+   "equiv_radius_below_1.0mT_mm": 100.20632791986532,
+   "rel_threshold_mT": 0.09104518906594829,
+   "equiv_radius_rel_mm": 14.4232100848511,
+   "equiv_radius_rel_frac_L": 0.07211605042425549,
+   "secondary_nulls_below_0p3mT": 18,
+   "Bmax_location_mm": [
+    76.25786163522011,
+    -97.0
+   ]
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": true,
+   "pitch_mm": 50.0,
+   "coil_od_mm": 48.0,
+   "trace_w_mm": 1.5,
+   "trace_gap_mm": 0.25,
+   "ffp_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "G_mT_per_m": 17.735427772272946,
+   "G_components_mT_per_m": [
+    17.72405612135811,
+    17.746799745753982,
+    17.735427772272946
+   ],
+   "B_at_ffp_uT": 8.075464149089119e-13,
+   "constraint_residual_rel": 3.187060121500686e-16,
+   "G_minnorm_peakscaled_mT_per_m": 11.348058066283475,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 53,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 9.92234242648792,
+   "P_total_actual_W": 635.0299152952268,
+   "P_total_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 0.444,
+   "heat_flux_mean_actual_W_cm2": 0.39689369705951677,
+   "Bmax_slice_mT": 6.66679075900417,
+   "area_below_0.5mT_mm2": 6711.090858747715,
+   "equiv_radius_below_0.5mT_mm": 46.219114740733225,
+   "area_below_1.0mT_mm2": 18401.906411930016,
+   "equiv_radius_below_1.0mT_mm": 76.53436310276719,
+   "rel_threshold_mT": 0.17732341432641768,
+   "equiv_radius_rel_mm": 15.757790156136197,
+   "equiv_radius_rel_frac_L": 0.07878895078068099,
+   "secondary_nulls_below_0p3mT": 17,
+   "Bmax_location_mm": [
+    97.0,
+    -97.0
+   ],
+   "backing_gain_G": 1.9475873150766263,
+   "backing_gain_Bmax": 1.3906362711038347
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": false,
+   "pitch_mm": 25.0,
+   "coil_od_mm": 24.0,
+   "trace_w_mm": 0.75,
+   "trace_gap_mm": 0.125,
+   "ffp_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "G_mT_per_m": 12.714637683128103,
+   "G_components_mT_per_m": [
+    12.704343027548116,
+    12.724931954052384,
+    12.714637683128103
+   ],
+   "B_at_ffp_uT": 1.2762134870609521e-12,
+   "constraint_residual_rel": 3.3306690738754696e-16,
+   "G_minnorm_peakscaled_mT_per_m": 5.48978567824868,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 245,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 10.833843701325009,
+   "P_total_actual_W": 2773.463987539202,
+   "P_total_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 1.776,
+   "heat_flux_mean_actual_W_cm2": 1.7334149922120015,
+   "Bmax_slice_mT": 6.47495912826042,
+   "area_below_0.5mT_mm2": 12106.164787785365,
+   "equiv_radius_below_0.5mT_mm": 62.076661763678736,
+   "area_below_1.0mT_mm2": 30637.588702978705,
+   "equiv_radius_below_1.0mT_mm": 98.7534676504625,
+   "rel_threshold_mT": 0.12711604977654467,
+   "equiv_radius_rel_mm": 13.277036195026152,
+   "equiv_radius_rel_frac_L": 0.06638518097513076,
+   "secondary_nulls_below_0p3mT": 45,
+   "Bmax_location_mm": [
+    97.0,
+    -97.0
+   ]
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": true,
+   "pitch_mm": 25.0,
+   "coil_od_mm": 24.0,
+   "trace_w_mm": 0.75,
+   "trace_gap_mm": 0.125,
+   "ffp_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "G_mT_per_m": 23.738603230892267,
+   "G_components_mT_per_m": [
+    23.7201083123196,
+    23.757097510925842,
+    23.738603230892267
+   ],
+   "B_at_ffp_uT": 1.06693374212797e-13,
+   "constraint_residual_rel": 1.3979225053583832e-15,
+   "G_minnorm_peakscaled_mT_per_m": 10.249497746429585,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 245,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 10.746120363521282,
+   "P_total_actual_W": 2751.006813061448,
+   "P_total_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 1.776,
+   "heat_flux_mean_actual_W_cm2": 1.719379258163405,
+   "Bmax_slice_mT": 9.682884371453195,
+   "area_below_0.5mT_mm2": 2544.2001503105253,
+   "equiv_radius_below_0.5mT_mm": 28.45775922791755,
+   "area_below_1.0mT_mm2": 13343.28024999019,
+   "equiv_radius_below_1.0mT_mm": 65.17129749892048,
+   "rel_threshold_mT": 0.23732779428678707,
+   "equiv_radius_rel_mm": 13.34822724795329,
+   "equiv_radius_rel_frac_L": 0.06674113623976645,
+   "secondary_nulls_below_0p3mT": 39,
+   "Bmax_location_mm": [
+    97.0,
+    -97.0
+   ],
+   "backing_gain_G": 1.8670294681218165,
+   "backing_gain_Bmax": 1.4954355972984534
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": false,
+   "pitch_mm": 12.5,
+   "coil_od_mm": 12.0,
+   "trace_w_mm": 0.375,
+   "trace_gap_mm": 0.0625,
+   "ffp_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "G_mT_per_m": 12.904247716237741,
+   "G_components_mT_per_m": [
+    12.893322218417563,
+    12.915172801443795,
+    12.904247716237741
+   ],
+   "B_at_ffp_uT": 1.4998823842713132e-12,
+   "constraint_residual_rel": 4.440892098500626e-16,
+   "G_minnorm_peakscaled_mT_per_m": 4.470693389265413,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1013,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 11.016312527647681,
+   "P_total_actual_W": 11280.704028311226,
+   "P_total_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 7.104,
+   "heat_flux_mean_actual_W_cm2": 7.050440017694516,
+   "Bmax_slice_mT": 8.985129322012952,
+   "area_below_0.5mT_mm2": 10593.638542779225,
+   "equiv_radius_below_0.5mT_mm": 58.06944014560734,
+   "area_below_1.0mT_mm2": 29936.407737035897,
+   "equiv_radius_below_1.0mT_mm": 97.61687630490665,
+   "rel_threshold_mT": 0.12900299617509423,
+   "equiv_radius_rel_mm": 12.542921698486099,
+   "equiv_radius_rel_frac_L": 0.06271460849243049,
+   "secondary_nulls_below_0p3mT": 63,
+   "Bmax_location_mm": [
+    -31.113207547169814,
+    97.0
+   ]
+  },
+  {
+   "bore_mm": 200.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": true,
+   "pitch_mm": 12.5,
+   "coil_od_mm": 12.0,
+   "trace_w_mm": 0.375,
+   "trace_gap_mm": 0.0625,
+   "ffp_mm": [
+    40.00000000000001,
+    0.0,
+    25.0
+   ],
+   "G_mT_per_m": 24.053386818542492,
+   "G_components_mT_per_m": [
+    24.033499824809105,
+    24.073273146963327,
+    24.053386818542492
+   ],
+   "B_at_ffp_uT": 6.492684590607664e-12,
+   "constraint_residual_rel": 7.882583474838611e-15,
+   "G_minnorm_peakscaled_mT_per_m": 8.424831391837177,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1013,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 10.99967176786533,
+   "P_total_actual_W": 11263.663890294098,
+   "P_total_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 7.104,
+   "heat_flux_mean_actual_W_cm2": 7.039789931433811,
+   "Bmax_slice_mT": 11.84253697537778,
+   "area_below_0.5mT_mm2": 2261.3458328389042,
+   "equiv_radius_below_0.5mT_mm": 26.82925147433564,
+   "area_below_1.0mT_mm2": 11960.271508247371,
+   "equiv_radius_below_1.0mT_mm": 61.70148022954923,
+   "rel_threshold_mT": 0.24046571787959636,
+   "equiv_radius_rel_mm": 12.5994640814036,
+   "equiv_radius_rel_frac_L": 0.062997320407018,
+   "secondary_nulls_below_0p3mT": 32,
+   "Bmax_location_mm": [
+    -97.0,
+    -37.21383647798743
+   ],
+   "backing_gain_G": 1.8639898541528699,
+   "backing_gain_Bmax": 1.318015194991615
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": false,
+   "pitch_mm": 25.0,
+   "coil_od_mm": 24.0,
+   "trace_w_mm": 0.75,
+   "trace_gap_mm": 0.125,
+   "ffp_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "G_mT_per_m": 36.42543291380014,
+   "G_components_mT_per_m": [
+    36.404954803240024,
+    36.445911729144484,
+    36.42543291380014
+   ],
+   "B_at_ffp_uT": 7.245257863760206e-14,
+   "constraint_residual_rel": 2.7755575615628914e-16,
+   "G_minnorm_peakscaled_mT_per_m": 22.207682732335496,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 53,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 9.55126969794917,
+   "P_total_actual_W": 611.2812606687469,
+   "P_total_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 1.776,
+   "heat_flux_mean_actual_W_cm2": 1.5282031516718673,
+   "Bmax_slice_mT": 9.588115738865811,
+   "area_below_0.5mT_mm2": 1546.022151022516,
+   "equiv_radius_below_0.5mT_mm": 22.183645663632394,
+   "area_below_1.0mT_mm2": 4333.998061785556,
+   "equiv_radius_below_1.0mT_mm": 37.142353584119164,
+   "rel_threshold_mT": 0.18209037813189657,
+   "equiv_radius_rel_mm": 7.21160504242555,
+   "equiv_radius_rel_frac_L": 0.07211605042425549,
+   "secondary_nulls_below_0p3mT": 15,
+   "Bmax_location_mm": [
+    38.128930817610055,
+    -48.5
+   ]
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "4x4",
+   "nside": 4,
+   "coils_per_wall": 16,
+   "total_coils": 64,
+   "backing": true,
+   "pitch_mm": 25.0,
+   "coil_od_mm": 24.0,
+   "trace_w_mm": 0.75,
+   "trace_gap_mm": 0.125,
+   "ffp_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "G_mT_per_m": 68.96969969141355,
+   "G_components_mT_per_m": [
+    68.92716862297756,
+    69.01223190095305,
+    68.96969969141355
+   ],
+   "B_at_ffp_uT": 2.659629502688161e-13,
+   "constraint_residual_rel": 3.3306690738754696e-16,
+   "G_minnorm_peakscaled_mT_per_m": 45.24863831391958,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 53,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 9.85693149653357,
+   "P_total_actual_W": 630.8436157781484,
+   "P_total_budget_W": 710.4,
+   "heat_flux_cap_W_cm2": 1.776,
+   "heat_flux_mean_actual_W_cm2": 1.577109039445371,
+   "Bmax_slice_mT": 10.372628469573002,
+   "area_below_0.5mT_mm2": 430.98065741070627,
+   "equiv_radius_below_0.5mT_mm": 11.712617299639616,
+   "area_below_1.0mT_mm2": 1755.5576519916249,
+   "equiv_radius_below_1.0mT_mm": 23.639191111257105,
+   "rel_threshold_mT": 0.3447963684764647,
+   "equiv_radius_rel_mm": 7.757674078758245,
+   "equiv_radius_rel_frac_L": 0.07757674078758245,
+   "secondary_nulls_below_0p3mT": 15,
+   "Bmax_location_mm": [
+    -48.5,
+    48.5
+   ],
+   "backing_gain_G": 1.8934490045630645,
+   "backing_gain_Bmax": 1.0818213663741183
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": false,
+   "pitch_mm": 12.5,
+   "coil_od_mm": 12.0,
+   "trace_w_mm": 0.375,
+   "trace_gap_mm": 0.0625,
+   "ffp_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "G_mT_per_m": 50.85855073251241,
+   "G_components_mT_per_m": [
+    50.817372110192466,
+    50.899727816209534,
+    50.85855073251241
+   ],
+   "B_at_ffp_uT": 2.5524269741219043e-12,
+   "constraint_residual_rel": 3.3306690738754696e-16,
+   "G_minnorm_peakscaled_mT_per_m": 21.95914271299472,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 245,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 10.833843701325009,
+   "P_total_actual_W": 2773.463987539202,
+   "P_total_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 7.104,
+   "heat_flux_mean_actual_W_cm2": 6.933659968848006,
+   "Bmax_slice_mT": 12.94991825652084,
+   "area_below_0.5mT_mm2": 572.779992880032,
+   "equiv_radius_below_0.5mT_mm": 13.502649160146145,
+   "area_below_1.0mT_mm2": 3026.541196946341,
+   "equiv_radius_below_1.0mT_mm": 31.038330881839368,
+   "rel_threshold_mT": 0.25423209955308934,
+   "equiv_radius_rel_mm": 6.638518097513076,
+   "equiv_radius_rel_frac_L": 0.06638518097513076,
+   "secondary_nulls_below_0p3mT": 36,
+   "Bmax_location_mm": [
+    48.5,
+    -48.5
+   ]
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "8x8",
+   "nside": 8,
+   "coils_per_wall": 64,
+   "total_coils": 256,
+   "backing": true,
+   "pitch_mm": 12.5,
+   "coil_od_mm": 12.0,
+   "trace_w_mm": 0.375,
+   "trace_gap_mm": 0.0625,
+   "ffp_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "G_mT_per_m": 89.25004978473447,
+   "G_components_mT_per_m": [
+    89.1819201737433,
+    89.31817726044389,
+    89.25004978473447
+   ],
+   "B_at_ffp_uT": 4.925070618079841e-13,
+   "constraint_residual_rel": 4.440892098500626e-16,
+   "G_minnorm_peakscaled_mT_per_m": 38.53489752854923,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 245,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 10.918194432436673,
+   "P_total_actual_W": 2795.0577747037883,
+   "P_total_budget_W": 2841.6,
+   "heat_flux_cap_W_cm2": 7.104,
+   "heat_flux_mean_actual_W_cm2": 6.987644436759471,
+   "Bmax_slice_mT": 16.413967672014905,
+   "area_below_0.5mT_mm2": 178.64483208733938,
+   "equiv_radius_below_0.5mT_mm": 7.540849830691723,
+   "area_below_1.0mT_mm2": 717.55674221748,
+   "equiv_radius_below_1.0mT_mm": 15.113087207637546,
+   "rel_threshold_mT": 0.44614340422241117,
+   "equiv_radius_rel_mm": 6.682982881875141,
+   "equiv_radius_rel_frac_L": 0.06682982881875141,
+   "secondary_nulls_below_0p3mT": 21,
+   "Bmax_location_mm": [
+    48.5,
+    -48.5
+   ],
+   "backing_gain_G": 1.754868129336597,
+   "backing_gain_Bmax": 1.2674958518560353
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": false,
+   "pitch_mm": 6.25,
+   "coil_od_mm": 6.0,
+   "trace_w_mm": 0.1875,
+   "trace_gap_mm": 0.03125,
+   "ffp_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "G_mT_per_m": 51.616990864950964,
+   "G_components_mT_per_m": [
+    51.57328887367025,
+    51.66069120577518,
+    51.616990864950964
+   ],
+   "B_at_ffp_uT": 2.9997647685426263e-12,
+   "constraint_residual_rel": 4.440892098500626e-16,
+   "G_minnorm_peakscaled_mT_per_m": 17.88277355706165,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1013,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 11.016312527647681,
+   "P_total_actual_W": 11280.704028311226,
+   "P_total_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 28.416,
+   "heat_flux_mean_actual_W_cm2": 28.201760070778064,
+   "Bmax_slice_mT": 17.970258644025904,
+   "area_below_0.5mT_mm2": 495.36723230885156,
+   "equiv_radius_below_0.5mT_mm": 12.557081163049395,
+   "area_below_1.0mT_mm2": 2648.409635694806,
+   "equiv_radius_below_1.0mT_mm": 29.03472007280367,
+   "rel_threshold_mT": 0.25800599235018845,
+   "equiv_radius_rel_mm": 6.2714608492430495,
+   "equiv_radius_rel_frac_L": 0.06271460849243049,
+   "secondary_nulls_below_0p3mT": 27,
+   "Bmax_location_mm": [
+    -15.556603773584907,
+    48.5
+   ]
+  },
+  {
+   "bore_mm": 100.0,
+   "grid": "16x16",
+   "nside": 16,
+   "coils_per_wall": 256,
+   "total_coils": 1024,
+   "backing": true,
+   "pitch_mm": 6.25,
+   "coil_od_mm": 6.0,
+   "trace_w_mm": 0.1875,
+   "trace_gap_mm": 0.03125,
+   "ffp_mm": [
+    20.000000000000004,
+    0.0,
+    12.5
+   ],
+   "G_mT_per_m": 90.27409411794542,
+   "G_components_mT_per_m": [
+    90.2022709219612,
+    90.34591495841335,
+    90.27409411794542
+   ],
+   "B_at_ffp_uT": 3.4515592661785793e-13,
+   "constraint_residual_rel": 7.771561172376096e-16,
+   "G_minnorm_peakscaled_mT_per_m": 31.85392032782427,
+   "peak_NI_At": 179.87850150488725,
+   "coils_at_cap": 1013,
+   "P_peak_coil_W": 11.1,
+   "P_mean_coil_W": 11.008005048765387,
+   "P_total_actual_W": 11272.197169935756,
+   "P_total_budget_W": 11366.4,
+   "heat_flux_cap_W_cm2": 28.416,
+   "heat_flux_mean_actual_W_cm2": 28.180492924839392,
+   "Bmax_slice_mT": 20.432808164572045,
+   "area_below_0.5mT_mm2": 152.22028400775375,
+   "equiv_radius_below_0.5mT_mm": 6.960834811814771,
+   "area_below_1.0mT_mm2": 644.2379257149677,
+   "equiv_radius_below_1.0mT_mm": 14.320171116631698,
+   "rel_threshold_mT": 0.45124173641225557,
+   "equiv_radius_rel_mm": 6.252542372204873,
+   "equiv_radius_rel_frac_L": 0.06252542372204874,
+   "secondary_nulls_below_0p3mT": 13,
+   "Bmax_location_mm": [
+    -48.5,
+    -18.606918238993714
+   ],
+   "backing_gain_G": 1.748922062390961,
+   "backing_gain_Bmax": 1.1370347288443063
+  }
+ ],
+ "resistance_scaling_check": {
+  "derivation": "R = rho*l/(w*t). With fixed turns N, fixed fill factor and fixed copper thickness, l ~ N*r_out and w ~ r_out/N, so R ~ N^2 * rho / t, independent of coil size. Therefore NI_max = N*sqrt(P/R) is constant at fixed power per coil.",
+  "baseline_R_from_geometry_ohm": 0.20148571428571427,
+  "baseline_R_spec_ohm": 1.235,
+  "note": "Spec R_dc 1.235 ohm is slightly above the plain rho*l/(w*t) estimate (1.209 ohm), consistent with vias/interconnects."
+ },
+ "files": {
+  "figure": "/workspace/weekly-john/drafts/figures/steerable-nulls/fig14-bore-coilcount-backing-sweep.png",
+  "scripts": [
+   "bore_sweep.py",
+   "loops.py",
+   "compute_sweep.py",
+   "plot_fig14.py"
+  ],
+  "fields": "sweep_fields.npz"
+ },
+ "limitations": [
+  "Method of images uses one ideal (infinite-mu) image per coil in its own wall backing; images of coils in the neighbouring walls' backings and finite-mu effects are neglected, so corner regions are approximate.",
+  "Backing offset fixed at 2.0 mm for both bore sizes.",
+  "Slice |B|max is evaluated on the y=0 plane inset to +/-0.485 L; peaks directly at coil edges are outside the slice.",
+  "LP optimum is bang-bang: nearly every coil sits at +/-NI_max, so actual total power is ~86-99% of the all-coils-at-cap budget.",
+  "Smallest coils (16x16 on 100 mm: trace 0.19 mm, gap 0.03 mm) and 28.4 W/cm2 heat flux are not realistic for 2 oz copper / cooling; the fixed-fill scaling is an idealisation."
+ ]
+}

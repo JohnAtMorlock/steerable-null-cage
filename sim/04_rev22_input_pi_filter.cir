@@ -1,0 +1,89 @@
+* Rev 2.2 48V Input Pi-Filter (500uF front - 2.2uH IHLP5050 - 500uF back)
+* Compares undamped vs damped (optional RC) AC attenuation & 500kHz switching transient
+* 5x Panasonic 80SXV100M in parallel = 500uF, ESR = 28mOhm / 5 = 5.6 mOhm, ESL ~ 1.5 nH
+* L_PI = Vishay IHLP5050FDER2R2M01: 2.2 uH, DCR = 4.2 mOhm, Isat = 33A, Irms = 25A
+* PSU source impedance: 50 mOhm + 2 uH cable inductance
+
+.title Rev 2.2 48V Input Pi-Filter AC & Transient Verification
+
+* --- AC Analysis Circuit (inject 1A AC switching current at board bus, measure PSU input current) ---
+Vpsu_ac psu_ac 0 DC 0 AC 0
+Rcab_ac psu_ac n_in_ac 0.05
+Lcab_ac n_in_ac n_pi1_ac 2u
+* Front bank: 5x 80SXV100M (500uF, 5.6mOhm) + HF ceramics (1.11uF, 5mOhm)
+Cfront_ac n_pi1_ac n_cf_esr 500u
+Rfront_ac n_cf_esr 0 5.6m
+Chf1_ac n_pi1_ac n_chf1 1.11u
+Rhf1_ac n_chf1 0 5m
+* Series Pi-filter inductor L_PI
+Lpi_ac n_pi1_ac n_lpi_r 2.2u
+Rpi_ac n_lpi_r n_bus_ac 4.2m
+* Back bank: 5x 80SXV100M (500uF, 5.6mOhm) + HF ceramics (1.1uF, 5mOhm)
+Cback_ac n_bus_ac n_cb_esr 500u
+Rback_ac n_cb_esr 0 5.6m
+Chf2_ac n_bus_ac n_chf2 1.1u
+Rhf2_ac n_chf2 0 5m
+* Board-side 1A AC switching current source
+Isw_ac n_bus_ac 0 AC 1
+
+* --- Damped AC Circuit (adds compact 0.15 Ohm + 100uF polymer/ceramic RC damper across bus) ---
+Vpsu_d psu_d 0 DC 0 AC 0
+Rcab_d psu_d n_in_d 0.05
+Lcab_d n_in_d n_pi1_d 2u
+Cfront_d n_pi1_d n_cf_d 500u
+Rfront_d n_cf_d 0 5.6m
+Chf1_d n_pi1_d n_chf1_d 1.11u
+Rhf1_d n_chf1_d 0 5m
+Lpi_d n_pi1_d n_lpi_d 2.2u
+Rpi_d n_lpi_d n_bus_d 4.2m
+Cback_d n_bus_d n_cb_d 500u
+Rback_d n_cb_d 0 5.6m
+Chf2_d n_bus_d n_chf2_d 1.1u
+Rhf2_d n_chf2_d 0 5m
+* RC Damper (Rdamp = 0.20 Ohm, Cdamp = 100uF -> Q < 1.5!)
+Cdamp_d n_bus_d n_damp_r 100u
+Rdamp_d n_damp_r 0 0.20
+Isw_d n_bus_d 0 AC 1
+
+* --- Transient Circuit (48V PSU + 500kHz 6A p-p square ripple + 0->7A load step at 200us) ---
+Vpsu_tr psu_tr 0 DC 48.0
+Rcab_tr psu_tr n_in_tr 0.05
+Lcab_tr n_in_tr n_pi1_tr 2u
+Cfront_tr n_pi1_tr n_cf_tr 500u IC=48
+Rfront_tr n_cf_tr 0 5.6m
+Chf1_tr n_pi1_tr n_chf1_tr 1.11u IC=48
+Rhf1_tr n_chf1_tr 0 5m
+Lpi_tr n_pi1_tr n_lpi_tr 2.2u
+Rpi_tr n_lpi_tr n_bus_tr 4.2m
+Cback_tr n_bus_tr n_cb_tr 500u IC=48
+Rback_tr n_cb_tr 0 5.6m
+Chf2_tr n_bus_tr n_chf2_tr 1.1u IC=48
+Rhf2_tr n_chf2_tr 0 5m
+* 500kHz switching ripple (3A amplitude = 6A p-p) + DC wall load (3A -> 7A step at 200us)
+Isw_tr n_bus_tr 0 PULSE(3.0 9.0 5u 50n 50n 0.95u 2u)
+Istep_tr n_bus_tr 0 PULSE(0 4.0 200u 1u 1u 200u 1m)
+
+.control
+set noaskquit
+ac dec 100 100 10Meg
+let iu_db = 20*log10(abs(i(Vpsu_ac)))
+let id_db = 20*log10(abs(i(Vpsu_d)))
+let vratio_u_db = 20*log10(abs(v(n_pi1_ac)/v(n_bus_ac)))
+meas ac i_psu_500k_undamped_db FIND iu_db AT=500k
+meas ac i_psu_1meg_undamped_db FIND iu_db AT=1Meg
+meas ac v_ratio_500k_db FIND vratio_u_db AT=500k
+meas ac peak_i_undamped_db MAX iu_db FROM=1k TO=50k
+meas ac f_peak_undamped WHEN iu_db=peak_i_undamped_db FROM=1k TO=50k
+meas ac i_psu_500k_damped_db FIND id_db AT=500k
+meas ac peak_i_damped_db MAX id_db FROM=1k TO=50k
+meas ac f_peak_damped WHEN id_db=peak_i_damped_db FROM=1k TO=50k
+
+tran 50n 500u 0 50n uic
+meas tran vbus_pp_500k PP v(n_bus_tr) FROM=150u TO=190u
+meas tran vin_pp_500k PP v(n_pi1_tr) FROM=150u TO=190u
+meas tran ipsu_pp_500k PP i(Vpsu_tr) FROM=150u TO=190u
+meas tran vbus_min_step MIN v(n_bus_tr) FROM=195u TO=350u
+meas tran vbus_max_step MAX v(n_bus_tr) FROM=195u TO=350u
+quit
+.endc
+.end

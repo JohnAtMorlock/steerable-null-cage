@@ -1,0 +1,726 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-24T00:46:12-0700",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "steerable_null_consolidated_8l.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+48V] on B.Cu, length 211.0000 mm",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 209.5
+                    },
+                    "uuid": "04c7a808-7f05-47f4-9d7e-dc0fc1a94a97"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+48V] on B.Cu, length 211.0000 mm",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 44.5
+                    },
+                    "uuid": "1a920ca4-4444-4a87-8e09-084ff954cd04"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+48V] on B.Cu, length 212.0000 mm",
+                    "pos": {
+                        "x": 235.0,
+                        "y": 10.0
+                    },
+                    "uuid": "2d240d74-6a7b-43f9-b325-0924facfa320"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+48V] on B.Cu, length 211.0000 mm",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 99.5
+                    },
+                    "uuid": "a97ce30b-a746-41e1-b579-48f9391a99cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+48V] on B.Cu, length 211.0000 mm",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 154.5
+                    },
+                    "uuid": "e40a769e-a8f7-42bc-ac97-05e42e8ad1e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [PGND] on In6.Cu, length 214.5000 mm",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 117.2
+                    },
+                    "uuid": "2b19776d-7722-41f6-bc7e-d7eb46405329"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [PGND] on In6.Cu, length 214.5000 mm",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 172.2
+                    },
+                    "uuid": "5fbd5db4-0432-4187-b2b7-aae7c624e39e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [PGND] on In6.Cu, length 214.5000 mm",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 62.2
+                    },
+                    "uuid": "61a0864c-5e4b-48b9-8648-cba7910894b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [PGND] on In6.Cu, length 214.5000 mm",
+                    "pos": {
+                        "x": 18.0,
+                        "y": 227.2
+                    },
+                    "uuid": "7e82eae6-0310-44fb-a94f-11c88d4f20d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on In4.Cu, length 205.0000 mm",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 228.9
+                    },
+                    "uuid": "4e6d8f35-684a-42d2-9ace-3232954d1b8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on In4.Cu, length 205.0000 mm",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 173.9
+                    },
+                    "uuid": "57191453-2d3b-4df9-a4f8-0317e9c2656c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on In4.Cu, length 205.0000 mm",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 118.9
+                    },
+                    "uuid": "7fc178bc-0758-4b3b-b085-b176ed49999a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on In4.Cu, length 189.0000 mm",
+                    "pos": {
+                        "x": 236.5,
+                        "y": 40.0
+                    },
+                    "uuid": "e8d15306-2484-4abe-a4d9-a56aa9c2cf0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on In4.Cu, length 205.0000 mm",
+                    "pos": {
+                        "x": 31.5,
+                        "y": 63.9
+                    },
+                    "uuid": "e9bc76c3-b6b5-4ab4-b7b3-4a53a89ef349"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+3V3] on In3.Cu, length 80.0000 mm",
+                    "pos": {
+                        "x": 260.5,
+                        "y": 80.0
+                    },
+                    "uuid": "10f2d48c-ac07-4340-b678-9dd3edd75154"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VREF_2V5] on In2.Cu, length 135.0000 mm",
+                    "pos": {
+                        "x": 262.0,
+                        "y": 91.0
+                    },
+                    "uuid": "c516e08f-8971-475b-b9f9-4938ab80f750"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'WING: TALL PARTS (>0.89mm) OUTSIDE HEATSINK' on B.Silkscreen",
+                    "pos": {
+                        "x": 257.5,
+                        "y": 234.5
+                    },
+                    "uuid": "a2e4117d-aba3-487a-9c29-2ca234999814"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of R1_SH",
+                    "pos": {
+                        "x": 39.0,
+                        "y": 59.099999
+                    },
+                    "uuid": "28c09b59-67d7-44c4-a878-c5b37c4db7e2"
+                },
+                {
+                    "description": "Segment of R1_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 41.177064,
+                        "y": 58.51
+                    },
+                    "uuid": "7eadde02-055f-4626-b005-3439f613124a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R2_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 96.177064,
+                        "y": 58.51
+                    },
+                    "uuid": "aa8d1e30-61f9-4ef0-bb30-41b23e6e817f"
+                },
+                {
+                    "description": "Reference field of R2_SH",
+                    "pos": {
+                        "x": 94.0,
+                        "y": 59.099999
+                    },
+                    "uuid": "c87eb516-e949-4af2-9dd7-063e18e989f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R5_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 41.177064,
+                        "y": 113.51
+                    },
+                    "uuid": "6fd330fd-38ba-45d4-8970-64d0ec36356d"
+                },
+                {
+                    "description": "Reference field of R5_SH",
+                    "pos": {
+                        "x": 39.0,
+                        "y": 114.1
+                    },
+                    "uuid": "73e524ae-046d-446f-9cc8-497d4bc6c66a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R6_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 96.177064,
+                        "y": 113.51
+                    },
+                    "uuid": "74a908a0-6ebd-4fe9-a80b-345f2c475676"
+                },
+                {
+                    "description": "Reference field of R6_SH",
+                    "pos": {
+                        "x": 94.0,
+                        "y": 114.1
+                    },
+                    "uuid": "eec02acf-e6f0-4fb5-8f94-24acc571f425"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R13_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 41.177064,
+                        "y": 223.51
+                    },
+                    "uuid": "0d18d270-3a06-4852-a1ca-b2886c7f6189"
+                },
+                {
+                    "description": "Reference field of R13_SH",
+                    "pos": {
+                        "x": 39.0,
+                        "y": 224.1
+                    },
+                    "uuid": "45fb7131-273e-4bf3-825f-2b9833122972"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R9_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 41.177064,
+                        "y": 168.51
+                    },
+                    "uuid": "3da53b27-d2a9-45c0-8c22-67a4fb6502cd"
+                },
+                {
+                    "description": "Reference field of R9_SH",
+                    "pos": {
+                        "x": 39.0,
+                        "y": 169.1
+                    },
+                    "uuid": "493b3fbb-e5a1-4a6d-a19d-926c2c9f8697"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of R10_SH",
+                    "pos": {
+                        "x": 94.0,
+                        "y": 169.1
+                    },
+                    "uuid": "3aee6a44-3965-4fd7-8f70-0e98958efd81"
+                },
+                {
+                    "description": "Segment of R10_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 96.177064,
+                        "y": 168.51
+                    },
+                    "uuid": "c5d23320-ddc1-41d3-9aa4-337be24bf185"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of R14_SH",
+                    "pos": {
+                        "x": 94.0,
+                        "y": 224.1
+                    },
+                    "uuid": "af038dc0-00f2-4684-ae0a-08743f0468bd"
+                },
+                {
+                    "description": "Segment of R14_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 96.177064,
+                        "y": 223.51
+                    },
+                    "uuid": "ceddd218-e54c-4812-bc74-4e385b6cde0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of R15_SH",
+                    "pos": {
+                        "x": 149.0,
+                        "y": 224.1
+                    },
+                    "uuid": "9b53e064-4c13-4125-9dab-e620a00d4349"
+                },
+                {
+                    "description": "Segment of R15_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 151.177064,
+                        "y": 223.51
+                    },
+                    "uuid": "ba439a63-773a-498b-b7e0-15efb99eb78f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of R7_SH",
+                    "pos": {
+                        "x": 149.0,
+                        "y": 114.1
+                    },
+                    "uuid": "4e04426a-68e0-479a-a2f1-ad0a618e739a"
+                },
+                {
+                    "description": "Segment of R7_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 151.177064,
+                        "y": 113.51
+                    },
+                    "uuid": "a5854877-bcac-4c0c-bebd-fc5b505806ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R11_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 151.177064,
+                        "y": 168.51
+                    },
+                    "uuid": "694fcd84-3186-4004-ba0a-180b62e987f3"
+                },
+                {
+                    "description": "Reference field of R11_SH",
+                    "pos": {
+                        "x": 149.0,
+                        "y": 169.1
+                    },
+                    "uuid": "e3ca39a3-472c-4d6a-88a6-20421bd642d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R3_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 151.177064,
+                        "y": 58.51
+                    },
+                    "uuid": "6d0cf241-ffa3-430a-b40c-9269806942da"
+                },
+                {
+                    "description": "Reference field of R3_SH",
+                    "pos": {
+                        "x": 149.0,
+                        "y": 59.099999
+                    },
+                    "uuid": "c2f94a05-f328-49d3-9441-7ca3db423f73"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of R8_SH",
+                    "pos": {
+                        "x": 204.0,
+                        "y": 114.1
+                    },
+                    "uuid": "3b464864-cf67-4571-b217-8cf6ca01533d"
+                },
+                {
+                    "description": "Segment of R8_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 206.177064,
+                        "y": 113.51
+                    },
+                    "uuid": "82136ae4-452c-44ee-85e7-4a03f131b968"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R4_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 206.177064,
+                        "y": 58.51
+                    },
+                    "uuid": "4f60abc7-83f1-4cde-bfab-846bffe419a9"
+                },
+                {
+                    "description": "Reference field of R4_SH",
+                    "pos": {
+                        "x": 204.0,
+                        "y": 59.099999
+                    },
+                    "uuid": "79369a59-d1d2-4fa7-9f8e-7b99fbb0d83a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D_TVS2 on B.Silkscreen",
+                    "pos": {
+                        "x": 274.91,
+                        "y": 30.75
+                    },
+                    "uuid": "624c808c-61f8-439d-b6eb-d34cd6584488"
+                },
+                {
+                    "description": "Reference field of D_TVS2",
+                    "pos": {
+                        "x": 270.0,
+                        "y": 30.8
+                    },
+                    "uuid": "f461a599-56f3-4ee1-8c04-15030926da65"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D_TVS3 on B.Silkscreen",
+                    "pos": {
+                        "x": 274.91,
+                        "y": 38.75
+                    },
+                    "uuid": "9b0d4b11-4ad7-47f6-8117-51cabc2815a7"
+                },
+                {
+                    "description": "Reference field of D_TVS3",
+                    "pos": {
+                        "x": 270.0,
+                        "y": 38.8
+                    },
+                    "uuid": "f183d70d-22eb-4fb9-b76a-4bf765986ca9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of D_TVS4",
+                    "pos": {
+                        "x": 270.0,
+                        "y": 46.8
+                    },
+                    "uuid": "22f2a451-4eb7-4865-b947-9e45e839ef2e"
+                },
+                {
+                    "description": "Segment of D_TVS4 on B.Silkscreen",
+                    "pos": {
+                        "x": 274.91,
+                        "y": 46.75
+                    },
+                    "uuid": "4e21e41c-e81d-4060-be47-4879d23e6f42"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of R12_SH",
+                    "pos": {
+                        "x": 204.0,
+                        "y": 169.1
+                    },
+                    "uuid": "2de8d8c0-09de-4c7d-a30f-9c73a4f4912a"
+                },
+                {
+                    "description": "Segment of R12_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 206.177064,
+                        "y": 168.51
+                    },
+                    "uuid": "dd316c9d-2880-491b-ab69-a6702e7164d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of R16_SH on B.Silkscreen",
+                    "pos": {
+                        "x": 206.177064,
+                        "y": 223.51
+                    },
+                    "uuid": "229a0bd0-9d70-4a55-a721-6d68ed6266ae"
+                },
+                {
+                    "description": "Reference field of R16_SH",
+                    "pos": {
+                        "x": 204.0,
+                        "y": 224.1
+                    },
+                    "uuid": "cfe5ebb6-810a-4321-9440-67da0edba3b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of D_TVS1",
+                    "pos": {
+                        "x": 270.0,
+                        "y": 22.8
+                    },
+                    "uuid": "cb58f7db-84d1-4d47-800f-d83986fac81d"
+                },
+                {
+                    "description": "Segment of D_TVS1 on B.Silkscreen",
+                    "pos": {
+                        "x": 274.91,
+                        "y": 22.75
+                    },
+                    "uuid": "f503f843-f463-4114-8d01-ed2343771a62"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

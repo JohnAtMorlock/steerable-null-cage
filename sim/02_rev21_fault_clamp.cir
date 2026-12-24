@@ -1,0 +1,99 @@
+* 02_hbridge_gan_fault_clamp.cir — Rev 2.2 48V (54V max) Hard OC Trip & Bus Clamp Sizing
+* Compares 3 TVS + Bulk Cap options during 4.5A shorted-coil trip + 16-ch simultaneous inductive dump:
+*   Case A: Rev 1.1 4x SMDJ82A (VBR=91.1V, Rdyn=0.21R total) + 1320 uF bulk (FAILS 100V GaN limit if triggered!)
+*   Case B: 4x SMDJ75A (VBR=83.3V, Rdyn=0.175R total) + 1320 uF bulk (6x 220uF 100V)
+*   Case C: 4x SMDJ75A + 2200 uF bulk (10x 220uF 100V) + 16-ch simultaneous 3A dump
+.options reltol=1e-4 abstol=1e-9 vntol=1e-6 method=trap maxord=2
+
+.subckt FAULT_CASE v_bus n_swa i_flt_out n_csa n_flt_lat i_tvs_out PARAMS: VBUS=75.6 CBULK=1320u VBR=83.3 RDYN=0.175 N_DUMP=15 LDUMP=116.29u RDUMP=1.221
+* Bus source (PSU with reverse-blocking/diode or 50mOhm + 5uH cable inductance)
+V_src   v_in 0 DC {VBUS}
+R_psu   v_in v_p1 0.05
+L_psu   v_p1 v_p2 5.0u
+* Idealized reverse-blocking PSU (blocks energy from flowing back into PSU)
+D_psu   v_p2 v_bus DPSU_BLK
+.model DPSU_BLK D(Is=1e-9 N=1.0 Rs=0.01)
+* External bus inductive surge / hot-plug kick (60A 15us pulse at t=15us) to stress-test TVS clamp!
+* Severe external bus OVP / inductive cable kick (200A / 150us surge at t=20us) to verify TVS clamp ceiling
+I_surge 0 v_bus PULSE(0 200 20u 200n 200n 150u 500u)
+* Bulk capacitor bank
+C_bulk  v_bus b_esr {CBULK} IC={VBUS}
+R_besr  b_esr 0 0.008
+
+* TVS bank (smooth clamp above VBR with dynamic resistance RDYN)
+V_tvs_i v_bus v_tvs_n DC 0
+B_tvs   v_tvs_n 0 I = {(v(v_tvs_n) > VBR) ? ((v(v_tvs_n) - VBR) / RDYN) : 0}
+* Copy TVS current to output node as voltage (1V = 1A) for easy plotting
+B_tvs_m i_tvs_out 0 V = {i(V_tvs_i)}
+
+* Faulted channel diagonal GaN switches (LMG2104R044: 6.2mOhm hot @ 100C, 3rd-quadrant VSD=1.7V)
+.model MGAN_OC SW(Vt=2.5 Vh=-0.5 Ron=0.0062 Roff=1e5)
+.model DGAN_FW D(Is=3.0e-8 N=3.5 Rs=0.020 Cjo=0 TT=0 Bv=125)
+S_ha    v_bus n_swa n_gate 0 MGAN_OC
+S_lb    n_swb 0     n_gate 0 MGAN_OC
+D_la    0     n_swa DGAN_FW
+D_hb    n_swb v_bus DGAN_FW
+
+* 20 mOhm Kelvin Shunt
+R_shunt n_swa n_sh 0.020
+
+* Shorted-coil fault load (3.5 uH harness + 50 mOhm) triggered at t=1.0 us
+V_iflt  n_sh n_f0 DC 0
+L_flt   n_f0 n_f1 3.5u IC=0
+R_flt   n_f1 n_f2 0.050
+S_flt   n_f2 n_swb v_trig 0 SFLT
+.model SFLT SW(Vt=2.5 Vh=-0.3 Ron=0.005 Roff=1e5)
+V_trig  v_trig 0 PULSE(0 5 1.0u 5n 5n 40u 80u)
+B_iflt_m i_flt_out 0 V = {i(V_iflt)}
+
+* Simultaneous N_DUMP adjacent channels dumping full 3.0 A from 138.78 uH coils on global FAULT_N!
+* Modeled as lumped equivalent: L_eq = 138.78u / N_DUMP, R_eq = 1.1145 / N_DUMP, I_eq = 3.0 * N_DUMP
+S_dmpa  v_bus n_da n_gate 0 MGAN_OC
+S_dmpb  n_db  0    n_gate 0 MGAN_OC
+D_dmpa  0     n_da DGAN_FW
+D_dmpb  n_db  v_bus DGAN_FW
+L_dmp   n_da  n_dm {LDUMP / N_DUMP} IC={3.0 * N_DUMP}
+R_dmp   n_dm  n_db {RDUMP / N_DUMP}
+
+* INA241A2 (20 V/V, 1.1 MHz 2-pole BW, Vref=2.50V)
+B_csa0  n_csa0 0 V = {2.50 + 20.0 * (v(n_swa) - v(n_sh))}
+R_bw1   n_csa0 n_csa1 1k
+C_bw1   n_csa1 0      145p IC=2.50
+E_buf1  n_csa1b 0 n_csa1 0 1.0
+R_bw2   n_csa1b n_csa 1k
+C_bw2   n_csa   0     145p IC=2.50
+
+* Behavioral Over-Current Trip (4.50A / 300ns prop) + Hardware FLT_N Latch + LMG2104R044 fast turn-off (35ns)
+B_cmp0  n_cmp0 0 V = {(v(n_csa) > 4.75) ? 5.0 : 0.0}
+R_cmp   n_cmp0 n_cmp 1k
+C_cmp   n_cmp  0     300p IC=0
+B_lat   n_flt_lat 0 V = {(v(n_cmp) > 2.5 || v(n_lat_fb) > 2.5) ? 5.0 : 0.0}
+R_latfb n_flt_lat n_lat_fb 100
+C_latfb n_lat_fb 0 50p IC=0
+
+B_drv   n_drv 0 V = {(v(n_flt_lat) > 2.5) ? 0.0 : 5.0}
+R_gd    n_drv n_gate 50
+C_gd    n_gate 0 350p IC=5.0
+.ends FAULT_CASE
+
+* Rev 2.2 cases: 1000 uF bulk (10x 80SXV100M 80 V), 4x TVS in parallel
+* SMDJ58A: VBR min 64.4 / max 71.2, VC 93.6 @ 32.1 A -> Rdyn 0.698 ohm/device, 0.1745 ohm for 4x
+* SMDJ60A: VBR min 66.7 / max 73.7, VC 96.8 @ 31.0 A -> Rdyn 0.745 ohm/device, 0.1863 ohm for 4x
+* SMDJ75A ref: Rdyn 0.175 ohm for 4x (Rev 2.0)
+* Nominal breakdown (midpoint) and max breakdown, bus 48 V and 54 V, plus Rev 2.0 reference
+X_58n vbus58n na1 nb1 nc1 nd1 ne1 FAULT_CASE PARAMS: VBUS=48.0 CBULK=1000u VBR=67.8  RDYN=0.1745 N_DUMP=15 LDUMP=116.29u RDUMP=1.221
+X_58x vbus58x na2 nb2 nc2 nd2 ne2 FAULT_CASE PARAMS: VBUS=54.0 CBULK=1000u VBR=71.2  RDYN=0.1745 N_DUMP=15 LDUMP=116.29u RDUMP=1.221
+X_60n vbus60n na3 nb3 nc3 nd3 ne3 FAULT_CASE PARAMS: VBUS=48.0 CBULK=1000u VBR=70.2  RDYN=0.1863 N_DUMP=15 LDUMP=116.29u RDUMP=1.221
+X_60x vbus60x na4 nb4 nc4 nd4 ne4 FAULT_CASE PARAMS: VBUS=54.0 CBULK=1000u VBR=73.7  RDYN=0.1863 N_DUMP=15 LDUMP=116.29u RDUMP=1.221
+X_75r vbus75r na5 nb5 nc5 nd5 ne5 FAULT_CASE PARAMS: VBUS=75.6 CBULK=2200u VBR=83.3  RDYN=0.175  N_DUMP=15 LDUMP=116.29u RDUMP=1.221
+X_58m vbus58m na6 nb6 nc6 nd6 ne6 FAULT_CASE PARAMS: VBUS=48.0 CBULK=1000u VBR=64.4  RDYN=0.1745 N_DUMP=15 LDUMP=116.29u RDUMP=1.221
+
+.control
+set filetype=ascii
+tran 10n 180u 0 25n uic
+foreach v vbus58n vbus58x vbus60n vbus60x vbus75r vbus58m
+  meas tran pk max v($v)
+end
+quit
+.endc
+.end

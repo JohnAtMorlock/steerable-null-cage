@@ -1,0 +1,96 @@
+* 02_hbridge_gan_fault_clamp.cir — Rev 2.0 72V (+5% = 75.6V) Hard OC Trip & Bus Clamp Sizing
+* Compares 3 TVS + Bulk Cap options during 4.5A shorted-coil trip + 16-ch simultaneous inductive dump:
+*   Case A: Rev 1.1 4x SMDJ82A (VBR=91.1V, Rdyn=0.21R total) + 1320 uF bulk (FAILS 100V GaN limit if triggered!)
+*   Case B: 4x SMDJ75A (VBR=83.3V, Rdyn=0.175R total) + 1320 uF bulk (6x 220uF 100V)
+*   Case C: 4x SMDJ75A + 2200 uF bulk (10x 220uF 100V) + 16-ch simultaneous 3A dump
+.options reltol=1e-4 abstol=1e-9 vntol=1e-6 method=trap maxord=2
+
+.subckt FAULT_CASE v_bus n_swa i_flt_out n_csa n_flt_lat i_tvs_out PARAMS: VBUS=75.6 CBULK=1320u VBR=83.3 RDYN=0.175 N_DUMP=15
+* Bus source (PSU with reverse-blocking/diode or 50mOhm + 5uH cable inductance)
+V_src   v_in 0 DC {VBUS}
+R_psu   v_in v_p1 0.05
+L_psu   v_p1 v_p2 5.0u
+* Idealized reverse-blocking PSU (blocks energy from flowing back into PSU)
+D_psu   v_p2 v_bus DPSU_BLK
+.model DPSU_BLK D(Is=1e-9 N=1.0 Rs=0.01)
+* External bus inductive surge / hot-plug kick (60A 15us pulse at t=15us) to stress-test TVS clamp!
+* Severe external bus OVP / inductive cable kick (200A / 150us surge at t=20us) to verify TVS clamp ceiling
+I_surge 0 v_bus PULSE(0 200 20u 200n 200n 150u 500u)
+* Bulk capacitor bank
+C_bulk  v_bus b_esr {CBULK} IC={VBUS}
+R_besr  b_esr 0 0.008
+
+* TVS bank (smooth clamp above VBR with dynamic resistance RDYN)
+V_tvs_i v_bus v_tvs_n DC 0
+B_tvs   v_tvs_n 0 I = {(v(v_tvs_n) > VBR) ? ((v(v_tvs_n) - VBR) / RDYN) : 0}
+* Copy TVS current to output node as voltage (1V = 1A) for easy plotting
+B_tvs_m i_tvs_out 0 V = {i(V_tvs_i)}
+
+* Faulted channel diagonal GaN switches (LMG2100R044: 6.15mOhm hot, 3rd-quadrant VSD=1.7V)
+.model MGAN_OC SW(Vt=2.5 Vh=-0.5 Ron=0.0062 Roff=1e5)
+.model DGAN_FW D(Is=3.0e-8 N=3.5 Rs=0.020 Cjo=0 TT=0 Bv=125)
+S_ha    v_bus n_swa n_gate 0 MGAN_OC
+S_lb    n_swb 0     n_gate 0 MGAN_OC
+D_la    0     n_swa DGAN_FW
+D_hb    n_swb v_bus DGAN_FW
+
+* 25 mOhm Kelvin Shunt
+R_shunt n_swa n_sh 0.025
+
+* Shorted-coil fault load (3.5 uH harness + 50 mOhm) triggered at t=1.0 us
+V_iflt  n_sh n_f0 DC 0
+L_flt   n_f0 n_f1 3.5u IC=0
+R_flt   n_f1 n_f2 0.050
+S_flt   n_f2 n_swb v_trig 0 SFLT
+.model SFLT SW(Vt=2.5 Vh=-0.3 Ron=0.005 Roff=1e5)
+V_trig  v_trig 0 PULSE(0 5 1.0u 5n 5n 40u 80u)
+B_iflt_m i_flt_out 0 V = {i(V_iflt)}
+
+* Simultaneous N_DUMP adjacent channels dumping full 3.0 A from 138.78 uH coils on global FAULT_N!
+* Modeled as lumped equivalent: L_eq = 138.78u / N_DUMP, R_eq = 1.1145 / N_DUMP, I_eq = 3.0 * N_DUMP
+S_dmpa  v_bus n_da n_gate 0 MGAN_OC
+S_dmpb  n_db  0    n_gate 0 MGAN_OC
+D_dmpa  0     n_da DGAN_FW
+D_dmpb  n_db  v_bus DGAN_FW
+L_dmp   n_da  n_dm {120.41u / N_DUMP} IC={3.0 * N_DUMP}
+R_dmp   n_dm  n_db {1.235 / N_DUMP}
+
+* INA241A2 (20 V/V, 1.1 MHz 2-pole BW, Vref=2.50V)
+B_csa0  n_csa0 0 V = {2.50 + 20.0 * (v(n_swa) - v(n_sh))}
+R_bw1   n_csa0 n_csa1 1k
+C_bw1   n_csa1 0      145p IC=2.50
+E_buf1  n_csa1b 0 n_csa1 0 1.0
+R_bw2   n_csa1b n_csa 1k
+C_bw2   n_csa   0     145p IC=2.50
+
+* LM393B Window Comparator (V_TH+ = 4.75V => 4.50A trip, 300ns prop) + Latch + LMG2100R044 fast turn-off (35ns)
+B_cmp0  n_cmp0 0 V = {(v(n_csa) > 4.75) ? 5.0 : 0.0}
+R_cmp   n_cmp0 n_cmp 1k
+C_cmp   n_cmp  0     300p IC=0
+B_lat   n_flt_lat 0 V = {(v(n_cmp) > 2.5 || v(n_lat_fb) > 2.5) ? 5.0 : 0.0}
+R_latfb n_flt_lat n_lat_fb 100
+C_latfb n_lat_fb 0 50p IC=0
+
+B_drv   n_drv 0 V = {(v(n_flt_lat) > 2.5) ? 0.0 : 5.0}
+R_gd    n_drv n_gate 50
+C_gd    n_gate 0 350p IC=5.0
+.ends FAULT_CASE
+
+* Case A: Rev 1.1 SMDJ82A (VBR=91.1V, 4x => Rdyn=0.21R) + 1320uF @ 75.6V WC + 15-ch dump (worst-case PSU disconnected)
+* Also add an extreme 30A inductive dump stress (e.g. 2x faulted + 15 ch) on Case A2 to test TVS clamp!
+X_A  vbusA swaA ifltA csaA latA itvsA FAULT_CASE PARAMS: VBUS=75.6 CBULK=1320u VBR=91.1 RDYN=0.21  N_DUMP=15
+X_B  vbusB swaB ifltB csaB latB itvsB FAULT_CASE PARAMS: VBUS=75.6 CBULK=1320u VBR=83.3 RDYN=0.175 N_DUMP=15
+X_C  vbusC swaC ifltC csaC latC itvsC FAULT_CASE PARAMS: VBUS=48.0 CBULK=1000u VBR=64.4 RDYN=0.1745 N_DUMP=15
+* Case D: Extreme worst-case (4x SMDJ82A vs 4x SMDJ75A) if PSU input cable is 50 uH (inductive bus kick during 45A dump)
+X_A_kick vbusAk swaAk ifltAk csaAk latAk itvsAk FAULT_CASE PARAMS: VBUS=75.6 CBULK=440u VBR=91.1 RDYN=0.21  N_DUMP=15
+X_B_kick vbusBk swaBk ifltBk csaBk latBk itvsBk FAULT_CASE PARAMS: VBUS=75.6 CBULK=440u VBR=83.3 RDYN=0.175 N_DUMP=15
+
+.control
+set filetype=ascii
+set wr_vecnames
+set wr_singlescale
+tran 10n 180u 0 25n uic
+wrdata c_58_min_48.dat v(vbusA) v(swaA) v(ifltA) v(csaA) v(latA) v(itvsA) v(vbusB) v(swaB) v(ifltB) v(itvsB) v(vbusC) v(itvsC) v(vbusAk) v(itvsAk) v(vbusBk) v(itvsBk)
+quit
+.endc
+.end

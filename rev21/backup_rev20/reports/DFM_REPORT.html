@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page { size: letter; margin: 10mm 11mm 11mm 11mm;
+  @top-left { content: "STEERABLE-NULL 8L 2oz CONSOLIDATED PCB (REV 2.0)"; font-size: 7.5pt; color: #556; font-family: sans-serif; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 7.5pt; color: #556; font-family: sans-serif; }
+}
+body { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 7.9pt; line-height: 1.28; color: #1b222c; }
+h1 { font-size: 13.5pt; color: #0f2537; border-bottom: 2.5px solid #0f2537; padding-bottom: 4px; margin: 0 0 8px 0; }
+h2 { font-size: 11.2pt; color: #0f2537; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin: 7px 0 3px 0; page-break-after: avoid; }
+p { margin: 4px 0 6px 0; }
+ul, ol { margin: 3px 0 6px 16px; padding: 0; }
+li { margin-bottom: 2.5px; }
+.meta-box { background: #f1f5f9; border-left: 4px solid #0f2537; padding: 7px 10px; margin-bottom: 9px; font-size: 8.2pt; }
+.warn-box { background: #fff7ed; border-left: 4px solid #c2410c; padding: 6px 10px; margin: 7px 0; font-size: 8.2pt; }
+.pass-box { background: #ecfdf5; border-left: 4px solid #047857; padding: 6px 10px; margin: 7px 0; font-size: 8.2pt; }
+table { width: 100%; border-collapse: collapse; margin: 5px 0 8px 0; font-size: 7.3pt; page-break-inside: avoid; }
+th { background: #0f2537; color: #fff; text-align: left; padding: 4px 5px; font-weight: 600; }
+td { border-bottom: 1px solid #dce3ec; padding: 2.4px 4px; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.pass { color: #047857; font-weight: 700; }
+.fail { color: #b91c1c; font-weight: 700; }
+.fig-grid { display: flex; gap: 10px; justify-content: space-between; margin: 7px 0; page-break-inside: avoid; }
+.fig-card { flex: 1; border: 1px solid #cbd5e1; padding: 5px; background: #fff; text-align: center; }
+.fig-card img { max-width: 100%; max-height: 165px; background: #111; }
+.fig-cap { font-size: 7.5pt; color: #475569; margin-top: 4px; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; background: #eef2f7; padding: 0.5px 3px; border-radius: 2px; }
+</style></head><body>
+<h1>Design for Manufacturing (DfM) Report — Consolidated 8-Layer 2 oz Wall + GaN PCB</h1>
+<div class="meta-box">
+<b>Board:</b> <code>steerable_null_consolidated_8l.kicad_pcb</code> (Rev 2.0) &nbsp;|&nbsp; <b>Dimensions:</b> 280.0 &times; 238.0 &times; 2.00 mm (3.0 mm corner radius)<br>
+<b>Fab Target:</b> JLCPCB Standard 8-Layer Heavy-Copper Service (zero blind/buried vias, 100% through-hole vias) &nbsp;|&nbsp; <b>Assembly:</b> Single-sided SMD/THT on <code>B.Cu (L8)</code> only!
+</div>
+<h2>1. 8-Layer 2 oz Stackup &amp; Process Summary</h2>
+<table><thead><tr><th>Layer</th><th>Name</th><th>Copper Weight</th><th>Function</th></tr></thead><tbody>
+<tr><td>L1</td><td><code>F.Cu</code></td><td>2 oz (70 &mu;m)</td><td>Bore-facing Coil Layer 1 (CW inward, 11 turns) &mdash; <b>ZERO components (100% flat)</b></td></tr>
+<tr><td>L2&ndash;L5</td><td><code>In1.Cu&ndash;In4.Cu</code></td><td>2 oz (70 &mu;m)</td><td>Coil Layers 2&ndash;5 (CW alternating outward/inward, 11 turns each) + Wing power/signal routing</td></tr>
+<tr><td>L6</td><td><code>In5.Cu</code></td><td>2 oz (70 &mu;m)</td><td>Coil Layer 6 (CW outward, 11 turns &rarr; 66 turns total) + Wing <code>+48V</code> distribution</td></tr>
+<tr><td>L7</td><td><code>In6.Cu</code></td><td>2 oz (70 &mu;m)</td><td><b>Anti-Eddy Partitioned PGND Reference Plane</b> (0.20 mm below B.Cu for &lt;1.5 nH GaN return)</td></tr>
+<tr><td>L8</td><td><code>B.Cu</code></td><td>2 oz (70 &mu;m)</td><td>Heatsink-facing GaN Power Stage (16&times; pockets &le;0.89 mm) + 48 mm Right Side Wing (all tall parts)</td></tr>
+</tbody></table>
+<p><b>Substrate:</b> High-Tg FR-4 (Tg &ge; 170 &deg;C, Shengyi S1000-2M or Isola 370HR) &nbsp;|&nbsp; <b>Finish:</b> ENIG (2 &mu;in Au / 120 &mu;in Ni) &nbsp;|&nbsp; <b>Soldermask:</b> Matte Black &nbsp;|&nbsp; <b>Silkscreen:</b> White (Blackout) &nbsp;|&nbsp; <b>Min Trace/Space:</b> 0.15 mm / 0.16 mm (coil traces 1.20 mm / 0.40 mm) &nbsp;|&nbsp; <b>Min Drill:</b> 0.30 mm.</p>
+<h2>2. Engineering Justification of Special PCB Processes</h2>
+<ul>
+<li><b>2 oz (70 &mu;m) Copper on All 8 Layers (vs. standard 1 oz / 0.5 oz inner):</b> Standard 0.5 oz inner layers would quadruple coil resistance from <code>1.67 &Omega;</code> to <code>&gt;5.5 &Omega;</code>, pushing 2.11 A RMS wall dissipation above <code>450 W</code> and exceeding FR-4 thermal limits. Full 2 oz stays within JLCPCB&apos;s standard 8-layer capability (avoiding custom 3 oz quotes) while keeping 2.11 A RMS coil heat to <code>139 W/wall</code>.</li>
+<li><b>High-Tg FR-4 (Tg &ge; 170 &deg;C vs. standard 130 &deg;C FR-4):</b> Under worst-case simultaneous <code>3.0 A DC</code> on all 16 coils, internal coil copper reaches <code>122.3 &deg;C</code> on forced air; standard 130 &deg;C FR-4 softens near Tg and risks Z-axis barrel cracking across 20&times; inter-layer coil vias per cell.</li>
+<li><b>ENIG Surface Finish (vs. HASL):</b> Mandatory for coplanarity on the 32&times; <code>LMG2100R044</code> RAR-17 VQFN power pads and 0.40 mm pitch <code>RP2040</code> QFN-56, preventing tombstoning and ensuring uniform <code>0.89 mm</code> Z-height into the stepped heatsink pocket.</li>
+<li><b>Single-Sided B.Cu Assembly &amp; 100% Through-Hole Vias:</b> Zero components on <code>F.Cu</code> eliminates a second reflow pass and keeps the bore face flush. Placing all <code>PGND</code> and <code>+5V</code> vias in the copper-free inter-coil corridors eliminates blind/buried vias completely.</li>
+</ul>
+<h2>3. Stepped Aluminum Heatsink Machining Spec &amp; Gap-Pad Cut List</h2>
+<p>All stepped heatsink features align strictly to the <b>1 mm integer metric grid</b> (<code>User.1</code> = FET relief pockets, <code>User.2</code> = raised coil islands in Gerbers). Every single one of the <b>228 components</b> inside the <code>220 &times; 220 mm</code> heatsink footprint (<code>x = 8..228 mm, y = 8..228 mm</code>) is verified <b>&le; 0.89 mm tall</b>; all <b>53 tall components</b> (&gt;0.89 mm: <code>10&times; 220 &mu;F</code>, <code>J_PWR</code>, <code>4&times; SMDJ75A</code>, <code>LM5164</code>, <code>L_BUCK</code>, <code>RP2040</code>, <code>USB-C</code>, <code>J_SPI</code>, <code>16&times; INA241A2ID</code>, <code>2&times; MCP3208</code>) sit strictly on the right wing (<code>x &ge; 234 mm</code>, &ge;6 mm clear of the heatsink edge).</p>
+<table><thead><tr><th>Feature / SKU</th><th>Qty / Wall</th><th>Exact Dimensions (mm)</th><th>Grid / Machining Tolerance</th><th>Notes</th></tr></thead><tbody>
+<tr><td><b>Raised Coil Thermal Island</b></td><td>16 (4&times;4)</td><td><code>50.0 &times; 32.0</code> (datum Z = 0.00)</td><td>&plusmn;0.10 mm, flatness &le; 0.05 mm</td><td>Flat anodized/bare Al pressing 1.0 mm gap pad onto flat B.Cu over L1&ndash;L6 coils</td></tr>
+<tr><td><b>FET Relief Pocket</b></td><td>16 (4&times;4)</td><td><code>24.0 &times; 18.0 &times; 0.85 deep</code></td><td>&plusmn;0.05 mm depth, R2.0 corner</td><td>Houses 2&times; LMG2100R044 (0.89 mm max) + WSLP2512 + 0603/0805 passives</td></tr>
+<tr><td><b>Gap Pad SKU-1 (Coil Island)</b></td><td>16 pcs</td><td><code>50 &times; 32 &times; 1.0 mm</code></td><td>Pre-cut / sheared rectangle</td><td>Electrically insulating, k &ge; 5.0 W/m&middot;K (Fujipoly Sarcon XR-m / Laird Tflex HD90000), &ge;4 kV/mm</td></tr>
+<tr><td><b>Gap Pad SKU-2 (FET Pocket)</b></td><td>16 pcs</td><td><code>24 &times; 18 &times; 1.0 mm</code></td><td>Pre-cut / sheared rectangle</td><td><b>MUST be electrically insulating</b> (LMG2100R044 exposed top is GaN die backside!)</td></tr>
+</tbody></table>
+<h2>4. Assembly, Inspection &amp; Step-by-Step Bring-Up Checklist</h2>
+<ol>
+<li><b>X-Ray / Paste Check:</b> Verify voiding &lt;25% on all 32&times; <code>LMG2100R044</code> central <code>PGND</code> pads (Pin 17) and <code>U_BUCK</code>/<code>U_MCU</code> thermal pads; confirm zero solder bridges on <code>RP2040</code> 0.4 mm pitch.</li>
+<li><b>Pre-Heatsink Continuity &amp; Isolation:</b> Verify <code>+48V</code> to <code>PGND</code> &gt;10 k&Omega;; verify each coil <code>R_dc = 1.67 &Omega; &plusmn; 5%</code>; confirm zero parts exceed <code>0.89 mm</code> in <code>x = 8..228 mm</code>.</li>
+<li><b>TIM &amp; Heatsink Mate:</b> Seat all 16&times; <code>50&times;32 mm</code> pads on raised islands and 16&times; <code>24&times;18 mm</code> pads in pockets; torque 8&times; M3 perimeter screws evenly in star pattern to 15% pad compression (~0.85 mm). Verify &gt;10 M&Omega; isolation from heatsink to <code>+48V</code> and <code>PGND</code>.</li>
+<li><b>Low-Voltage Logic Bring-Up (No 48 V):</b> Power <code>+5V</code> bench supply (current limit 300 mA); verify <code>+3V3 = 3.30 V</code>, <code>VREF_2V5 = 2.500 V</code>, <code>RP2040</code> USB enumeration, <code>MCP3424</code> NTC reads ~25 &deg;C, and hardware shoot-through interlock blocks simultaneous <code>HI=LI=1</code>.</li>
+<li><b>Staged Power Bring-Up:</b> Apply <code>+12 V</code> &rarr; <code>+24 V</code> &rarr; <code>+48 V</code> (1 A limit) with forced-air fan running; probe <code>CH01</code> switch node at 250&ndash;500 kHz to verify <code>V_SW,pk &lt; 65 V</code> before enabling all 16 channels.</li>
+</ol>
+</body></html>

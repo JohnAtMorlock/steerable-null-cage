@@ -1,0 +1,39 @@
+{
+  "board": {
+    "design_settings": {
+      "rule_severities": {
+        "solder_mask_bridge": "ignore"
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_solder_mask_bridge": 0.0,
+        "solder_mask_expansion": 0.04,
+        "min_hole_clearance": 0.25,
+        "min_through_hole_diameter": 0.3,
+        "min_via_diameter": 0.6
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.65,
+        "via_drill": 0.3
+      }
+    ]
+  },
+  "meta": {
+    "filename": "steerable_null_consolidated_8l.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "e0000001-0000-4000-8000-000000000001",
+      "Root"
+    ]
+  ]
+}
