@@ -6,6 +6,11 @@ The **Steerable-Null 64-Coil Magnetic Cage** is a hollow cube made of four flat 
 
 *Rev 2.2 four-wall rear-tail cage, Color Engineering 3/4 view looking into the 240.0 × 240.0 mm clear bore: matte-black rounded-square coil walls, liquid-cooled 6061-T6 sandwich cold plates, rear-facing RP2350B control wings, McMaster-Carr 7397N307 90° swivel push-to-connect elbows, and stylized CF-Nylon corner brackets.*
 
+### Steerable-Null Field Animations
+| Orbiting Magnetic Null (Front View) | Inward-Spiraling Magnetic Null (Front View) |
+| :---: | :---: |
+| ![Null Orbit](renders/animations/null_orbit_front.gif) | ![Null Spiral](renders/animations/null_spiral_inward_front.gif) |
+
 ---
 
 ## Rev 2.2 Highlights (Rounded-Square Coil & `RP2350B` Release)
@@ -31,10 +36,6 @@ The **Steerable-Null 64-Coil Magnetic Cage** is a hollow cube made of four flat 
 | :---: | :---: |
 | ![Coil Comparison](magnetics_tool/coil_6l_square_comparison.png) | ![Coil Layout and FVM](magnetics_tool/coil_6l_square_layout_and_fvm.png) |
 
-### Steerable-Null Field Animations
-| Orbiting Magnetic Null (Front View) | Inward-Spiraling Magnetic Null (Front View) |
-| :---: | :---: |
-| ![Null Orbit](renders/animations/null_orbit_front.gif) | ![Null Spiral](renders/animations/null_spiral_inward_front.gif) |
 
 ### 3D Assembly & Mechanical Views
 
@@ -45,6 +46,7 @@ The **Steerable-Null 64-Coil Magnetic Cage** is a hollow cube made of four flat 
 ![3/4 Rear-Tail Assembly Isometric](renders/fig03_4wall_cage_assembly_iso.png)
 
 *Assembled 4-wall rear-tail cage in 3/4 view, with callouts for the four Rev 2.2 8-layer wall PCBs, the rear-facing 48 mm RP2350B control wings, the 6061-T6 sandwich cold plates, the 0.85 mm thermal gap pads, the eight McMaster-Carr 7397N307 swivel elbows, the eight stylized CF-Nylon corner brackets, and the 240.0 × 240.0 mm clear bore.*
+
 ---
 
 ## Key Specifications
